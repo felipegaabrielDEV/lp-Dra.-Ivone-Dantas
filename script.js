@@ -39,6 +39,8 @@
     const abrirMenu = abrir => {
         botaoMenu.setAttribute("aria-expanded", String(abrir));
         botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+        // O painel começa logo abaixo do cabeçalho, onde quer que ele esteja (a faixa da prévia empurra o cabeçalho para baixo).
+        if (abrir) document.documentElement.style.setProperty("--menu-topo", `${Math.max(0, topo.getBoundingClientRect().bottom)}px`);
         menuMovel.hidden = !abrir;
         document.body.classList.toggle("menu-aberto", abrir);
     };

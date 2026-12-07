@@ -161,11 +161,18 @@ body.sem-marcadores .pendente, body.sem-marcadores .marcador { display: none; }
 .menu-botao span { display: block; width: 24px; height: 2px; background: var(--texto); border-radius: 2px; transition: transform .3s var(--ease); }
 .menu-botao[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .menu-botao[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-.menu-movel { position: fixed; inset: var(--header-h) 0 0; background: var(--fundo); padding: 24px var(--gutter) 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
+.menu-movel { position: fixed; inset: var(--menu-topo, var(--header-h)) 0 0; background: var(--fundo); padding: 24px var(--gutter) 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
 .menu-movel[hidden] { display: none; }
 .menu-movel nav { display: grid; }
 .menu-movel nav a { padding: 16px 0; font: 500 1.6rem/1.2 var(--fonte-titulo); text-decoration: none; border-bottom: 1px solid var(--linha); }
 body.menu-aberto { overflow: hidden; }
+/* Com blur no cabeçalho, o painel fixo ficaria preso a ele (o filtro cria um novo contexto); aberto, o cabeçalho fica sólido. */
+body.menu-aberto .topo { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--superficie); }
+.menu-movel { z-index: 1; animation: menuEntra .35s var(--ease) both; }
+.menu-movel nav a { display: flex; justify-content: space-between; align-items: center; color: var(--marca); }
+.menu-movel nav a::after { content: "→"; font: 400 1rem var(--fonte-texto); color: var(--acento); }
+@keyframes menuEntra { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-movel { animation: none; } }
 
 
 /* ---------- Seções ---------- */
@@ -458,18 +465,33 @@ h1 em, h2 em { font-style: normal; }
     .situacoes .cartao-convite { display: flex; flex-direction: column; justify-content: center; }
 }
 
-/* ---------- Como a fisioterapia entra ---------- */
+/* ---------- Como a fisioterapia entra: pilares numerados (não repetem os ícones das situações) ---------- */
 .abordagem { background: var(--fundo-2); }
-.abordagem-grade { display: grid; gap: 34px; align-items: start; }
+.abordagem-grade { display: grid; gap: 28px; align-items: start; }
 .abordagem .cabeca { margin-bottom: 0; }
-.pilares { display: grid; gap: 14px; grid-template-columns: 1fr; }
-.pilares .cartao { padding: 24px 22px; }
-.pilares .cartao p { font-size: .94rem; }
-.limites { margin-top: 26px; padding: 20px 22px; border-left: 3px solid var(--acento); border-radius: 0 var(--raio) var(--raio) 0; background: var(--superficie); box-shadow: var(--sombra-leve); }
+.pilares { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(var(--marca-rgb), .16); }
+.pilar { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 22px 0; border-bottom: 1px solid rgba(var(--marca-rgb), .16); }
+.pilar-num { font: 400 1.9rem/1 var(--fonte-titulo); color: var(--acento); letter-spacing: .02em; padding-top: 2px; transition: color .35s var(--ease), transform .35s var(--ease); }
+.pilar h3 { margin: 0 0 .3em; font-size: 1.3rem; }
+.pilar p { margin: 0; font-size: .96rem; color: var(--texto-2); }
+.limites { padding: 22px 22px 20px; border-left: 3px solid var(--acento); border-radius: 0 var(--raio) var(--raio) 0; background: var(--superficie); box-shadow: var(--sombra-leve); }
 .limites h3 { margin-bottom: .35em; font-size: 1.2rem; }
 .limites p { margin: 0; font-size: .95rem; color: var(--texto-2); }
-@media (min-width: 600px) { .pilares { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1024px) { .abordagem-grade { grid-template-columns: .9fr 1.1fr; gap: 72px; } .abordagem .cabeca { position: sticky; top: calc(var(--header-h) + 24px); } }
+.limites .pendente { margin-top: 12px; }
+@media (min-width: 768px) {
+    .pilares { grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 0; }
+    .pilar { border-top: 1px solid rgba(var(--marca-rgb), .16); border-bottom: 0; padding: 26px 0 8px; }
+}
+@media (min-width: 1024px) {
+    .abordagem-grade { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "cabeca pilares" "limites pilares"; column-gap: 80px; row-gap: 34px; }
+    .abordagem .cabeca { grid-area: cabeca; }
+    .pilares { grid-area: pilares; grid-template-columns: 1fr; }
+    .pilar { grid-template-columns: 64px 1fr; padding: 26px 0; }
+    .pilar:last-child { border-bottom: 1px solid rgba(var(--marca-rgb), .16); }
+    .pilar-num { font-size: 2.2rem; }
+    .limites { grid-area: limites; }
+}
+@media (hover: hover) { .pilar:hover .pilar-num { color: var(--marca); transform: translateX(4px); } }
 
 /* ---------- Como funciona (passos com fio) ---------- */
 .passos { display: grid; max-width: 640px; margin: 0 auto; padding: 0; list-style: none; }
@@ -503,7 +525,7 @@ h1 em, h2 em { font-style: normal; }
 .publicacoes ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .publicacoes a { display: block; padding: 8px 0; font-size: .92rem; line-height: 1.45; color: var(--acento-escuro); text-underline-offset: 3px; }
 .sobre-texto .acoes { margin-top: 28px; }
-@media (min-width: 1024px) { .sobre-grade { grid-template-columns: 440px minmax(0, 1fr); gap: 80px; } .sobre-foto { position: sticky; top: calc(var(--header-h) + 24px); } }
+@media (min-width: 1024px) { .sobre-grade { grid-template-columns: 440px minmax(0, 1fr); gap: 80px; } }
 
 /* Galeria de eventos: trilho no celular, grade no computador */
 .galeria { margin-top: clamp(44px, 6vw, 72px); }
@@ -590,3 +612,77 @@ h1 em, h2 em { font-style: normal; }
 .chamada > .conteiner { position: relative; z-index: 1; }
 .rodape-dados { text-align: inherit; }
 .rodape address + .rodape-titulo { margin-top: 22px; }
+
+/* ==========================================================================
+   Acabamento: estados, microinterações e entrada do topo
+   ========================================================================== */
+/* Situações no computador: respiro entre título e texto */
+@media (min-width: 1024px) { .situacoes .cartao h3 { margin-bottom: .4em; } }
+
+/* Cartões: no hover, borda ganha o vinho e o ícone se inverte */
+.cartao-icone { transition: background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease); }
+@media (hover: hover) {
+    .cartao { transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+    .cartao:hover { border-color: rgba(var(--acento-rgb), .55); }
+    .cartao:hover .cartao-icone { background: var(--marca); color: var(--fundo); transform: rotate(-6deg); }
+    .cartao-convite:hover { border-color: var(--marca-escura); }
+}
+
+/* Locais: rótulo com pino, hover discreto */
+.local-cidade { display: inline-flex; align-items: center; gap: 6px; }
+.local-cidade svg { width: 16px; height: 16px; }
+.local { gap: 4px; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+.local .link-seta { margin-top: 14px; }
+@media (hover: hover) { .local:hover { transform: translateY(-4px); border-color: rgba(var(--acento-rgb), .55); box-shadow: var(--sombra); } }
+
+/* Publicações: linhas com seta de link externo */
+.publicacoes > p { margin: -.2em 0 .6em; font-size: .86rem; color: var(--texto-2); }
+.publicacoes ul { gap: 0; }
+.publicacoes li + li { border-top: 1px solid var(--linha); }
+.publicacoes a { position: relative; display: grid; gap: 2px; padding: 12px 34px 12px 0; text-decoration: none; color: var(--texto); }
+.publicacoes a span { font-size: .95rem; line-height: 1.4; transition: color .25s; }
+.publicacoes a small { font-size: .78rem; letter-spacing: .04em; color: var(--acento-escuro); }
+.publicacoes a::after { content: "↗"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--acento); transition: transform .3s var(--ease); }
+.publicacoes a:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) { .publicacoes a:hover span { color: var(--acento-escuro); } .publicacoes a:hover::after { transform: translate(3px, calc(-50% - 3px)); } }
+
+/* Galeria: aproximação lenta da foto no hover */
+.galeria img { transition: transform 1.1s var(--ease); }
+@media (hover: hover) { .galeria figure:hover img { transform: scale(1.05); } }
+
+/* Fotos com moldura: o contorno desliza um pouco no hover */
+.hero-foto::before, .sobre-foto::before { transition: transform .8s var(--ease); }
+@media (hover: hover) { .hero-foto:hover::before { transform: translate(-6px, -6px); } .sobre-foto:hover::before { transform: translate(6px, -6px); } }
+
+/* Passos: o fio se desenha quando a etapa entra na tela */
+.js .passo::before { transform-origin: top; transform: scaleY(0); transition: transform 1s var(--ease) .25s; }
+.js .passo.visivel::before { transform: none; }
+@media (min-width: 1024px) { .js .passo::before { transform-origin: left; transform: scaleX(0); } .js .passo.visivel::before { transform: none; } }
+.passo-num { transition: background .35s var(--ease), color .35s var(--ease); }
+@media (hover: hover) { .passo:hover .passo-num { background: var(--acento-clara); color: var(--marca-escura); } }
+
+/* Topo: entrada em cascata ao carregar (só com JS e sem pedido de movimento reduzido) */
+@keyframes sobe { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes surge { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: .07; } }
+@media (prefers-reduced-motion: no-preference) {
+    .js .hero-texto > * { animation: sobe .9s var(--ease) both; }
+    .js .hero-texto > :nth-child(2) { animation-delay: .08s; }
+    .js .hero-texto > :nth-child(3) { animation-delay: .16s; }
+    .js .hero-texto > :nth-child(4) { animation-delay: .24s; }
+    .js .hero-texto > :nth-child(5) { animation-delay: .32s; }
+    .js .hero-foto { animation: surge 1.1s var(--ease) .12s both; }
+    .js .identificacao { animation: sobe .9s var(--ease) .55s both; }
+    .js .hero-ornamento { animation: aparece 2s var(--ease) .2s both; }
+}
+
+/* Menu: sublinhado que cresce */
+.menu a { position: relative; border-bottom: 0; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.menu a:hover::after, .menu a.ativo::after { transform: scaleX(1); }
+/* Situações (celular e tablet): título e texto colados no topo, mesmo quando o cartão estica na linha */
+@media (max-width: 1023px) { .situacoes .cartao:not(.cartao-convite) { align-content: start; grid-template-rows: auto 1fr; } }
+/* Locais: "Ver no mapa" sempre no pé do cartão */
+.local { display: flex; flex-direction: column; align-items: flex-start; }
+.local .link-seta { margin-top: auto; padding-top: 14px; }
+.local .pendente { margin-bottom: 6px; }
