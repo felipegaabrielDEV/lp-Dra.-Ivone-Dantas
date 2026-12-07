@@ -12,7 +12,8 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
 7. On-line, convênio/recibo, crianças, encaminhamento médico.
 8. Anos e diplomas; tempo de atuação ("+8 anos" ou "quase 10").
 9. Autorização para contar a história de origem e para as fotos de congresso (fotógrafos, eventos e pessoas da plateia que aparecem).
-10. Revisão da lista de sinais de alerta pela Dra.
+10. Revisão da lista de sinais de alerta pela Dra. e data da revisão do conteúdo (linha "Conteúdo revisado pela Dra. Ivone…" sob as dúvidas).
+    Também validar: o bloco "O que levar na avaliação", as respostas de "Dói? Vai estalar o pescoço?" e "A enxaqueca tem cura?" (padrões vindos da pesquisa de referências).
 11. Domínio, ID do GTM e licença web das fontes da marca.
 
 ## Seções
