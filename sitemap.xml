@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entra no lançamento, com o endereço final (o mesmo do canonical). Só a página principal: política e 404 ficam de fora. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://[DOMINIO-FINAL]/</loc><lastmod>0000-00-00</lastmod></url>
+</urlset>

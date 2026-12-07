@@ -1,0 +1,29 @@
+<!-- ============ EQUIPE (módulo opcional) ============
+     Cada ficha só vai ao ar com: nome como a pessoa quer aparecer, função, registro profissional, formação e áreas de
+     atuação confirmados por ela, e foto com autorização ESCRITA da própria pessoa. O que faltar vira [PENDENTE: …].
+     data-areas: as áreas de atuação, separadas por espaço, com os mesmos nomes de data-servico dos cartões de serviço.
+     Nunca escrever "especialista" sem título e registro de especialista em nome da pessoa (use "área de atuação"). -->
+<div class="equipe-cabeca" id="equipe">
+    <h3 class="equipe-titulo">A equipe</h3>
+    <p>Cada profissional aparece com nome, registro e áreas de atuação. Quem atende depende da necessidade de cada pessoa.</p>
+</div>
+<ul class="equipe">
+    <li class="membro revelar" data-membro data-nome="[Nome da pessoa 1]" data-areas="">
+        <!-- <img class="membro-foto" src="assets/equipe/pessoa-1-400.webp" width="400" height="400" alt="[Nome], [função]" loading="lazy"> -->
+        <span class="membro-foto membro-sem-foto" aria-hidden="true"></span>
+        <h4>[Nome da pessoa 1]</h4>
+        <p class="membro-cargo">[Função]</p>
+        <p class="membro-crefito">[Conselho e número]</p>
+        <p class="membro-areas"><span class="pendente">[PENDENTE: áreas de atuação]</span></p>
+    </li>
+    <li class="membro membro-vago revelar" data-membro data-nome="" data-areas="">
+        <span class="membro-foto membro-sem-foto" aria-hidden="true"></span>
+        <h4><span class="pendente">[PENDENTE: nome]</span></h4>
+        <p class="membro-cargo">[Função]</p>
+        <p class="membro-crefito"><span class="pendente">[PENDENTE: registro]</span></p>
+        <p class="membro-areas"><span class="pendente">[PENDENTE: áreas de atuação]</span></p>
+    </li>
+</ul>
+
+<!-- No cartão de cada serviço: data-servico="area-a" e, dentro, o trecho abaixo. -->
+<!-- <article class="cartao" data-servico="area-a"> … <p class="quem-atende" data-quem-atende><a href="#equipe">Veja quem atende na equipe</a></p></article> -->

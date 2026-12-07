@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Interações da página (kit inicial do método)
+   Menu, links do WhatsApp, perguntas frequentes, animações ao rolar, pausa dos botões fora da tela e o botão da
+   prévia que esconde os marcadores. O formulário antes do WhatsApp fica em lead-form.js, os eventos em eventos.js e
+   o aviso de cookies em consent.js.
+   ========================================================================== */
+(function () {
+    "use strict";
+    document.documentElement.classList.add("js");
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- WhatsApp ----------
+       O número vem da meta tag "whatsapp-number" no <head>.
+       Para mudar o texto de um botão, mexa em "mensagens" pela origem (data-wa-origin). */
+    const numero = (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
+    const base = "Olá! Vim pelo site e quero saber sobre a avaliação.";
+    const mensagens = {
+        // uma por data-wa-origin; as que não existirem usam a mensagem base
+        situacoes: "Olá! Vim pelo site e quero conversar sobre o que sinto.",
+        como_funciona: "Olá! Vim pelo site e quero saber como funciona a avaliação.",
+        rodape: "Olá! Vim pelo site e gostaria de conversar."
+    };
+    const linkWhats = origem => {
+        const texto = encodeURIComponent(mensagens[origem] || base);
+        return numero ? `https://wa.me/${numero}?text=${texto}` : `https://wa.me/?text=${texto}`;
+    };
+    // O formulário (lead-form.js) usa o mesmo número e as mesmas mensagens por origem.
+    window.ivoneWhats = { numero, mensagem: origem => mensagens[origem] || base };
+    document.querySelectorAll("[data-wa]").forEach(el => {
+        el.href = linkWhats(el.dataset.waOrigin);
+        el.target = "_blank";
+        el.rel = "noopener";
+    });
+
+    /* ---------- Menu ---------- */
+    const topo = document.getElementById("topo");
+    const botaoMenu = document.querySelector(".menu-botao");
+    const menuMovel = document.getElementById("menu-movel");
+    const abrirMenu = abrir => {
+        botaoMenu.setAttribute("aria-expanded", String(abrir));
+        botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+        menuMovel.hidden = !abrir;
+        document.body.classList.toggle("menu-aberto", abrir);
+    };
+    botaoMenu.addEventListener("click", () => abrirMenu(menuMovel.hidden));
+    menuMovel.addEventListener("click", e => { if (e.target.closest("a")) abrirMenu(false); });
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !menuMovel.hidden) { abrirMenu(false); botaoMenu.focus(); }
+    });
+    const aoRolar = () => topo.classList.toggle("rolou", window.scrollY > 10);
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    aoRolar();
+
+    // Destaca no menu a seção que está na tela.
+    const linksMenu = [...document.querySelectorAll(".menu a")];
+    if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(entradas => {
+            entradas.forEach(en => {
+                if (!en.isIntersecting) return;
+                linksMenu.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + en.target.id));
+            });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        linksMenu.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) obs.observe(s); });
+    }
+
+    /* ---------- Perguntas frequentes: só uma aberta por vez ---------- */
+    const botoesFaq = document.querySelectorAll(".faq-item button");
+    botoesFaq.forEach(botao => {
+        botao.addEventListener("click", () => {
+            const abrir = botao.getAttribute("aria-expanded") !== "true";
+            botoesFaq.forEach(outro => {
+                outro.setAttribute("aria-expanded", "false");
+                outro.closest(".faq-item").classList.remove("aberto");
+            });
+            botao.setAttribute("aria-expanded", String(abrir));
+            botao.closest(".faq-item").classList.toggle("aberto", abrir);
+        });
+    });
+
+
+    /* ---------- Barra de progresso da leitura ---------- */
+    const barra = document.querySelector(".progresso");
+    if (barra) {
+        const atualizarBarra = () => {
+            const alto = document.documentElement.scrollHeight - window.innerHeight;
+            barra.style.setProperty("--p", alto > 0 ? Math.min(1, window.scrollY / alto).toFixed(4) : 0);
+        };
+        window.addEventListener("scroll", atualizarBarra, { passive: true });
+        window.addEventListener("resize", atualizarBarra);
+        atualizarBarra();
+    }
+
+
+    /* ---------- Revelar ao rolar ---------- */
+    const revelar = document.querySelectorAll(".revelar");
+    if (reduzMovimento || !("IntersectionObserver" in window)) {
+        revelar.forEach(el => el.classList.add("visivel"));
+    } else {
+        const obs = new IntersectionObserver(entradas => {
+            entradas.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visivel"); obs.unobserve(en.target); } });
+        }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+        revelar.forEach(el => obs.observe(el));
+    }
+
+
+    /* ---------- Botões de chamada: a animação só roda enquanto o botão está na tela ----------
+       O CSS pausa tudo o que tem a classe .parada (ver .botao-destaque no styles.css). */
+    const botoesDestaque = document.querySelectorAll(".botao-destaque");
+    if ("IntersectionObserver" in window && botoesDestaque.length) {
+        const obsBotoes = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("parada", !en.isIntersecting)), { rootMargin: "80px" });
+        botoesDestaque.forEach(b => obsBotoes.observe(b));
+    }
+
+    /* ---------- Prévia: mostrar/ocultar marcadores de rascunho e pendência ---------- */
+    const alternar = document.querySelector(".previa-alternar");
+    if (alternar) {
+        alternar.addEventListener("click", () => {
+            const ocultar = document.body.classList.toggle("sem-marcadores");
+            alternar.setAttribute("aria-pressed", String(!ocultar));
+            alternar.querySelector("span").textContent = ocultar ? "mostrar marcadores" : "ocultar marcadores";
+        });
+    }
+
+    const ano = document.querySelector("[data-ano]");
+    if (ano) ano.textContent = new Date().getFullYear();
+})();

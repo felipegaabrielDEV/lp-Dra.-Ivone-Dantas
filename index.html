@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- 1) CONSENTIMENTO (LGPD): tudo começa NEGADO e só muda quando a pessoa escolhe no aviso de cookies.
+         Precisa vir ANTES do Google Tag Manager. A escolha salva (localStorage "ivone_consent") é reaplicada aqui. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("consent", "default", {
+            ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+            analytics_storage: "denied", wait_for_update: 500
+        });
+        gtag("set", "ads_data_redaction", true);
+        (function () {
+            try {
+                var c = JSON.parse(localStorage.getItem("ivone_consent") || "null");
+                if (c && c.v === 1) {
+                    gtag("consent", "update", {
+                        analytics_storage: c.a ? "granted" : "denied",
+                        ad_storage: c.m ? "granted" : "denied",
+                        ad_user_data: c.m ? "granted" : "denied",
+                        ad_personalization: c.m ? "granted" : "denied"
+                    });
+                    dataLayer.push({ event: "consent_update", consent_analytics: !!c.a, consent_marketing: !!c.m });
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <!-- 2) GOOGLE TAG MANAGER: o ID vem do gestor de tráfego. GA4, Meta, Clarity e Tintim são configurados no painel do GTM,
+         nunca direto no código. Enquanto o ID estiver vazio, nada é carregado. PENDENTE: preencher aqui e no <noscript> do <body>. -->
+    <script>(function (w, d, s, l, i) {
+            if (!i) return;
+            w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src =
+                    "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "" /* GTM-XXXXXXX */);</script>
+
+    <!-- 3) PRÉVIA: enquanto não houver aprovação final, a página fica fora dos buscadores. REMOVER NO LANÇAMENTO. -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Fisioterapia para dor de cabeça e enxaqueca em Aracaju | Dra. Ivone Dantas</title>
+    <meta name="description" content="Fisioterapia para dor de cabeça e enxaqueca em Aracaju e Itabaiana. Avaliação individual, somando ao acompanhamento médico. Dra. Ivone Dantas.">
+    <meta name="theme-color" content="#15374F">
+
+    <!-- Contato lido pelo script: WhatsApp só com dígitos (DDI + DDD + número). -->
+    <meta name="whatsapp-number" content="[PENDENTE: 55DDDNUMERO]">
+
+    <!-- Compartilhamento e dados para o Google: entram na prévia 2, com o endereço final (ver manual/12-seo-e-compartilhamento.md). -->
+
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Marcellus&display=swap">
+    <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, 86vw">
+    <link rel="stylesheet" href="styles.css?v=20261207-01">
+</head>
+<body>
+<noscript><!-- GTM (noscript): quando houver o ID, trocar por:
+     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe> --></noscript>
+
+<!-- Ícones: um único sprite, sem bibliotecas externas. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-1.8-.2-3.8-1.4-6.3-5.3-6.5-5.6-.1-.2-1.2-1.6-1.2-3 0-1.5.8-2.2 1-2.5.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.3 0 .5l-.7 1c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1.1-1.3c.2-.3.4-.3.7-.2l2.2 1.1c.3.2.5.2.6.4.1.1.1.7-.2 1.4Z"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-repeticao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+    <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-pescoco" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 3.5c-2.2 1-3 3.4-2.4 5.6.4 1.6 1.4 2.4 1.4 4v7.4M15 3.5c2.2 1 3 3.4 2.4 5.6-.4 1.6-1.4 2.4-1.4 4v7.4M9 20.5h6"/></symbol>
+    <symbol id="i-mandibula" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 8c0 6 3 10.5 8 10.5S20 14 20 8M4 8h2.5M17.5 8H20M9 14.5h6"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM4 10h16M8 3.5v4M16 3.5v4"/></symbol>
+    <symbol id="i-balao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4 3 19.5h18L12 4Zm0 5.5v5M12 17.2v.1"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<div class="progresso" aria-hidden="true"><span></span></div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Faixa da prévia: some no lançamento. O botão esconde os marcadores para ver o visual limpo. -->
+<div class="previa-faixa" role="note">
+    <span><strong>Prévia 1</strong> · estrutura e visual. Itens marcados como <em>[PENDENTE]</em> dependem de informações da Dra. Ivone.</span>
+    <button type="button" class="previa-alternar" aria-pressed="true"><span>ocultar marcadores</span></button>
+</div>
+
+<header class="topo" id="topo">
+    <div class="topo-dentro">
+        <a class="marca" href="#inicio" aria-label="Dra. Ivone Dantas: voltar ao início">
+            <img class="marca-simbolo" src="assets/marca/simbolo-marinho-128.webp" width="122" height="128" alt="">
+            <span class="marca-texto"><strong>Ivone Dantas</strong><small>Fisioterapeuta</small></span>
+        </a>
+        <nav class="menu" aria-label="Seções do site">
+            <a href="#situacoes">Para quem é</a>
+            <a href="#abordagem">Abordagem</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#locais">Onde atende</a>
+            <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <a class="botao botao-destaque botao-pequeno so-desktop" href="#" data-wa data-wa-origin="menu"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a>
+        <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+    <div class="menu-movel" id="menu-movel" hidden>
+        <nav aria-label="Seções do site (celular)">
+            <a href="#situacoes">Para quem é</a>
+            <a href="#abordagem">Abordagem</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#locais">Onde atende</a>
+            <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <a class="botao botao-destaque" href="#" data-wa data-wa-origin="menu_mobile"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <!-- ============ TOPO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <img class="hero-ornamento" src="assets/marca/simbolo-marinho-720.webp" width="685" height="720" alt="" aria-hidden="true">
+        <div class="conteiner hero-grade">
+            <div class="hero-texto">
+                <p class="sobretitulo">Aracaju · Itabaiana</p>
+                <h1 id="hero-titulo">Fisioterapia para <em>dor de cabeça</em> e enxaqueca</h1>
+                <p class="lead">Uma avaliação individual para entender o que participa da sua dor, olhando além da cabeça: pescoço, mandíbula, hábitos e rotina. Um plano de cuidado que soma ao acompanhamento médico.</p>
+                <div class="acoes">
+                    <a class="botao botao-destaque" href="#" data-wa data-wa-origin="hero"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+                    <a class="link-seta" href="#como-funciona">Como funciona a avaliação</a>
+                </div>
+                <p class="pendente hero-nota">[PENDENTE: confirmar com a Dra. Ivone que a avaliação investiga pescoço, mandíbula, hábitos e rotina]</p>
+            </div>
+            <figure class="hero-foto">
+                <img src="assets/fotos/topo-833.webp" srcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" sizes="(min-width: 1024px) 440px, 86vw" width="833" height="1041" alt="Retrato da fisioterapeuta Dra. Ivone Dantas" fetchpriority="high">
+                <figcaption class="identificacao"><strong>Dra. Ivone Dantas</strong><span>Fisioterapeuta · CREFITO-17 261713-F <span class="pendente">[PENDENTE: conferir nº no conselho]</span></span></figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============ RÉGUA DE CREDENCIAIS: só o que está confirmado ============ -->
+    <section class="regua" aria-label="Formação e atuação">
+        <ul class="regua-lista">
+            <li><strong>Doutorado</strong><span>Ciências Fisiológicas, UFS</span></li>
+            <li><strong>Comitê de Cefaleia</strong><span>Secretária na SBED, 2026–2027</span></li>
+            <li><strong>Pesquisa publicada</strong><span>Sobre dor de cabeça e enxaqueca</span></li>
+            <li><strong>Dois endereços</strong><span>Aracaju e Itabaiana</span></li>
+        </ul>
+    </section>
+
+    <!-- ============ SITUAÇÕES ============ -->
+    <section class="secao situacoes" id="situacoes" aria-labelledby="situacoes-titulo">
+        <div class="conteiner">
+            <header class="cabeca centro">
+                <p class="sobretitulo">Para quem é</p>
+                <h2 id="situacoes-titulo">Quando a dor de cabeça <em>vira rotina</em></h2>
+                <p>Situações comuns de quem procura a fisioterapia. A avaliação é o que diz o que faz sentido para cada pessoa.</p>
+            </header>
+            <div class="grade grade-3">
+                <article class="cartao revelar" style="--i:0"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-repeticao"/></svg></span><h3>Dor que se repete</h3><p>As crises voltam com frequência e já atrapalham o trabalho, o sono e os planos.</p></article>
+                <article class="cartao revelar" style="--i:1"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-bussola"/></svg></span><h3>Já tentou muita coisa</h3><p>Quer entender melhor a própria dor, em vez de seguir tentando no escuro.</p></article>
+                <article class="cartao revelar" style="--i:2"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-pescoco"/></svg></span><h3>Da nuca à cabeça</h3><p>A dor costuma começar ou piorar com a tensão no pescoço e nos ombros.</p></article>
+                <article class="cartao revelar" style="--i:3"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-mandibula"/></svg></span><h3>Mandíbula e rosto</h3><p>Dor ao mastigar, ranger os dentes ou apertar a mandíbula entram na conversa. <span class="pendente">[PENDENTE: confirmar se atende DTM]</span></p></article>
+                <article class="cartao revelar" style="--i:4"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-calendario"/></svg></span><h3>Medo da próxima crise</h3><p>Planejar o dia sem saber se a dor vem cansa. Um plano de cuidado ajuda a recuperar previsibilidade.</p></article>
+                <article class="cartao cartao-convite revelar" style="--i:5"><h3>Não se reconheceu aqui?</h3><p>Conte o que você sente. A conversa inicial é para entender se a fisioterapia faz sentido para o seu caso.</p><a class="link-seta" href="#" data-wa data-wa-origin="situacoes">Falar pelo WhatsApp</a></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABORDAGEM ============ -->
+    <section class="secao abordagem" id="abordagem" aria-labelledby="abordagem-titulo">
+        <div class="conteiner abordagem-grade">
+            <header class="cabeca">
+                <p class="sobretitulo">Como a fisioterapia entra</p>
+                <h2 id="abordagem-titulo">Ciência aplicada, <em>com escuta</em></h2>
+                <p>A fisioterapia investiga o que, no corpo e na rotina, pode estar contribuindo para a dor, e trabalha isso junto com você.</p>
+                <div class="limites">
+                    <h3>O que a fisioterapia não substitui</h3>
+                    <p>Diagnóstico médico, medicação e atendimento de urgência. Mudança de remédio é decisão do seu médico. O trabalho aqui soma ao acompanhamento que você já tem.</p>
+                </div>
+            </header>
+            <div>
+                <div class="pilares">
+                    <article class="cartao revelar" style="--i:0"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-balao"/></svg></span><h3>Escuta e histórico</h3><p>Sua história com a dor, o que já foi tentado e o que mais incomoda no dia a dia.</p></article>
+                    <article class="cartao revelar" style="--i:1"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-pescoco"/></svg></span><h3>Pescoço e mandíbula</h3><p>Avaliação da região da cabeça e do pescoço, que pode participar da dor.</p></article>
+                    <article class="cartao revelar" style="--i:2"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-bussola"/></svg></span><h3>Educação em dor e hábitos</h3><p>Explicar com clareza o que foi encontrado e orientar sono, rotina e gatilhos.</p></article>
+                    <article class="cartao revelar" style="--i:3"><span class="cartao-icone"><svg aria-hidden="true"><use href="#i-calendario"/></svg></span><h3>Plano e acompanhamento</h3><p>Um plano individual, com reavaliação para acompanhar a evolução.</p></article>
+                </div>
+                <p class="pendente" style="margin-top:16px">[PENDENTE: recursos usados no consultório (terapia manual, exercícios, TENS etc.) e condições atendidas, a confirmar pela Dra. Ivone]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA (faixa escura) ============ -->
+    <section class="secao secao-escura" id="como-funciona" aria-labelledby="como-titulo">
+        <div class="conteiner">
+            <header class="cabeca centro">
+                <p class="sobretitulo claro">Como funciona</p>
+                <h2 id="como-titulo">Da primeira mensagem ao <em>plano de cuidado</em></h2>
+            </header>
+            <ol class="passos">
+                <li class="passo revelar" style="--i:0"><span class="passo-num" aria-hidden="true">1</span><h3>Conversa pelo WhatsApp</h3><p>Você conta, em poucas mensagens, há quanto tempo sente a dor e o que mais incomoda.</p></li>
+                <li class="passo revelar" style="--i:1"><span class="passo-num" aria-hidden="true">2</span><h3>Avaliação</h3><p>Uma avaliação individual, com tempo para escutar e examinar. <span class="pendente pendente-escuro">[PENDENTE: duração e o que é examinado]</span></p></li>
+                <li class="passo revelar" style="--i:2"><span class="passo-num" aria-hidden="true">3</span><h3>Plano de cuidado</h3><p>Você sai entendendo o que foi encontrado e qual é o plano. Sem número fixo de sessões prometido: depende da avaliação.</p></li>
+                <li class="passo revelar" style="--i:3"><span class="passo-num" aria-hidden="true">4</span><h3>Reavaliação</h3><p>A evolução é acompanhada e o plano ajustado quando necessário. <span class="pendente pendente-escuro">[PENDENTE: como a evolução é medida e quando há reavaliação]</span></p></li>
+            </ol>
+            <div class="centro" style="margin-top:34px"><a class="botao botao-claro botao-destaque" href="#" data-wa data-wa-origin="como_funciona"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a></div>
+        </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
+        <div class="conteiner">
+            <div class="sobre-grade">
+                <figure class="sobre-foto">
+                    <img src="assets/fotos/sobre-960.webp" srcset="assets/fotos/sobre-560.webp 560w, assets/fotos/sobre-960.webp 960w" sizes="(min-width: 1024px) 440px, 86vw" width="960" height="1200" alt="Dra. Ivone Dantas em evento científico" loading="lazy">
+                </figure>
+                <div class="sobre-texto">
+                    <p class="sobretitulo">Quem é a Dra. Ivone</p>
+                    <h2 id="sobre-titulo">Fisioterapeuta e <em>pesquisadora da dor</em></h2>
+                    <p class="sobre-registro">Maria Ivone Oliveira Dantas · Fisioterapeuta · CREFITO-17 261713-F <span class="pendente">[PENDENTE: conferir nº]</span></p>
+                    <p>Filha de agricultores do alto sertão sergipano, é a primeira doutora da família. Defende que a ciência só cumpre seu papel quando é compreendida por todos, e leva essa ideia para o consultório: explicar com clareza o que se sabe sobre a dor. <span class="pendente">[PENDENTE: autorização da Dra. para contar a história]</span></p>
+                    <ul class="titulos">
+                        <li>Graduação em Fisioterapia pela UFS</li>
+                        <li>Mestrado e doutorado em Ciências Fisiológicas (UFS), com estudos sobre migrânea crônica, educação em dor e TENS</li>
+                        <li>Pós-graduação em Dor para Fisioterapeutas</li>
+                        <li>Secretária do Comitê de Cefaleia da SBED, gestão 2026–2027</li>
+                        <li>Associada da Sociedade Brasileira de Cefaleia (SBCe) e colaboradora do Comitê de Estilo de Vida</li>
+                    </ul>
+                    <p class="pendente">[PENDENTE: diplomas e certificados arquivados, anos exatos e tempo de atuação (“+8 anos” ou “quase 10”)]</p>
+                    <div class="publicacoes">
+                        <h3>Publicações científicas</h3>
+                        <ul>
+                            <li><a href="https://headachemedicine.com.br/hm/article/view/1047" target="_blank" rel="noopener">Enxaqueca e pilares da Medicina do Estilo de Vida (Headache Medicine, 2024)</a></li>
+                            <li><a href="https://www.scielo.br/j/brjp/a/pym7V3VrRfrrxggkbLGynkF/?lang=pt" target="_blank" rel="noopener">Fisioterapia para cefaleias: situação atual e desafios no Brasil (BrJP, 2022)</a></li>
+                            <li><a href="https://www.scielo.br/j/brjp/a/9wNnkMVQMP8gp9bmgJ4F5gy/?format=pdf&amp;lang=pt" target="_blank" rel="noopener">Estudo com pacientes com migrânea crônica (BrJP, 2021)</a></li>
+                        </ul>
+                    </div>
+                    <div class="acoes"><a class="botao botao-destaque" href="#" data-wa data-wa-origin="sobre"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a></div>
+                </div>
+            </div>
+
+            <div class="galeria">
+                <div class="galeria-topo">
+                    <h3>Em congressos e palestras</h3>
+                    <p>Participação em eventos científicos sobre dor de cabeça.</p>
+                    <p class="pendente">[PENDENTE: autorização dos fotógrafos e eventos para uso das fotos; eventos e datas exatos]</p>
+                </div>
+                <ul class="galeria-lista">
+                    <li><figure><img src="assets/fotos/congresso-cefaleia-560.webp" srcset="assets/fotos/congresso-cefaleia-560.webp 560w, assets/fotos/congresso-cefaleia-853.webp 853w" sizes="(min-width: 1024px) 25vw, 72vw" width="560" height="700" alt="Dra. Ivone Dantas no congresso Cefaleia 2026, em Aracaju" loading="lazy"><figcaption>Cefaleia 2026, Aracaju/SE</figcaption></figure></li>
+                    <li><figure><img src="assets/fotos/palestra-cranium-560.webp" srcset="assets/fotos/palestra-cranium-560.webp 560w, assets/fotos/palestra-cranium-853.webp 853w" sizes="(min-width: 1024px) 25vw, 72vw" width="560" height="700" alt="Dra. Ivone Dantas ministrando palestra" loading="lazy"><figcaption>Palestra</figcaption></figure></li>
+                    <li><figure><img src="assets/fotos/mesa-debate-560.webp" srcset="assets/fotos/mesa-debate-560.webp 560w, assets/fotos/mesa-debate-853.webp 853w" sizes="(min-width: 1024px) 25vw, 72vw" width="560" height="700" alt="Dra. Ivone Dantas em mesa de debate" loading="lazy"><figcaption>Mesa de debate</figcaption></figure></li>
+                    <li><figure><img src="assets/fotos/plateia-congresso-560.webp" srcset="assets/fotos/plateia-congresso-560.webp 560w, assets/fotos/plateia-congresso-853.webp 853w" sizes="(min-width: 1024px) 25vw, 72vw" width="560" height="700" alt="Plateia durante palestra da Dra. Ivone Dantas em congresso" loading="lazy"><figcaption>Congresso</figcaption></figure></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ONDE ATENDE ============ -->
+    <section class="secao locais" id="locais" aria-labelledby="locais-titulo">
+        <div class="conteiner">
+            <header class="cabeca centro">
+                <p class="sobretitulo">Onde atende</p>
+                <h2 id="locais-titulo">Dois endereços, <em>um mesmo cuidado</em></h2>
+            </header>
+            <div class="locais-grade">
+                <article class="local revelar" style="--i:0">
+                    <p class="local-cidade">Aracaju · SE</p>
+                    <h3>Neo Office Jardins</h3>
+                    <address>Av. Dr. José Machado de Souza, 220<br>Jardins · CEP 49025-740</address>
+                    <p class="pendente">[PENDENTE: sala/andar, dias e horários]</p>
+                    <a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Dr.+Jos%C3%A9+Machado+de+Souza+220+Jardins+Aracaju" target="_blank" rel="noopener">Ver no mapa</a>
+                </article>
+                <article class="local revelar" style="--i:1">
+                    <p class="local-cidade">Itabaiana · SE</p>
+                    <h3>Centro Médico Chiara</h3>
+                    <address>Itabaiana, Sergipe</address>
+                    <p class="pendente">[PENDENTE: endereço completo, dias e horários]</p>
+                    <a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+M%C3%A9dico+Chiara+Itabaiana+SE" target="_blank" rel="noopener">Ver no mapa</a>
+                </article>
+            </div>
+            <p class="centro pendente" style="margin:22px auto 0">[PENDENTE: atendimento on-line, convênio/recibo e atendimento de crianças]</p>
+        </div>
+    </section>
+
+    <!-- ============ PERGUNTAS FREQUENTES ============ -->
+    <section class="secao" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="conteiner">
+            <header class="cabeca centro">
+                <p class="sobretitulo">Dúvidas</p>
+                <h2 id="duvidas-titulo">Perguntas <em>frequentes</em></h2>
+            </header>
+            <div class="faq" style="max-width:780px;margin:0 auto">
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-b">A fisioterapia ajuda em enxaqueca?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-1" role="region" aria-labelledby="faq-1-b"><div><p>A fisioterapia pode fazer parte do cuidado, junto com o acompanhamento médico. O que faz sentido para cada pessoa só a avaliação mostra. <span class="pendente">[PENDENTE: validar texto com a Dra.]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-b">Preciso parar meu remédio?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-2" role="region" aria-labelledby="faq-2-b"><div><p>Não. Mudança de medicação é decisão do seu médico. A fisioterapia soma ao tratamento que você já faz.</p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-b">Preciso de encaminhamento médico?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-3" role="region" aria-labelledby="faq-3-b"><div><p><span class="pendente">[PENDENTE: resposta da Dra. Ivone]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-b">O que acontece na primeira avaliação?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-4" role="region" aria-labelledby="faq-4-b"><div><p>Escuta da sua história com a dor, avaliação do corpo e conversa sobre o plano de cuidado. <span class="pendente">[PENDENTE: duração e etapas reais]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-b">Quantas sessões são necessárias?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-5" role="region" aria-labelledby="faq-5-b"><div><p>Depende de cada pessoa e é definido depois da avaliação. Não existe número fixo.</p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-b">Atende convênio? Emite recibo?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-6" role="region" aria-labelledby="faq-6-b"><div><p><span class="pendente">[PENDENTE: resposta da Dra. Ivone]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-b">Atende em Itabaiana? E on-line?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-7" role="region" aria-labelledby="faq-7-b"><div><p>Há atendimento em Aracaju e em Itabaiana. <span class="pendente">[PENDENTE: atendimento on-line]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-b">Atende crianças?<svg aria-hidden="true"><use href="#i-mais"/></svg></button></h3>
+                    <div class="faq-resposta" id="faq-8" role="region" aria-labelledby="faq-8-b"><div><p><span class="pendente">[PENDENTE: resposta da Dra. Ivone]</span></p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SINAIS DE ALERTA ============ -->
+    <section class="secao alerta-secao" aria-labelledby="alerta-titulo">
+        <div class="conteiner">
+            <div class="alerta">
+                <div class="alerta-cabeca"><svg aria-hidden="true"><use href="#i-alerta"/></svg><h2 id="alerta-titulo">Quando procurar um médico</h2></div>
+                <p>Procure atendimento médico ou um serviço de urgência se a dor de cabeça vier com:</p>
+                <ul>
+                    <li>dor súbita e muito intensa, a pior já sentida;</li>
+                    <li>febre e rigidez na nuca;</li>
+                    <li>fraqueza, dormência, alteração da fala ou da visão, confusão ou desmaio;</li>
+                    <li>dor após uma batida na cabeça;</li>
+                    <li>dor nova depois dos 50 anos, na gestação, ou mudança clara do padrão habitual.</li>
+                </ul>
+                <p class="pendente">[PENDENTE: revisão da lista pela Dra. Ivone]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CHAMADA FINAL ============ -->
+    <section class="secao secao-escura chamada" aria-labelledby="chamada-titulo">
+        <img class="chamada-ornamento" src="assets/marca/simbolo-claro-720.webp" width="685" height="720" alt="" aria-hidden="true" loading="lazy">
+        <div class="conteiner">
+            <h2 id="chamada-titulo">Entender sua dor é o <em>primeiro passo</em></h2>
+            <p>Conte, pelo WhatsApp, o que você sente. Vamos ver juntos se a fisioterapia pode fazer parte do seu cuidado.</p>
+            <a class="botao botao-claro botao-destaque" href="#" data-wa data-wa-origin="cta_final"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="conteiner rodape-grade">
+        <div class="rodape-marca">
+            <img class="rodape-simbolo" src="assets/marca/simbolo-claro-128.webp" width="122" height="128" alt="" loading="lazy">
+            <p class="rodape-nome">Dra. Ivone Dantas</p>
+            <p class="rodape-slogan">Fisioterapia para dor de cabeça e enxaqueca</p>
+            <p class="rodape-dados">Maria Ivone Oliveira Dantas · Fisioterapeuta<br>CREFITO-17 261713-F <span class="pendente pendente-escuro">[PENDENTE: conferir nº]</span><br><span class="pendente pendente-escuro">[PENDENTE: razão social e CNPJ, se houver empresa]</span></p>
+        </div>
+        <div>
+            <h2 class="rodape-titulo">Aracaju</h2>
+            <address>Neo Office Jardins<br>Av. Dr. José Machado de Souza, 220<br>Jardins · CEP 49025-740</address>
+            <h2 class="rodape-titulo">Itabaiana</h2>
+            <address>Centro Médico Chiara<br><span class="pendente pendente-escuro">[PENDENTE: endereço]</span></address>
+        </div>
+        <div>
+            <h2 class="rodape-titulo">Contato</h2>
+            <a class="rodape-link" href="#" data-wa data-wa-origin="rodape"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+            <a class="rodape-link" href="https://www.instagram.com/draivonedantas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@draivonedantas</a>
+            <p class="pendente pendente-escuro">[PENDENTE: e-mail]</p>
+        </div>
+    </div>
+    <div class="rodape-base">
+        <p>© <span data-ano>2026</span> Dra. Ivone Dantas. As informações deste site têm caráter educativo e não substituem consulta, diagnóstico ou tratamento.</p>
+        <p><a href="politica-de-privacidade.html">Política de privacidade</a> · <button type="button" class="link-cookies" data-consent-open>Preferências de cookies</button></p>
+    </div>
+</footer>
+
+<a class="whats-flutuante" href="#" data-wa data-wa-origin="botao_flutuante" aria-label="Conversar pelo WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+
+<!-- FORMULÁRIO ANTES DO WHATSAPP (lead-form.js): todo botão com data-wa abre esta janela. No máximo quatro campos; nenhum
+     pede dado sensível. data-clarity-mask: o Microsoft Clarity não grava o que é digitado. Sem JavaScript, os botões vão direto ao WhatsApp. -->
+<div class="lead-modal" id="lead-modal" data-clarity-mask="true" hidden>
+    <div class="lead-fundo" data-lead-fechar></div>
+    <div class="lead-janela" role="dialog" aria-modal="true" aria-labelledby="lead-titulo" aria-describedby="lead-intro">
+        <button class="lead-fechar" type="button" data-lead-fechar aria-label="Fechar formulário"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <div class="lead-passo" id="lead-passo">
+            <span class="sobretitulo">Dra. Ivone Dantas</span>
+            <h2 id="lead-titulo">Agende sua <em>avaliação</em></h2>
+            <p class="lead-intro" id="lead-intro">Três respostas rápidas e a conversa abre no WhatsApp com a mensagem pronta. Não pedimos nada sobre a sua saúde.</p>
+            <form class="lead-form" id="lead-form" novalidate>
+                <fieldset class="lead-campo" id="lead-perfil">
+                    <legend>Em qual unidade você prefere ser atendido(a)?</legend>
+                    <div class="lead-escolhas">
+                        <label class="lead-escolha"><input type="radio" name="perfil" value="aracaju"><span>Aracaju</span></label>
+                        <label class="lead-escolha"><input type="radio" name="perfil" value="itabaiana"><span>Itabaiana</span></label>
+                        <label class="lead-escolha"><input type="radio" name="perfil" value="indefinido"><span>Ainda não sei</span></label>
+                    </div>
+                    <p class="lead-erro" id="lead-perfil-erro" hidden>Escolha uma opção.</p>
+                </fieldset>
+                <div class="lead-campo">
+                    <label for="lead-nome">Como podemos te chamar?</label>
+                    <input id="lead-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="given-name" required>
+                    <p class="lead-erro" id="lead-nome-erro" hidden>Escreva seu nome.</p>
+                </div>
+                <div class="lead-campo">
+                    <label for="lead-whatsapp">Seu WhatsApp com DDD</label>
+                    <input id="lead-whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" autocomplete="tel-national" maxlength="15" required>
+                    <p class="lead-erro" id="lead-whatsapp-erro" hidden>Confira o número, com DDD.</p>
+                </div>
+                <button class="botao botao-destaque lead-enviar" type="submit"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Continuar no WhatsApp</button>
+                <p class="lead-nota">Você confirma o envio da mensagem no WhatsApp. Suas respostas vão só para a conversa. <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+            </form>
+        </div>
+        <div class="lead-sucesso" id="lead-sucesso" hidden>
+            <span class="lead-sucesso-icone" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <h2 id="lead-sucesso-titulo" tabindex="-1">Tudo certo<span id="lead-sucesso-nome"></span>!</h2>
+            <p class="lead-intro">Abrimos o WhatsApp com a sua mensagem pronta. <strong>É só tocar em enviar por lá.</strong> Se ele não abriu, use o botão abaixo.</p>
+            <a class="botao botao-destaque lead-enviar" id="lead-sucesso-link" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Abrir o WhatsApp de novo</a>
+            <button class="lead-voltar" type="button" data-lead-fechar>Voltar ao site</button>
+        </div>
+    </div>
+</div>
+
+<!-- Aviso de cookies (consent.js): aparece até a pessoa escolher e reabre por "Preferências de cookies". -->
+<div class="cookie-aviso" id="aviso-cookies" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" aria-describedby="cookie-texto" hidden>
+    <p class="cookie-titulo" id="cookie-titulo">Sua privacidade</p>
+    <p class="cookie-texto" id="cookie-texto">Usamos cookies para entender como o site é usado e, se houver anúncios, medir os resultados. Você escolhe o que aceita. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
+    <div class="cookie-opcoes" hidden>
+        <label class="cookie-opcao"><input type="checkbox" id="cookie-estatistica"><span><strong>Estatística</strong>Google Analytics e Microsoft Clarity, para entender como o site é usado.</span></label>
+        <label class="cookie-opcao"><input type="checkbox" id="cookie-marketing"><span><strong>Marketing</strong>Google e Meta, para medir os anúncios.</span></label>
+    </div>
+    <div class="cookie-acoes">
+        <button class="cookie-botao" type="button" data-consent="recusar">Recusar</button>
+        <button class="cookie-botao cookie-botao-link" type="button" data-consent="personalizar">Personalizar</button>
+        <button class="cookie-botao cookie-botao-link" type="button" data-consent="salvar" hidden>Salvar escolha</button>
+        <button class="cookie-botao cookie-botao-principal" type="button" data-consent="aceitar">Aceitar</button>
+    </div>
+</div>
+
+<!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
+     e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
+<script src="eventos.js?v=20261207-01" defer></script>
+<script src="consent.js?v=20261207-01" defer></script>
+<script src="script.js?v=20261207-01" defer></script>
+<script src="lead-form.js?v=20261207-01" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Módulo de equipe: fichas ligadas por um fio e "quem atende o quê". Copie para o styles.css do projeto (ver README.md desta pasta). */
+/* Equipe: as fichas ficam ligadas por um fio, como elos de uma corrente */
+.equipe-cabeca { max-width: 680px; margin: 0 auto 36px; text-align: center; }
+.equipe-cabeca p:not(.marcador) { color: var(--texto-2); }
+.equipe-cabeca .marcador { margin-inline: auto; }
+.equipe-titulo { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+.equipe { position: relative; isolation: isolate; list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+/* No celular e no tablet, a ficha da fundadora ocupa a linha inteira; as outras ficam lado a lado */
+@media (max-width: 1023px) { .membro:first-child { grid-column: 1 / -1; } }
+.membro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 18px 22px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .8s var(--ease); }
+.membro-foto { width: 104px; height: 104px; margin-bottom: 14px; border-radius: 50%; object-fit: cover; border: 3px solid var(--fundo); box-shadow: 0 0 0 1px var(--acento), var(--sombra-leve); }
+.membro-sem-foto { display: block; background: var(--fundo-2); } /* sem foto autorizada: círculo neutro (ou o símbolo da marca) */
+.membro h4 { margin-bottom: .2em; font-size: 1.25rem; }
+.membro p { margin: 0; font-size: .82rem; color: var(--texto-2); }
+.membro-cargo { font-weight: 500; color: var(--acento-escuro) !important; }
+.membro-areas { margin-top: 10px !important; }
+.membro-vago { background: transparent; border-style: dashed; border-color: var(--suave); }
+@media (hover: hover) { .membro.visivel:hover { transform: translateY(-5px); box-shadow: var(--sombra); } }
+
