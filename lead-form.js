@@ -150,7 +150,10 @@
         document.body.classList.add("lead-aberto");
         requestAnimationFrame(() => modal.classList.add("aberto"));
         track("form_open", { form_id: "whatsapp_lead", cta_position: posicaoRastreio(origemBotao) });
-        setTimeout(() => form.querySelector('input[name="perfil"]').focus({ preventScroll: true }), 60);
+        // Botão de uma unidade (data-unidade): a resposta já vem marcada e o foco vai para o nome.
+        const unidade = botao.dataset.unidade && form.querySelector(`input[name="perfil"][value="${botao.dataset.unidade}"]`);
+        if (unidade) unidade.checked = true;
+        setTimeout(() => (unidade ? campos.nome : form.querySelector('input[name="perfil"]')).focus({ preventScroll: true }), 60);
     }
 
     function fechar() {
@@ -207,10 +210,10 @@
         ].join("\n");
         const origem = origemDaVisita();
         const numero = wa.numero || (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
-        const base = LINKS_POR_ORIGEM[origem] || (numero ? `https://wa.me/${numero}` : "https://wa.me/");
+        const base = LINKS_POR_ORIGEM[origem] || (numero.length >= 12 ? `https://wa.me/${numero}` : "https://wa.me/");
         const url = `${base}${base.includes("?") ? "&" : "?"}text=${encodeURIComponent(mensagem)}`;
 
-        // Rastreamento: só as respostas de múltipla escolha (quem será atendido não é dado de saúde).
+        // Rastreamento: só as respostas de múltipla escolha (a unidade preferida não é dado de saúde).
         // O nome nunca vai; o telefone só embaralhado, e é apagado do dataLayer logo depois.
         const lead = {
             form_id: "whatsapp_lead",

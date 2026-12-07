@@ -9,7 +9,7 @@
    Pelo rodapé ("Preferências de cookies") a pessoa revê a escolha. Ao retirar uma
    permissão que tinha dado, os cookies daquela categoria são apagados e a página
    recarrega, para as ferramentas pararem de vez.
-   >>> TROQUE o prefixo "site" (ivone_consent, ivoneConsent, ivone:consent) pelo nome do projeto, em todos os arquivos. <<<
+   Prefixo deste projeto: "ivone" (ivone_consent, ivoneConsent, ivone:consent).
    Os sites no GitHub Pages dividem a mesma origem (usuario.github.io), então o prefixo próprio evita que a escolha de
    cookies de um site valha para outro.
    ========================================================================== */

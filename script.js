@@ -12,13 +12,17 @@
     /* ---------- WhatsApp ----------
        O número vem da meta tag "whatsapp-number" no <head>.
        Para mudar o texto de um botão, mexa em "mensagens" pela origem (data-wa-origin). */
-    const numero = (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
+    // Só vale número completo (55 + DDD + número = 12 ou 13 dígitos); senão os botões abrem o WhatsApp sem destinatário.
+    const digitosMeta = (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
+    const numero = digitosMeta.length >= 12 ? digitosMeta : "";
     const base = "Olá! Vim pelo site e quero saber sobre a avaliação.";
     const mensagens = {
         // uma por data-wa-origin; as que não existirem usam a mensagem base
         situacoes: "Olá! Vim pelo site e quero conversar sobre o que sinto.",
         como_funciona: "Olá! Vim pelo site e quero saber como funciona a avaliação.",
-        rodape: "Olá! Vim pelo site e gostaria de conversar."
+        rodape: "Olá! Vim pelo site e gostaria de conversar.",
+        local_aracaju: "Olá! Vim pelo site e quero agendar uma avaliação em Aracaju.",
+        local_itabaiana: "Olá! Vim pelo site e quero agendar uma avaliação em Itabaiana."
     };
     const linkWhats = origem => {
         const texto = encodeURIComponent(mensagens[origem] || base);
