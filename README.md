@@ -3,8 +3,8 @@
 Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publicada** (`noindex, nofollow`). Nada vai ao ar sem aprovação do Felipe.
 
 ## Pendências de conteúdo (aparecem como `[PENDENTE]` no site)
-1. **Número do WhatsApp** (meta `whatsapp-number` no `index.html` e duas menções na `politica-de-privacidade.html`): sem ele, os botões abrem o WhatsApp sem destinatário.
-2. Registro: conferir CREFITO-17 261713-F (há 261313-F em uma publicação) e se existe RQE. Sem RQE, não usar "especialista" (a marca tem "Especializada": rever com a designer).
+1. ~~Número do WhatsApp~~: (79) 99684-7699, confirmado pelo Felipe em 07/12/2026. Falta só saber se o número de Itabaiana, (79) 99990-6290, deve aparecer.
+2. Registro: CREFITO-17 261713-F mantido por decisão do Felipe (07/12/2026); falta a carteira ou certidão para conferir (há 261313-F em uma publicação) e se existe RQE. Sem RQE, não usar "especialista" (a marca tem "Especializada": rever com a designer).
 3. Razão social, CNPJ e responsável técnico, se houver empresa.
 4. Condições e recursos realmente atendidos (DTM, zumbido, TENS, terapia manual etc.).
 5. Descrição real da avaliação: duração, o que examina, reavaliação e alta.
@@ -28,3 +28,8 @@ Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentad
 
 ## Para retomar o trabalho
 Ler `CLAUDE.md` do manual, depois este README. Testes: `NODE_PATH=$(npm root -g) node ferramentas/revisar.js index.html /tmp/capturas` e `node ferramentas/testar-fluxos.js index.html`.
+
+## Decisões do Felipe (07/12/2026)
+- WhatsApp do site: (79) 99684-7699.
+- Marca: só o símbolo + nome em texto até haver RQE ou logotipo revisado.
+- Registro: CREFITO-17 261713-F, com marcador de conferência.
