@@ -664,10 +664,15 @@ body.lead-aberto { overflow: hidden; }
    ========================================================================== */
 /* O título quebra por ideia, nunca no meio de "dor de cabeça" */
 .hero h1 { text-wrap: balance; }
-/* Um único elemento pulsa por vez: o botão do cabeçalho fica parado */
-.topo .botao-destaque { animation: none; box-shadow: 0 10px 22px -12px rgba(var(--cta-escuro-rgb), .6); }
-.topo .botao-destaque::after { display: none; }
-@media (hover: hover) { .topo .botao-destaque:hover { transform: translateY(-2px); } }
+/* Todos os botões de destaque seguem o padrão do cabeçalho: parados, sem pulso nem brilho; só sobem um pouco ao passar o mouse */
+.botao-destaque { animation: none; box-shadow: 0 10px 22px -12px rgba(var(--cta-escuro-rgb), .6); }
+.botao-destaque::after { display: none; }
+.botao-destaque svg { animation: none; }
+.botao-destaque.botao-claro { animation: none; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .55); }
+@media (hover: hover) {
+    .botao-destaque:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -12px rgba(var(--cta-escuro-rgb), .7); }
+    .botao-destaque.botao-claro:hover { box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .6); }
+}
 /* Tablet: texto e retrato lado a lado, em vez de a foto sozinha à esquerda */
 @media (min-width: 600px) and (max-width: 767px) { .hero-foto { margin-inline: auto; } }
 @media (min-width: 768px) and (max-width: 1023px) {
