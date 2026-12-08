@@ -410,22 +410,6 @@ body.lead-aberto { overflow: hidden; }
     .identificacao { left: -28px; }
 }
 
-/* ---------- Régua de credenciais (faixa de diferenciais: linha fina, não bloco colorido) ---------- */
-.regua { background: var(--superficie); border-block: 1px solid var(--linha); }
-.regua-lista { display: grid; grid-template-columns: 1fr 1fr; width: min(100% - 2 * var(--gutter), var(--largura)); margin: 0 auto; padding: 0; list-style: none; }
-.regua-lista li { display: grid; align-content: start; gap: 3px; padding: 20px 12px 18px; text-align: center; border-bottom: 1px solid var(--linha); }
-.regua-lista li:nth-child(odd) { border-right: 1px solid var(--linha); }
-.regua-lista li:nth-last-child(-n+2) { border-bottom: 0; }
-.regua-lista strong { font: 400 1.04rem/1.25 var(--fonte-titulo); color: var(--marca); text-wrap: balance; }
-.regua-lista span { font-size: .8rem; line-height: 1.4; color: var(--texto-2); }
-@media (min-width: 1024px) {
-    .regua-lista { grid-template-columns: repeat(4, 1fr); }
-    .regua-lista li { padding: 26px 22px; border-bottom: 0; border-right: 1px solid var(--linha); }
-    .regua-lista li:last-child { border-right: 0; }
-    .regua-lista strong { font-size: 1.15rem; }
-    .regua-lista span { font-size: .86rem; }
-}
-
 /* ---------- Cartões: ícone em sálvia clara, texto em navy ---------- */
 .cartao-icone { background: rgba(var(--salvia-rgb), .24); color: var(--marca); }
 .cartao-icone svg { width: 24px; height: 24px; }
@@ -664,11 +648,6 @@ body.lead-aberto { overflow: hidden; }
 @media (max-width: 1023px) { .situacoes .cartao:not(.cartao-convite) { align-content: start; grid-template-rows: auto 1fr; } }
 /* Locais: "Ver no mapa" sempre no pé do cartão */
 
-/* Régua: os itens com prova levam até ela (publicações, endereços) */
-.regua-lista a { display: grid; gap: 3px; color: inherit; text-decoration: none; border-radius: 10px; }
-.regua-lista a strong { text-decoration: underline; text-decoration-color: rgba(var(--acento-rgb), .35); text-underline-offset: 5px; text-decoration-thickness: 1px; transition: text-decoration-color .3s; }
-@media (hover: hover) { .regua-lista a:hover strong { text-decoration-color: var(--acento); } }
-
 /* O que levar na avaliação (dentro da faixa escura de "Como funciona") */
 .levar { max-width: 640px; margin: 40px auto 0; padding: 22px 22px 20px; border: 1px solid rgba(var(--fundo-rgb), .22); border-radius: var(--raio); background: rgba(var(--fundo-rgb), .06); }
 .levar h3 { margin: 0 0 .5em; font-size: 1.3rem; }
@@ -700,4 +679,50 @@ body.lead-aberto { overflow: hidden; }
     .identificacao span { font-size: .76rem; }
     .acoes { gap: 10px 22px; }
     .hero .botao { padding-inline: 22px; }
+}
+
+/* ==========================================================================
+   Régua de credenciais (proposta A): ícones lineares, fios finos e o símbolo da marca ao fundo
+   ========================================================================== */
+.regua { position: relative; overflow: hidden; background: var(--superficie); border-block: 1px solid var(--linha); }
+.regua::before { content: ""; position: absolute; left: -90px; top: 50%; width: 360px; height: 380px; background: url("assets/marca/simbolo-marinho-560.webp") center / contain no-repeat; opacity: .055; transform: translateY(-50%); pointer-events: none; }
+.regua-lista { position: relative; display: grid; width: min(100% - 2 * var(--gutter), var(--largura)); margin: 0 auto; padding: 0; list-style: none; }
+.regua-lista li { border-bottom: 1px solid var(--linha); }
+.regua-lista li:last-child { border-bottom: 0; }
+.regua-item { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; min-height: 64px; padding: 14px 4px; color: inherit; text-decoration: none; }
+.regua-item svg { width: 28px; height: 28px; justify-self: center; color: var(--marca-media); transition: transform .35s var(--ease), color .3s; }
+.regua-texto { display: grid; gap: 1px; }
+.regua-texto strong { font: 400 1.12rem/1.25 var(--fonte-titulo); color: var(--marca); }
+.regua-texto span { font-size: .82rem; line-height: 1.4; color: var(--texto-2); }
+/* Itens clicáveis: seta discreta à direita (celular) ou ao lado do subtítulo (computador) */
+a.regua-item { position: relative; padding-right: 30px; }
+a.regua-item::after { content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; border-top: 1.5px solid var(--acento); border-right: 1.5px solid var(--acento); transform: translateY(-50%) rotate(45deg); transition: transform .3s var(--ease); }
+a.regua-item:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: -3px; border-radius: 10px; }
+@media (hover: hover) {
+    a.regua-item:hover svg { transform: translateY(-2px); color: var(--acento); }
+    a.regua-item:hover::after { transform: translate(3px, -50%) rotate(45deg); }
+    a.regua-item:hover .regua-texto strong { color: var(--acento-escuro); }
+}
+.regua::before { opacity: .04; }
+/* Tablet: 2 x 2, em vez de quatro linhas largas com muito vazio */
+@media (min-width: 600px) and (max-width: 1023px) {
+    .regua-lista { grid-template-columns: 1fr 1fr; }
+    .regua-lista li { border-bottom: 1px solid var(--linha); }
+    .regua-lista li:nth-child(odd) { border-right: 1px solid var(--linha); }
+    .regua-lista li:nth-last-child(-n+2) { border-bottom: 0; }
+    .regua-item { padding-inline: 22px; }
+}
+@media (min-width: 1024px) {
+    .regua::before { left: calc(50% - 760px); width: 420px; height: 440px; opacity: .055; }
+    .regua-lista { grid-template-columns: repeat(4, 1fr); }
+    .regua-lista li { border-bottom: 0; border-right: 1px solid var(--linha); }
+    .regua-lista li:last-child { border-right: 0; }
+    .regua-item { grid-template-columns: 1fr; justify-items: center; gap: 10px; min-height: 0; padding: 30px 22px 28px; text-align: center; }
+    .regua-item svg { width: 32px; height: 32px; }
+    .regua-texto { justify-items: center; }
+    .regua-texto strong { font-size: 1.22rem; }
+    .regua-texto span { font-size: .88rem; }
+    a.regua-item { padding-right: 22px; }
+    a.regua-item::after { right: auto; left: 50%; top: auto; bottom: 10px; width: 6px; height: 6px; margin-left: -3px; transform: rotate(135deg); opacity: .8; }
+    @media (hover: hover) { a.regua-item:hover::after { transform: translateY(3px) rotate(135deg); } }
 }
