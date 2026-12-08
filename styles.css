@@ -682,47 +682,53 @@ body.lead-aberto { overflow: hidden; }
 }
 
 /* ==========================================================================
-   Régua de credenciais (proposta A): ícones lineares, fios finos e o símbolo da marca ao fundo
+   Régua de credenciais: cartão flutuante em cápsula, com as curvas do símbolo nas pontas
    ========================================================================== */
-.regua { position: relative; overflow: hidden; background: var(--superficie); border-block: 1px solid var(--linha); }
-.regua::before { content: ""; position: absolute; left: -90px; top: 50%; width: 360px; height: 380px; background: url("assets/marca/simbolo-marinho-560.webp") center / contain no-repeat; opacity: .055; transform: translateY(-50%); pointer-events: none; }
-.regua-lista { position: relative; display: grid; width: min(100% - 2 * var(--gutter), var(--largura)); margin: 0 auto; padding: 0; list-style: none; }
-.regua-lista li { border-bottom: 1px solid var(--linha); }
+:root { --salvia-escura: #587363; /* sálvia da marca escurecida para ícones (4,9:1 sobre a superfície) */ }
+.regua { position: relative; z-index: 2; padding: 0 0 clamp(8px, 2vw, 20px); background: var(--fundo); }
+.regua-lista { position: relative; display: grid; width: min(100% - 2 * var(--gutter), 1180px); margin: 0 auto; padding: 6px 0; list-style: none; overflow: hidden; border: 1px solid var(--linha); border-radius: 30px; background: var(--superficie); box-shadow: 0 1px 2px rgba(var(--marca-escura-rgb), .05), 0 22px 44px -26px rgba(var(--marca-escura-rgb), .35); }
+/* As curvas do símbolo, em sálvia, entrando pelas duas pontas do cartão */
+.regua-lista::before, .regua-lista::after { content: ""; position: absolute; top: 50%; width: 210px; height: 220px; background: url("assets/marca/simbolo-salvia-560.webp") center / contain no-repeat; opacity: .3; pointer-events: none; }
+.regua-lista::before { left: -120px; transform: translateY(-50%) rotate(-12deg); }
+.regua-lista::after { right: -120px; transform: translateY(-50%) scaleX(-1) rotate(-12deg); }
+.regua-lista li { position: relative; z-index: 1; margin-inline: 22px; border-bottom: 1px solid var(--linha); }
 .regua-lista li:last-child { border-bottom: 0; }
 .regua-item { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; min-height: 64px; padding: 14px 4px; color: inherit; text-decoration: none; }
-.regua-item svg { width: 28px; height: 28px; justify-self: center; color: var(--marca-media); transition: transform .35s var(--ease), color .3s; }
+.regua-item svg { width: 30px; height: 30px; justify-self: center; color: var(--salvia-escura); transition: transform .35s var(--ease), color .3s; }
 .regua-texto { display: grid; gap: 1px; }
 .regua-texto strong { font: 400 1.12rem/1.25 var(--fonte-titulo); color: var(--marca); }
 .regua-texto span { font-size: .82rem; line-height: 1.4; color: var(--texto-2); }
-/* Itens clicáveis: seta discreta à direita (celular) ou ao lado do subtítulo (computador) */
-a.regua-item { position: relative; padding-right: 30px; }
-a.regua-item::after { content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; border-top: 1.5px solid var(--acento); border-right: 1.5px solid var(--acento); transform: translateY(-50%) rotate(45deg); transition: transform .3s var(--ease); }
-a.regua-item:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: -3px; border-radius: 10px; }
+/* Itens clicáveis: subtítulo sublinhado fino e seta ao lado */
+a.regua-item .regua-texto span { text-decoration: underline; text-decoration-color: rgba(var(--marca-rgb), .35); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a.regua-item .regua-texto span::after { content: "→"; display: inline-block; margin-left: 6px; color: var(--marca); transition: transform .3s var(--ease); }
+a.regua-item:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: -3px; border-radius: 14px; }
 @media (hover: hover) {
-    a.regua-item:hover svg { transform: translateY(-2px); color: var(--acento); }
-    a.regua-item:hover::after { transform: translate(3px, -50%) rotate(45deg); }
+    a.regua-item:hover svg { transform: translateY(-2px); color: var(--marca); }
+    a.regua-item:hover .regua-texto span { text-decoration-color: var(--acento); }
+    a.regua-item:hover .regua-texto span::after { transform: translateX(4px); color: var(--acento); }
     a.regua-item:hover .regua-texto strong { color: var(--acento-escuro); }
 }
-.regua::before { opacity: .04; }
-/* Tablet: 2 x 2, em vez de quatro linhas largas com muito vazio */
+/* Tablet: 2 x 2 */
 @media (min-width: 600px) and (max-width: 1023px) {
-    .regua-lista { grid-template-columns: 1fr 1fr; }
-    .regua-lista li { border-bottom: 1px solid var(--linha); }
-    .regua-lista li:nth-child(odd) { border-right: 1px solid var(--linha); }
+    .regua-lista { grid-template-columns: 1fr 1fr; border-radius: 44px; padding: 8px 14px; }
+    .regua-lista li { margin-inline: 0; border-bottom: 1px solid var(--linha); }
     .regua-lista li:nth-last-child(-n+2) { border-bottom: 0; }
-    .regua-item { padding-inline: 22px; }
+    .regua-lista li:nth-child(odd)::after { content: ""; position: absolute; right: 0; top: 22%; bottom: 22%; width: 1px; background: var(--linha); }
+    .regua-item { padding-inline: 26px; }
 }
 @media (min-width: 1024px) {
-    .regua::before { left: calc(50% - 760px); width: 420px; height: 440px; opacity: .055; }
-    .regua-lista { grid-template-columns: repeat(4, 1fr); }
-    .regua-lista li { border-bottom: 0; border-right: 1px solid var(--linha); }
-    .regua-lista li:last-child { border-right: 0; }
-    .regua-item { grid-template-columns: 1fr; justify-items: center; gap: 10px; min-height: 0; padding: 30px 22px 28px; text-align: center; }
-    .regua-item svg { width: 32px; height: 32px; }
-    .regua-texto { justify-items: center; }
+    /* O cartão sobe sobre o fim do topo */
+    .regua { margin-top: -46px; padding-bottom: 8px; }
+    .regua-lista { grid-template-columns: repeat(4, 1fr); border-radius: 70px; padding: 4px 70px; }
+    .regua-lista::before, .regua-lista::after { width: 250px; height: 262px; }
+    .regua-lista::before { left: -140px; }
+    .regua-lista::after { right: -140px; }
+    .regua-lista li { margin-inline: 0; border-bottom: 0; }
+    /* divisória curta, no meio da altura */
+    .regua-lista li:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 24%; bottom: 24%; width: 1px; background: var(--linha); }
+    .regua-item { grid-template-columns: 1fr; justify-items: center; gap: 8px; min-height: 0; padding: 26px 18px 24px; text-align: center; }
+    .regua-item svg { width: 36px; height: 36px; }
+    .regua-texto { justify-items: center; gap: 3px; }
     .regua-texto strong { font-size: 1.22rem; }
     .regua-texto span { font-size: .88rem; }
-    a.regua-item { padding-right: 22px; }
-    a.regua-item::after { right: auto; left: 50%; top: auto; bottom: 10px; width: 6px; height: 6px; margin-left: -3px; transform: rotate(135deg); opacity: .8; }
-    @media (hover: hover) { a.regua-item:hover::after { transform: translateY(3px) rotate(135deg); } }
 }
