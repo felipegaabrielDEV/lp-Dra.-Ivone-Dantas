@@ -23,6 +23,8 @@
     --acento-escuro: #5C1E29;    /* o acento em texto pequeno sobre fundo claro */
     --acento-fundo: #6B242F;     /* fundo com texto claro */
     --acento-clara: #C3D1C1;     /* destaque sobre fundo escuro: sálvia clara */
+    /* Verde oficial do WhatsApp: só no botão flutuante, para o ícone ser reconhecido pela cor */
+    --whats: #25D366; --whats-escuro: #1EBE5A; --whats-rgb: 37, 211, 102;
     --cta: #6B242F;              /* botão de WhatsApp */
     --cta-escuro: #531A24;
     --cta-medio: #8A3544;
@@ -216,11 +218,11 @@ a.rodape-link:hover { color: var(--fundo); text-decoration: underline; }
 .rodape-base a { min-height: 44px; }
 
 /* ---------- Botão flutuante ---------- */
-.whats-flutuante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 800; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: var(--cta); color: var(--fundo); box-shadow: 0 14px 30px -10px rgba(var(--cta-rgb), .7), 0 4px 12px rgba(0, 0, 0, .18); transition: transform .3s var(--ease), opacity .3s; }
-.whats-flutuante::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--acento); animation: pulsa 2.6s var(--ease) infinite; pointer-events: none; }
+.whats-flutuante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 800; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: var(--whats); color: #fff; box-shadow: 0 14px 30px -10px rgba(var(--whats-rgb), .75), 0 4px 12px rgba(0, 0, 0, .2); transition: transform .3s var(--ease), opacity .3s, background .3s; }
+.whats-flutuante::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--whats); animation: pulsa 2.6s var(--ease) infinite; pointer-events: none; }
 @keyframes pulsa { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
 .whats-flutuante svg { width: 30px; height: 30px; }
-@media (hover: hover) { .whats-flutuante:hover { transform: scale(1.07); } }
+@media (hover: hover) { .whats-flutuante:hover { transform: scale(1.07); background: var(--whats-escuro); } }
 
 /* ---------- Revelar ao rolar (com escalonamento por --i) ---------- */
 .js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
