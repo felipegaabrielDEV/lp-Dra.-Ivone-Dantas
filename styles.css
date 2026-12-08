@@ -677,3 +677,25 @@ body.lead-aberto { overflow: hidden; }
 @media (min-width: 1024px) { .levar { max-width: 760px; } }
 /* Autoria da revisão, sob as perguntas frequentes */
 .revisao { max-width: 780px; margin: 22px auto 0; font-size: .86rem; line-height: 1.5; text-align: center; color: var(--texto-2); }
+
+/* ==========================================================================
+   Bloco 1 (cabeçalho e topo): refinos
+   ========================================================================== */
+/* O título quebra por ideia, nunca no meio de "dor de cabeça" */
+.hero h1 { text-wrap: balance; }
+/* Um único elemento pulsa por vez: o botão do cabeçalho fica parado */
+.topo .botao-destaque { animation: none; box-shadow: 0 10px 22px -12px rgba(var(--cta-escuro-rgb), .6); }
+.topo .botao-destaque::after { display: none; }
+@media (hover: hover) { .topo .botao-destaque:hover { transform: translateY(-2px); } }
+/* Tablet: texto e retrato lado a lado, em vez de a foto sozinha à esquerda */
+@media (min-width: 600px) and (max-width: 767px) { .hero-foto { margin-inline: auto; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero-grade { grid-template-columns: minmax(0, 1fr) 300px; gap: 44px; }
+    .hero h1 { font-size: clamp(2.3rem, 5.6vw, 3rem); }
+    .hero-foto { max-width: 300px; }
+    .identificacao { left: -18px; right: 14px; max-width: none; padding: 11px 14px; }
+    .identificacao strong { font-size: 1.05rem; }
+    .identificacao span { font-size: .76rem; }
+    .acoes { gap: 10px 22px; }
+    .hero .botao { padding-inline: 22px; }
+}
