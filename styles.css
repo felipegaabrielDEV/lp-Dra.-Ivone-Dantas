@@ -752,6 +752,17 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     .regua-item::before, .regua-item svg, .regua-texto strong, .regua-lista::before, .regua-lista::after { transition: none; }
     .regua-item:hover svg { transform: none; }
 }
+/* Celular: quatro cartões separados, com selo de sálvia no ícone (em vez de uma lista colada) */
+@media (max-width: 599px) {
+    .regua-lista { gap: 12px; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .regua-lista::before, .regua-lista::after { display: none; }
+    .regua-lista li { margin: 0; border: 1px solid var(--linha); border-radius: 22px; background: var(--superficie); box-shadow: 0 1px 2px rgba(var(--marca-escura-rgb), .05), 0 14px 26px -20px rgba(var(--marca-escura-rgb), .4); }
+    .regua-lista li:last-child { border: 1px solid var(--linha); }
+    .regua-item { grid-template-columns: 46px 1fr; gap: 14px; min-height: 0; padding: 14px 16px; border-radius: 22px; }
+    .regua-item svg { box-sizing: border-box; width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: rgba(var(--salvia-rgb), .26); }
+    .regua-item::before { inset: 0; border-radius: 22px; }
+    a.regua-item:active { transform: scale(.985); }
+}
 /* Tablet: 2 x 2 */
 @media (min-width: 600px) { .regua-lista::before, .regua-lista::after { width: 210px; height: 220px; opacity: .3; } .regua-lista::before { left: -120px; } .regua-lista::after { right: -120px; } .situacoes::before { right: -12%; opacity: .13; } .situacoes::after { left: -14%; } }
 @media (min-width: 600px) and (max-width: 1023px) {
