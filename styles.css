@@ -152,7 +152,7 @@ body.sem-marcadores .pendente { display: none; }
 .topo-dentro { width: min(100% - 2 * var(--gutter), var(--largura)); margin-inline: auto; height: var(--header-h); display: flex; align-items: center; gap: 20px; }
 .marca { display: flex; align-items: center; text-decoration: none; margin-right: auto; min-width: 0; min-height: 44px; }
 .menu { display: none; gap: 26px; }
-.menu a { font-size: .88rem; font-weight: 400; text-decoration: none; color: var(--texto-2); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.menu a { white-space: nowrap; font-size: .88rem; font-weight: 400; text-decoration: none; color: var(--texto-2); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .menu a:hover, .menu a.ativo { color: var(--acento-escuro); border-color: currentColor; }
 .menu-botao { width: 48px; height: 48px; display: grid; place-content: center; gap: 6px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
 .menu-botao span { display: block; width: 24px; height: 2px; background: var(--texto); border-radius: 2px; transition: transform .3s var(--ease); }
@@ -595,8 +595,9 @@ body.lead-aberto { overflow: hidden; }
 @media (max-width: 599px) { .acoes { flex-direction: column; align-items: stretch; } .acoes .botao { width: 100%; } .acoes .link-seta { align-self: center; } }
 
 /* Telas largas: o menu aparece e o botão do menu some */
-@media (min-width: 1024px) {
-    :root { --header-h: 86px; }
+@media (min-width: 1024px) { :root { --header-h: 86px; } }
+/* Com 7 links, o menu horizontal só cabe a partir de 1180 px; abaixo disso fica o botão de menu (hambúrguer) */
+@media (min-width: 1180px) {
     .menu { display: flex; }
     .menu-botao, .menu-movel { display: none !important; }
     .so-desktop { display: inline-flex !important; }
