@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261209-09">
+    <link rel="stylesheet" href="styles.css?v=20261209-10">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -80,6 +80,10 @@
     <symbol id="i-livro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5ZM12 6.5v13M6.5 8.5c1.2 0 2.2.2 3 .6M6.5 11.5c1.2 0 2.2.2 3 .6M17.5 8.5c-1.2 0-2.2.2-3 .6M17.5 11.5c-1.2 0-2.2.2-3 .6"/></symbol>
     <symbol id="i-escudo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 5.8v5.6c0 4.4 2.8 7.8 7 9.6 4.2-1.8 7-5.2 7-9.6V5.8L12 3ZM12 8.5v6M9 11.5h6"/></symbol>
     <symbol id="i-balao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-pulso" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12.5h4l2-4.5 3.2 10L15 7l1.8 5.5H21"/></symbol>
+    <symbol id="i-termometro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0ZM12 9.5v6.3"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-cabeca-sinal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8.5 20.5v-3.2C6.3 16 5 13.6 5 11a7 7 0 0 1 14 0c0 .9-.2 1.7-.5 2.4l1.3 1.9a.7.7 0 0 1-.6 1.1H17v3.6M8.5 10.5h1.6l1-2 1.6 4 1-2h1.8"/></symbol>
+    <symbol id="i-cabeca-impacto" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6.5 21v-3.2C4.3 16.5 3 14.1 3 11.5a7 7 0 0 1 9-6.7M17 11.5c0 .9-.2 1.7-.5 2.4l1.3 1.9a.7.7 0 0 1-.6 1.1H15v4M17.5 2.5v2.2M21.3 4.2l-1.6 1.6M22.5 8.5h-2.2M13.7 4.2l1.6 1.6"/></symbol>
     <symbol id="i-alerta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4 3 19.5h18L12 4Zm0 5.5v5M12 17.2v.1"/></symbol>
     <symbol id="i-pino" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-capelo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m12 4.5 9 4.2-9 4.2-9-4.2 9-4.2ZM6.5 11v4.2c0 1.2 2.5 2.6 5.5 2.6s5.5-1.4 5.5-2.6V11M21 8.7v5"/></symbol>
@@ -484,20 +488,23 @@
     <section class="secao alerta-secao" aria-labelledby="alerta-titulo">
         <div class="conteiner">
             <div class="alerta">
-                <div class="alerta-cabeca"><span class="alerta-icone" aria-hidden="true"><svg><use href="#i-alerta"/></svg></span><div><p class="alerta-rotulo">Sua segurança em primeiro lugar</p><h2 id="alerta-titulo">Sinais que pedem atenção imediata</h2></div></div>
+                <span class="alerta-icone" aria-hidden="true"><svg><use href="#i-alerta"/></svg></span>
+                <p class="alerta-rotulo">Sua segurança em primeiro lugar</p>
+                <h2 id="alerta-titulo">Sinais que pedem <em>atenção imediata</em></h2>
                 <p class="alerta-intro">Alguns sinais não esperam. Se a dor de cabeça vier com qualquer um destes, vá a um pronto-atendimento ou ligue 192 (SAMU), antes de qualquer sessão:</p>
                 <ul class="alerta-lista">
-                    <li>dor súbita e muito intensa, a pior já sentida;</li>
-                    <li>febre e rigidez na nuca;</li>
-                    <li>fraqueza, dormência, alteração da fala ou da visão, confusão ou desmaio;</li>
-                    <li>dor após uma batida na cabeça;</li>
-                    <li>dor nova depois dos 50 anos, na gestação, ou mudança clara do padrão habitual.</li>
+                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-pulso"/></svg></span><b class="alerta-num" aria-hidden="true">01</b><span class="alerta-item-texto">dor súbita e muito intensa, a pior já sentida;</span></li>
+                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-termometro"/></svg></span><b class="alerta-num" aria-hidden="true">02</b><span class="alerta-item-texto">febre e rigidez na nuca;</span></li>
+                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-cabeca-sinal"/></svg></span><b class="alerta-num" aria-hidden="true">03</b><span class="alerta-item-texto">fraqueza, dormência, alteração da fala ou da visão, confusão ou desmaio;</span></li>
+                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-cabeca-impacto"/></svg></span><b class="alerta-num" aria-hidden="true">04</b><span class="alerta-item-texto">dor após uma batida na cabeça;</span></li>
+                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-calendario"/></svg></span><b class="alerta-num" aria-hidden="true">05</b><span class="alerta-item-texto">dor nova depois dos 50 anos, na gestação, ou mudança clara do padrão habitual.</span></li>
                 </ul>
                 <p class="pendente">[PENDENTE: revisão da lista pela Dra. Ivone]</p>
-                <div class="alerta-convite">
-                    <div><h3>Já tentou vários caminhos e a dor continua?</h3><p>Conte o que você já fez. A avaliação é individual e parte da sua história, sem pressa.</p></div>
-                    <a class="botao botao-destaque" href="#" data-wa data-wa-origin="alerta"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp<span aria-hidden="true" class="botao-seta">→</span></a>
-                </div>
+            </div>
+            <div class="alerta-convite">
+                <span class="alerta-convite-simbolo" aria-hidden="true"><img src="assets/marca/simbolo-claro-560.webp" width="560" height="585" alt="" loading="lazy"></span>
+                <div class="alerta-convite-texto"><h3>Já tentou vários caminhos <em>e a dor continua?</em></h3><p>Conte o que você já fez. A avaliação é individual e parte da sua história, sem pressa.</p></div>
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="alerta"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp<span aria-hidden="true" class="botao-seta">→</span></a>
             </div>
         </div>
     </section>
@@ -604,9 +611,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261209-09" defer></script>
-<script src="consent.js?v=20261209-09" defer></script>
-<script src="script.js?v=20261209-09" defer></script>
-<script src="lead-form.js?v=20261209-09" defer></script>
+<script src="eventos.js?v=20261209-10" defer></script>
+<script src="consent.js?v=20261209-10" defer></script>
+<script src="script.js?v=20261209-10" defer></script>
+<script src="lead-form.js?v=20261209-10" defer></script>
 </body>
 </html>

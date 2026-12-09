@@ -1092,25 +1092,72 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 }
 
 /* =========================================================
-   Sinais que pedem atenção imediata (antes "Quando procurar
-   um médico"): segurança em primeiro lugar + convite para
-   quem já tentou vários caminhos.
+   Sinais que pedem atenção imediata (ref. ChatGPT, adaptada):
+   cartão claro com selo de alerta no canto, sinais numerados
+   com ícones, e faixa marinho de convite logo abaixo.
    ========================================================= */
-.alerta { max-width: 980px; gap: 18px; padding: clamp(24px, 4vw, 38px); border-radius: 28px; box-shadow: 0 26px 46px -30px rgba(var(--marca-escura-rgb), .35); }
-.alerta-cabeca { align-items: center; gap: 16px; }
-.alerta-icone { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: rgba(var(--acento-rgb), .09); box-shadow: inset 0 0 0 1px rgba(var(--acento-rgb), .25); }
-.alerta-icone svg { width: 26px; height: 26px; color: var(--acento); }
-.alerta-rotulo { margin: 0 0 4px; font-size: .7rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--acento); }
-.alerta-intro { max-width: 62ch; font-size: 1rem !important; color: var(--texto) !important; }
-.alerta .alerta-lista { grid-template-columns: 1fr; gap: 0; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--linha); }
-.alerta-lista li { position: relative; padding: 13px 0 13px 24px; border-bottom: 1px solid var(--linha); font-size: .98rem; }
-.alerta-lista li::before { content: ""; position: absolute; left: 4px; top: calc(13px + .78em); width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
-@media (min-width: 760px) {
+.alerta-secao { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(48px, 7vw, 88px); }
+.alerta-secao::before { content: ""; position: absolute; z-index: -1; right: -4%; top: 2%; width: clamp(170px, 24vw, 330px); aspect-ratio: 560 / 585; background: url("assets/marca/simbolo-salvia-suave-560.webp") center / contain no-repeat; transform: rotate(14deg); opacity: .75; pointer-events: none; }
+.alerta-secao::after { content: ""; position: absolute; z-index: -2; left: -10%; bottom: -30%; width: 70%; height: 60%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--superficie-rgb), .7), transparent); pointer-events: none; }
+
+.alerta { position: relative; display: block; max-width: 1080px; margin: 0 auto; padding: clamp(30px, 4.4vw, 52px) clamp(22px, 4.4vw, 56px) clamp(24px, 3.6vw, 40px); border: 0; border-radius: 34px; background: rgba(var(--superficie-rgb), .94); box-shadow: 0 0 0 1px rgba(var(--marca-rgb), .06), 0 30px 60px -36px rgba(var(--marca-escura-rgb), .4); }
+.alerta-icone { position: absolute; left: clamp(-12px, -1vw, 0px); top: clamp(-14px, -1.4vw, -4px); display: grid; place-items: center; width: clamp(64px, 7vw, 92px); height: clamp(64px, 7vw, 92px); border-radius: 50%; background: var(--superficie); box-shadow: inset 0 0 0 1.5px var(--acento), 0 0 0 8px rgba(var(--fundo-rgb), .9), 0 14px 26px -14px rgba(var(--marca-escura-rgb), .4); }
+.alerta-icone svg { width: 44%; height: 44%; color: var(--acento); }
+.alerta-rotulo, .alerta h2, .alerta-intro { padding-left: clamp(52px, 6.4vw, 70px); }
+.alerta-rotulo { display: flex; align-items: center; gap: 16px; margin: 0 0 10px !important; font-size: .7rem !important; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--marca) !important; }
+.alerta-rotulo::after { content: ""; flex: 0 1 300px; height: 1px; background: rgba(var(--acento-rgb), .4); }
+.alerta h2 { margin: 0 0 .4em; font-size: clamp(1.7rem, 3.8vw, 2.7rem); line-height: 1.1; color: var(--marca); }
+.alerta h2 em { font-style: normal; color: var(--acento); }
+.alerta .alerta-intro { max-width: 70ch; margin: 0 0 clamp(18px, 2.6vw, 28px); font-size: clamp(.98rem, 1.3vw, 1.08rem); color: var(--texto); }
+
+.alerta .alerta-lista { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; }
+.alerta-lista li { display: grid; grid-template-columns: 54px 62px 1fr; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linha); font-size: .98rem; color: var(--texto-2); transition: background-color .4s var(--ease); }
+.alerta-lista li:first-child { border-top: 0; }
+.alerta-item-icone { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(var(--salvia-rgb), .2); color: var(--marca); transition: background-color .4s var(--ease), color .4s var(--ease), transform .5s var(--ease); }
+.alerta-item-icone svg { width: 24px; height: 24px; }
+.alerta-num { padding-right: 14px; border-right: 1px solid rgba(var(--acento-rgb), .4); font: 400 clamp(1.5rem, 2.2vw, 1.85rem)/1 var(--fonte-titulo); color: var(--acento); }
+.alerta-item-texto { line-height: 1.5; }
+.alerta .pendente { margin-top: 16px; }
+
+@media (min-width: 1024px) {
     .alerta .alerta-lista { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .alerta-lista li:nth-child(2) { border-top: 0; }
     .alerta-lista li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.alerta-convite { display: grid; gap: 18px; align-items: center; margin-top: 6px; padding: clamp(20px, 3vw, 28px); border-radius: 22px; background: linear-gradient(135deg, rgba(var(--salvia-rgb), .22), rgba(var(--salvia-rgb), .1)); box-shadow: inset 0 0 0 1px rgba(var(--salvia-rgb), .35); }
-.alerta-convite h3 { margin: 0 0 .25em; font-size: clamp(1.2rem, 2.6vw, 1.5rem); color: var(--marca); }
-.alerta-convite p { font-size: .96rem; }
-.alerta-convite .botao { justify-self: center; }
-@media (min-width: 760px) { .alerta-convite { grid-template-columns: 1fr auto; gap: 30px; } }
+@media (hover: hover) {
+    .alerta-lista li:hover .alerta-item-icone { background: var(--marca); color: var(--fundo); transform: scale(1.05); }
+}
+
+/* Faixa de convite */
+.alerta-convite { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 22px; align-items: center; max-width: 1080px; margin: clamp(22px, 3vw, 34px) auto 0; padding: clamp(28px, 4vw, 46px) clamp(22px, 4.4vw, 56px); border-radius: 34px; background: radial-gradient(90% 140% at 100% 0%, var(--marca-media), transparent 60%), linear-gradient(160deg, var(--marca), var(--marca-escura)); color: var(--fundo); box-shadow: 0 30px 60px -34px rgba(var(--marca-noite-rgb), .7); }
+.alerta-convite::after { content: ""; position: absolute; z-index: -1; right: -12%; top: -60%; width: 70%; aspect-ratio: 1; border: 1px solid rgba(var(--fundo-rgb), .14); border-radius: 50%; pointer-events: none; }
+.alerta-convite-simbolo { display: none; }
+.alerta-convite-simbolo img { width: 100%; height: auto; opacity: .7; }
+.alerta-convite h3 { margin: 0 0 .35em; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.12; color: var(--fundo); }
+.alerta-convite h3 em { font-style: normal; color: var(--acento-clara); }
+.alerta-convite p { margin: 0; max-width: 46ch; font-size: clamp(.98rem, 1.3vw, 1.08rem); color: rgba(var(--fundo-rgb), .86); }
+.alerta-convite .botao { justify-self: start; border-color: rgba(var(--fundo-rgb), .3); }
+@media (min-width: 1024px) {
+    .alerta-convite { grid-template-columns: auto 1fr auto; gap: 34px; }
+    .alerta-convite-simbolo { display: block; width: clamp(70px, 8vw, 104px); padding-right: 34px; border-right: 1px solid rgba(var(--fundo-rgb), .2); box-sizing: content-box; }
+    .alerta-convite .botao { justify-self: end; }
+}
+
+@media (max-width: 1023px) { .alerta-rotulo::after { content: none; } }
+
+/* Celular */
+@media (max-width: 599px) {
+    .alerta { border-radius: 28px; padding-top: 34px; }
+    .alerta-icone { left: 16px; top: -30px; width: 60px; height: 60px; box-shadow: inset 0 0 0 1.5px var(--acento), 0 0 0 6px var(--fundo-2), 0 12px 22px -12px rgba(var(--marca-escura-rgb), .4); }
+    .alerta-rotulo, .alerta h2, .alerta-intro { padding-left: 0; }
+    .alerta-rotulo { margin-top: 10px !important; letter-spacing: .22em; }
+    .alerta-lista li { grid-template-columns: 44px 50px 1fr; gap: 12px; }
+    .alerta-rotulo::after { content: none; }
+    .alerta-item-icone { width: 44px; height: 44px; }
+    .alerta-item-icone svg { width: 20px; height: 20px; }
+    .alerta-num { padding-right: 12px; font-size: 1.35rem; }
+    .alerta-convite { border-radius: 28px; text-align: center; }
+    .alerta-convite p { margin-inline: auto; }
+    .alerta-convite .botao { justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) { .alerta-lista li, .alerta-item-icone { transition: none; } }
