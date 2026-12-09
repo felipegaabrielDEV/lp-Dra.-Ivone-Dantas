@@ -1224,3 +1224,40 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 @media (hover: hover) { .situacoes .cartao-com-foto:hover .cartao-foto img { transform: scale(1.06); } }
 .situacoes-nota { margin: 18px 0 0; text-align: center; font-size: .8rem; color: var(--texto-2); }
 @media (prefers-reduced-motion: reduce) { .situacoes .cartao-foto img { transition: none; } }
+
+/* =========================================================
+   Como a fisioterapia entra (ref. ChatGPT): no computador,
+   título centralizado e as 4 etapas em colunas, ligadas por
+   um fio ondulado com marcadores. Celular e tablet mantêm a
+   linha do tempo vertical.
+   ========================================================= */
+@media (min-width: 1024px) {
+    .abordagem-grade { grid-template-columns: 1fr; grid-template-areas: "cabeca" "pilares"; row-gap: 26px; }
+    .abordagem .cabeca { max-width: 760px; margin-inline: auto; text-align: center; }
+    .abordagem .cabeca h2 { font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
+    .abordagem .sobretitulo::before, .abordagem .sobretitulo::after { content: ""; width: 90px; height: 1px; background: currentColor; }
+    .abordagem .cabeca p:not(.sobretitulo) { max-width: 56ch; margin-inline: auto; font-size: 1.08rem; }
+
+    .abordagem .pilares { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 74px 0 0; align-items: stretch; }
+    .abordagem .pilares::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 60px; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'%3E%3Cpath d='M0 48 C60 48 80 42 125 42 S300 14 375 14 S560 42 625 42 S820 22 875 22 S960 30 1000 30' fill='none' stroke='%238B9C8A' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .abordagem .pilar { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 26px 32px; border-radius: 30px; }
+    /* marcadores sobre o fio (alturas acompanham a onda) */
+    .abordagem .pilar::before { left: 50%; top: auto; margin: 0 0 0 -7px; width: 14px; height: 14px; }
+    .abordagem .pilar:nth-child(1)::before { top: calc(42px - 74px - 7px); }
+    .abordagem .pilar:nth-child(2)::before { top: calc(14px - 74px - 7px); }
+    .abordagem .pilar:nth-child(3)::before { top: calc(42px - 74px - 7px); }
+    .abordagem .pilar:nth-child(4)::before { top: calc(22px - 74px - 7px); }
+    .abordagem .pilar::after { box-shadow: inset 0 -3px 0 var(--acento); }
+    .abordagem .pilar-icone { position: relative; z-index: 1; width: 70px; height: 70px; margin-bottom: 18px; background: #E3E6DE; box-shadow: 0 0 0 6px var(--superficie); }
+    .abordagem .pilar-icone svg { width: 30px; height: 30px; }
+    .abordagem .pilar-num { position: absolute; z-index: -1; left: auto; right: 16px; top: 12px; padding: 0; font-size: clamp(2.8rem, 4.4vw, 4.6rem); line-height: 1; color: rgba(var(--marca-rgb), .08); pointer-events: none; }
+    .abordagem .pilar > div { padding: 0; border: 0; }
+    .abordagem .pilar h3 { position: relative; margin: 0 0 22px; font-size: 1.42rem; }
+    .abordagem .pilar h3::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 52px; height: 1.5px; margin-left: -26px; background: var(--acento); transition: width .5s var(--ease), margin-left .5s var(--ease); }
+    .abordagem .pilar p { font-size: .97rem; line-height: 1.6; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+    .js .abordagem .pilar.visivel:hover, .abordagem .pilar:hover { transform: translateY(-8px); border-color: rgba(var(--acento-rgb), .35); }
+    .abordagem .pilar:hover .pilar-num { color: rgba(var(--acento-rgb), .12); transform: none; }
+    .abordagem .pilar:hover h3::after { width: 96px; margin-left: -48px; }
+}
