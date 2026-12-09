@@ -1345,3 +1345,73 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 }
 @keyframes marcadorPulsoClaro { 0% { box-shadow: 0 0 0 4px var(--marca-escura), 0 0 0 4px rgba(195, 209, 193, .5); } 100% { box-shadow: 0 0 0 4px var(--marca-escura), 0 0 0 20px rgba(195, 209, 193, 0); } }
 @media (prefers-reduced-motion: reduce) { .passos-fio .fio-energia { animation: none; opacity: 0; } .passos-fio .fio-progresso, .passos-wrap .passo-icone { transition: none; } .passos-wrap .passo:hover::before { animation: none; } }
+
+/* =========================================================
+   Como funciona, versão 2: cartões editoriais alinhados à
+   esquerda, numeral em contorno, haste ligando o marcador do
+   fio ao cartão, trilha de 4 segmentos mostrando a etapa, e a
+   faixa "O que levar" com ícones e o botão integrado.
+   ========================================================= */
+#como-funciona { position: relative; isolation: isolate; }
+#como-funciona::before { content: ""; position: absolute; z-index: -1; right: -170px; top: -150px; width: 480px; height: 500px; background: url("assets/marca/simbolo-claro-suave-560.webp") center / contain no-repeat; opacity: .22; pointer-events: none; transform: rotate(-12deg); }
+#como-funciona::after { content: ""; position: absolute; z-index: -1; left: -200px; bottom: -220px; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--salvia-rgb), .16), transparent); pointer-events: none; }
+.passo-haste, .passo-etapas { display: none; }
+
+/* Faixa "O que levar" (todas as larguras) */
+.levar-faixa { position: relative; max-width: 760px; margin: 44px auto 0; padding: 26px 22px 24px; border: 1px solid rgba(var(--fundo-rgb), .16); border-radius: 26px; background: linear-gradient(140deg, rgba(var(--fundo-rgb), .09), rgba(var(--fundo-rgb), .025)); box-shadow: inset 0 1px 0 rgba(var(--fundo-rgb), .1), 0 30px 50px -36px rgba(0, 0, 0, .7); overflow: hidden; }
+.levar-faixa .levar { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.levar-faixa .levar h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 1.35rem; }
+.levar-faixa .levar h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(195, 209, 193, .5), transparent); }
+.levar-faixa .levar ul { gap: 14px; }
+.levar-faixa .levar li { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 14px; padding: 0; }
+.levar-faixa .levar li::before { content: none; }
+.levar-icone { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(var(--fundo-rgb), .08); box-shadow: inset 0 0 0 1px rgba(195, 209, 193, .35); color: var(--acento-clara); transition: background .35s var(--ease), color .35s var(--ease), transform .45s var(--ease); }
+.levar-icone svg { width: 20px; height: 20px; }
+.levar-faixa .passos-acao { margin-top: 24px; text-align: center; }
+.levar-faixa .passos-acao .botao { width: 100%; justify-content: center; }
+@media (min-width: 600px) { .levar-faixa .passos-acao .botao { width: auto; } }
+@media (hover: hover) {
+    .levar-faixa .levar li:hover .levar-icone { background: var(--acento-clara); color: var(--marca-escura); transform: rotate(-6deg) scale(1.06); }
+}
+
+@media (min-width: 1024px) {
+    /* Cartões */
+    .passos-wrap .passo { align-items: flex-start; text-align: left; padding: 30px 28px 26px; border-radius: 28px; background: linear-gradient(90deg, transparent, rgba(195, 209, 193, .55), transparent) top center / 70% 1px no-repeat, linear-gradient(165deg, rgba(var(--fundo-rgb), .11), rgba(var(--fundo-rgb), .025) 70%); }
+    .passos-wrap .passo-icone { width: 58px; height: 58px; margin-bottom: 26px; }
+    .passos-wrap .passo-icone svg { width: 26px; height: 26px; }
+    .passos-wrap .passo-num { z-index: 0; right: 26px; top: 26px; font-size: 3.1rem; color: rgba(195, 209, 193, .34); letter-spacing: .02em; transition: color .45s var(--ease), transform .5s var(--ease); }
+    .passos-wrap .passo h3 { margin: 0 0 26px; font-size: 1.38rem; line-height: 1.25; }
+    .passos-wrap .passo h3::after { left: 0; margin-left: 0; width: 34px; bottom: -13px; }
+    .passos-wrap .passo p { color: var(--suave-clara); }
+    .passos-wrap .passo .pendente { margin-top: 10px; }
+
+    /* Haste: liga o marcador do fio ao topo do cartão */
+    .passo-haste { display: block; position: absolute; left: 50%; bottom: 100%; width: 1px; margin-left: -.5px; background: linear-gradient(to bottom, rgba(195, 209, 193, .55), rgba(195, 209, 193, .08)); transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+    .passos-wrap .passo:nth-child(1) .passo-haste, .passos-wrap .passo:nth-child(3) .passo-haste { height: 21px; }
+    .passos-wrap .passo:nth-child(2) .passo-haste { height: 49px; }
+    .passos-wrap .passo:nth-child(4) .passo-haste { height: 41px; }
+
+    /* Trilha de 4 segmentos: mostra em que etapa o cartão está */
+    .passo-etapas { display: block; width: 100%; height: 3px; margin-top: auto; padding-top: 0; border-top: 26px solid transparent; background-clip: content-box; box-sizing: content-box; background: linear-gradient(90deg, var(--acento-clara) 0 var(--feito), rgba(var(--fundo-rgb), .14) 0) content-box; -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(25% - 5px), transparent 0 25%) content-box; mask: repeating-linear-gradient(90deg, #000 0 calc(25% - 5px), transparent 0 25%) content-box; transition: --feito .6s var(--ease); }
+    .passos-wrap .passo:nth-child(1) .passo-etapas { --feito: 25%; }
+    .passos-wrap .passo:nth-child(2) .passo-etapas { --feito: 50%; }
+    .passos-wrap .passo:nth-child(3) .passo-etapas { --feito: 75%; }
+    .passos-wrap .passo:nth-child(4) .passo-etapas { --feito: 100%; }
+
+    /* Faixa "O que levar" em linha, com o botão à direita */
+    .levar-faixa { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 44px; max-width: 1180px; margin-top: 60px; padding: 34px 40px; border-radius: 30px; }
+    .levar-faixa::before { content: ""; position: absolute; right: -50px; bottom: -80px; width: 220px; height: 230px; background: url("assets/marca/simbolo-claro-suave-560.webp") center / contain no-repeat; opacity: .35; pointer-events: none; }
+    .levar-faixa .levar { position: relative; }
+    .levar-faixa .levar ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .levar-faixa .levar li { grid-template-columns: 1fr; align-items: start; gap: 12px; font-size: .95rem; }
+    .levar-faixa .levar .pendente { margin-top: 16px; }
+    .levar-faixa .passos-acao { position: relative; margin: 0; padding-left: 44px; border-left: 1px solid rgba(var(--fundo-rgb), .16); align-self: stretch; display: grid; place-items: center; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+    .passos-wrap .passo:hover .passo-num { color: var(--acento-clara); transform: translateY(-3px); }
+    .passos-wrap .passo:hover h3::after { width: 76px; margin-left: 0; }
+    .passos-wrap .passo:hover .passo-haste { background: var(--acento-clara); box-shadow: 0 0 8px rgba(195, 209, 193, .8); }
+    .passos-wrap .passo:has(~ .passo:hover) .passo-haste { background: rgba(var(--fundo-rgb), .7); }
+    .passos-wrap .passo:hover .passo-etapas { background: linear-gradient(90deg, var(--fundo) 0 var(--feito), rgba(var(--fundo-rgb), .2) 0) content-box; filter: drop-shadow(0 0 4px rgba(195, 209, 193, .7)); }
+}
+@media (prefers-reduced-motion: reduce) { .passos-wrap .passo-num, .passo-haste, .levar-icone { transition: none; } }
