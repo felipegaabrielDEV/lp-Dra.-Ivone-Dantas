@@ -22,7 +22,7 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
     - Conferir a norma do COFFITO/CREFITO sobre depoimentos (o Felipe assumiu essa conferência em 09/12/2026).
 
 ## Seções
-Topo (retrato e identificação) · régua de credenciais · para quem é · como a fisioterapia entra (o quadro "o que não substitui" foi removido a pedido do Felipe) · como funciona · relatos (4 vídeos e 2 mensagens de pacientes) · quem é a Dra. Ivone (formação, publicações, eventos) · onde atende · dúvidas · quando procurar um médico · chamada final · rodapé.
+Topo (retrato e identificação) · régua de credenciais · para quem é · como funciona (a seção "como a fisioterapia entra" foi unificada a ela, por redundância, e o quadro "o que não substitui" foi removido, a pedido do Felipe) · relatos (4 vídeos e 2 mensagens de pacientes) · quem é a Dra. Ivone (formação, publicações, eventos) · onde atende · dúvidas · quando procurar um médico · chamada final · rodapé.
 
 ## Identidade
 Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentado `#8798A9` (só ornamento), neve `#F2F0EA` (fundo). Marcellus + Figtree (equivalentes; fontes da marca aguardam licença web). Motivo: moldura em "folha" e o símbolo da marca em marca-d'água. Ver `docs/matriz-de-diferenciacao.md`.

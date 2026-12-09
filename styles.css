@@ -1294,3 +1294,54 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     .fio-progresso { transition: none; }
     .abordagem .pilar:hover::before { animation: none; }
 }
+
+/* =========================================================
+   Como funciona (faixa escura): estilo da antiga "abordagem"
+   levado para as cores escuras. Computador: 4 cartões em
+   vidro escuro ligados por um fio ondulado com energia.
+   Celular e tablet: linha do tempo vertical de antes.
+   ========================================================= */
+.passos-wrap { position: relative; }
+.passo-icone, .passos-fio { display: none; }
+@media (min-width: 1024px) {
+    .secao-escura#como-funciona { background: radial-gradient(80% 90% at 50% 0%, var(--marca-media), transparent 70%), linear-gradient(170deg, var(--marca-escura), var(--marca-noite)); }
+    .passos-wrap { max-width: 1180px; margin: 0 auto; }
+    .passos-fio { display: block; position: absolute; left: 0; right: 0; top: 0; height: 60px; pointer-events: none; z-index: 0; }
+    .passos-fio svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .passos-fio path { fill: none; stroke-linecap: round; }
+    .passos-fio .fio-base { stroke: rgba(var(--fundo-rgb), .28); stroke-width: 1.6; }
+    .passos-fio .fio-energia { stroke: var(--acento-clara); stroke-width: 2.6; stroke-dasharray: 70 1100; stroke-dashoffset: 70; opacity: .9; filter: drop-shadow(0 0 3px rgba(var(--acento-rgb), .9)) drop-shadow(0 0 9px rgba(195, 209, 193, .55)); animation: fioEnergia 6.5s linear infinite; }
+    .passos-fio .fio-progresso { stroke: url(#passos-grad); stroke-width: 2.6; stroke-dasharray: 1000 1200; stroke-dashoffset: 1010; filter: drop-shadow(0 0 6px rgba(195, 209, 193, .6)); transition: stroke-dashoffset .9s var(--ease); }
+
+    .passos-wrap .passos { position: relative; z-index: 1; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 74px 0 0; align-items: stretch; }
+    .passos-wrap .passo { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 24px 32px; border: 1px solid rgba(var(--fundo-rgb), .14); border-radius: 30px; background: linear-gradient(160deg, rgba(var(--fundo-rgb), .1), rgba(var(--fundo-rgb), .03)); box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(var(--fundo-rgb), .1); isolation: isolate; }
+    .js .passos-wrap .passo::before, .passos-wrap .passo::before { content: ""; position: absolute; left: 50%; right: auto; bottom: auto; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--acento-clara); box-shadow: 0 0 0 4px var(--marca-escura); transform: none; transition: transform .4s var(--ease), background .3s, box-shadow .4s var(--ease); display: block; }
+    .js .passos-wrap .passo:last-child::before { display: block; }
+    .passos-wrap .passo:nth-child(1)::before { top: calc(42px - 74px - 7px); }
+    .passos-wrap .passo:nth-child(2)::before { top: calc(14px - 74px - 7px); }
+    .passos-wrap .passo:nth-child(3)::before { top: calc(42px - 74px - 7px); }
+    .passos-wrap .passo:nth-child(4)::before { top: calc(22px - 74px - 7px); }
+    .passos-wrap .passo::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(160deg, rgba(var(--fundo-rgb), .16), rgba(var(--fundo-rgb), .05)); box-shadow: inset 0 -3px 0 var(--acento-clara); opacity: 0; transition: opacity .4s var(--ease); pointer-events: none; }
+    .passos-wrap .passo-icone { display: grid; place-items: center; position: relative; z-index: 1; width: 70px; height: 70px; margin-bottom: 18px; border-radius: 50%; background: rgba(var(--fundo-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--fundo-rgb), .22), 0 0 0 6px rgba(var(--fundo-rgb), .04); color: var(--acento-clara); transition: background .4s var(--ease), color .4s var(--ease), transform .5s var(--ease); }
+    .passos-wrap .passo-icone svg { width: 30px; height: 30px; }
+    .passos-wrap .passo-num { position: absolute; z-index: -1; left: auto; right: 16px; top: 12px; display: block; width: auto; height: auto; border: 0; border-radius: 0; background: none; font: 400 clamp(2.8rem, 4.4vw, 4.4rem)/1 var(--fonte-titulo); color: rgba(var(--fundo-rgb), .09); pointer-events: none; transition: color .4s var(--ease); }
+    .passos-wrap .passo h3 { position: relative; margin: 0 0 24px; font-size: 1.4rem; }
+    .passos-wrap .passo h3::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 52px; height: 1.5px; margin-left: -26px; background: var(--acento-clara); transition: width .5s var(--ease), margin-left .5s var(--ease); }
+    .passos-wrap .passo p { font-size: .97rem; line-height: 1.6; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+    .js .passos-wrap .passo.visivel:hover, .passos-wrap .passo:hover { transform: translateY(-8px); border-color: rgba(195, 209, 193, .45); box-shadow: 0 32px 50px -28px rgba(0, 0, 0, .7), 0 0 0 1px rgba(195, 209, 193, .1); }
+    .passos-wrap .passo:hover::after { opacity: 1; }
+    .passos-wrap .passo:hover .passo-icone { background: var(--acento-clara); color: var(--marca-escura); transform: rotate(-6deg) scale(1.05); }
+    .passos-wrap .passo:hover .passo-num { background: none; color: rgba(195, 209, 193, .2); }
+    .passos-wrap .passo:hover h3::after { width: 96px; margin-left: -48px; }
+    .passos-wrap .passo:hover::before { background: var(--fundo); transform: scale(1.4); animation: marcadorPulsoClaro 1.6s var(--ease) infinite; }
+    .passos-wrap:has(.passo:nth-child(1):hover) .fio-progresso { stroke-dashoffset: 875; }
+    .passos-wrap:has(.passo:nth-child(2):hover) .fio-progresso { stroke-dashoffset: 625; }
+    .passos-wrap:has(.passo:nth-child(3):hover) .fio-progresso { stroke-dashoffset: 374; }
+    .passos-wrap:has(.passo:nth-child(4):hover) .fio-progresso { stroke-dashoffset: 125; }
+    .passos-wrap:has(.passo:hover) .fio-energia { animation-duration: 2.6s; }
+    .passos-wrap .passo:has(~ .passo:hover)::before { background: var(--fundo); }
+}
+@keyframes marcadorPulsoClaro { 0% { box-shadow: 0 0 0 4px var(--marca-escura), 0 0 0 4px rgba(195, 209, 193, .5); } 100% { box-shadow: 0 0 0 4px var(--marca-escura), 0 0 0 20px rgba(195, 209, 193, 0); } }
+@media (prefers-reduced-motion: reduce) { .passos-fio .fio-energia { animation: none; opacity: 0; } .passos-fio .fio-progresso, .passos-wrap .passo-icone { transition: none; } .passos-wrap .passo:hover::before { animation: none; } }

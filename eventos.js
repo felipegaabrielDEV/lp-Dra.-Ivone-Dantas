@@ -30,7 +30,6 @@
        Para medir outra seção, acrescente aqui o seletor e o nome. */
     const secoes = [
         { seletor: "#situacoes", nome: "situacoes" },
-        { seletor: "#abordagem", nome: "abordagem" },
         { seletor: "#como-funciona", nome: "como_funciona" },
         { seletor: "#relatos", nome: "relatos" },
         { seletor: "#sobre", nome: "sobre" },
