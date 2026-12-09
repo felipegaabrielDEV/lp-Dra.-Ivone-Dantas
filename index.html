@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261208-03">
+    <link rel="stylesheet" href="styles.css?v=20261209-01">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -69,6 +69,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-1.8-.2-3.8-1.4-6.3-5.3-6.5-5.6-.1-.2-1.2-1.6-1.2-3 0-1.5.8-2.2 1-2.5.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.3 0 .5l-.7 1c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1.1-1.3c.2-.3.4-.3.7-.2l2.2 1.1c.3.2.5.2.6.4.1.1.1.7-.2 1.4Z"/></symbol>
     <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></symbol>
     <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-repeticao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
     <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
@@ -226,6 +227,92 @@
                 <p class="pendente pendente-escuro">[PENDENTE: a Dra. Ivone confirmar o que pede na avaliação e a duração]</p>
             </aside>
             <div class="centro passos-acao"><a class="botao botao-claro botao-destaque" href="#" data-wa data-wa-origin="como_funciona"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a></div>
+        </div>
+    </section>
+
+    <!-- ============ RELATOS (vídeos reais de pacientes, com autorização: ver README) ============
+         Ordem 01 → 04 como na pasta do Drive. O vídeo só carrega quando a pessoa toca em "assistir" (script.js). -->
+    <section class="secao relatos" id="relatos" aria-labelledby="relatos-titulo">
+        <div class="conteiner">
+            <header class="cabeca centro">
+                <p class="sobretitulo">Relatos</p>
+                <h2 id="relatos-titulo">Quem já passou <em>pelo consultório</em></h2>
+                <p>Pacientes e familiares contam, com as próprias palavras, como foi o acompanhamento. Toque para assistir.</p>
+            </header>
+            <ul class="relatos-trilho revelar" aria-label="Vídeos de relatos">
+                <li class="relato">
+                    <div class="relato-midia">
+                        <button class="relato-play" type="button" data-video="assets/relatos/relato-01.mp4" data-relato="01" aria-label="Assistir ao vídeo 01: relato de uma paciente com enxaqueca com aura, 1 minuto">
+                            <img src="assets/relatos/relato-01-360.webp" srcset="assets/relatos/relato-01-360.webp 360w, assets/relatos/relato-01-540.webp 540w" sizes="(min-width: 1024px) 270px, (min-width: 600px) 300px, 74vw" width="360" height="640" loading="lazy" decoding="async" alt="">
+                            <span class="relato-botao" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                            <span class="relato-duracao" aria-hidden="true">1:00</span>
+                        </button>
+                    </div>
+                    <div class="relato-texto">
+                        <span class="relato-num" aria-hidden="true">01</span>
+                        <h3>Enxaqueca com aura</h3>
+                        <p>Uma paciente conta como foi o acompanhamento, no último atendimento.</p>
+                    </div>
+                </li>
+                <li class="relato">
+                    <div class="relato-midia">
+                        <button class="relato-play" type="button" data-video="assets/relatos/relato-02.mp4" data-relato="02" aria-label="Assistir ao vídeo 02: relato de uma paciente ao final de uma sessão, 38 segundos">
+                            <img src="assets/relatos/relato-02-360.webp" srcset="assets/relatos/relato-02-360.webp 360w, assets/relatos/relato-02-540.webp 540w" sizes="(min-width: 1024px) 270px, (min-width: 600px) 300px, 74vw" width="360" height="640" loading="lazy" decoding="async" alt="">
+                            <span class="relato-botao" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                            <span class="relato-duracao" aria-hidden="true">0:38</span>
+                        </button>
+                    </div>
+                    <div class="relato-texto">
+                        <span class="relato-num" aria-hidden="true">02</span>
+                        <h3>Dor de cabeça</h3>
+                        <p>Ao final de uma sessão, uma paciente fala de como chegou e de como sai.</p>
+                    </div>
+                </li>
+                <li class="relato">
+                    <div class="relato-midia">
+                        <button class="relato-play" type="button" data-video="assets/relatos/relato-03.mp4" data-relato="03" aria-label="Assistir ao vídeo 03: relato de uma mãe sobre a enxaqueca do filho, 1 minuto">
+                            <img src="assets/relatos/relato-03-360.webp" srcset="assets/relatos/relato-03-360.webp 360w, assets/relatos/relato-03-540.webp 540w" sizes="(min-width: 1024px) 270px, (min-width: 600px) 300px, 74vw" width="360" height="640" loading="lazy" decoding="async" alt="">
+                            <span class="relato-botao" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                            <span class="relato-duracao" aria-hidden="true">1:00</span>
+                        </button>
+                    </div>
+                    <div class="relato-texto">
+                        <span class="relato-num" aria-hidden="true">03</span>
+                        <h3>Enxaqueca na infância</h3>
+                        <p>Uma mãe conta a trajetória do filho e o papel da fisioterapia no tratamento.</p>
+                    </div>
+                </li>
+                <li class="relato">
+                    <div class="relato-midia">
+                        <button class="relato-play" type="button" data-video="assets/relatos/relato-04.mp4" data-relato="04" aria-label="Assistir ao vídeo 04: a Dra. Ivone explica um atendimento, 55 segundos">
+                            <img src="assets/relatos/relato-04-360.webp" srcset="assets/relatos/relato-04-360.webp 360w, assets/relatos/relato-04-540.webp 540w" sizes="(min-width: 1024px) 270px, (min-width: 600px) 300px, 74vw" width="360" height="640" loading="lazy" decoding="async" alt="">
+                            <span class="relato-botao" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                            <span class="relato-duracao" aria-hidden="true">0:55</span>
+                        </button>
+                    </div>
+                    <div class="relato-texto">
+                        <span class="relato-num" aria-hidden="true">04</span>
+                        <h3>Dor de cabeça e sono</h3>
+                        <p>A Dra. Ivone explica, durante um atendimento, como organiza o cuidado.</p>
+                    </div>
+                </li>
+            </ul>
+            <div class="relatos-nav" aria-hidden="true">
+                <button type="button" class="relatos-seta" data-dir="-1" tabindex="-1"><svg><use href="#i-seta"/></svg></button>
+                <span class="relatos-contador"><b>1</b> de 4</span>
+                <button type="button" class="relatos-seta" data-dir="1" tabindex="-1"><svg><use href="#i-seta"/></svg></button>
+            </div>
+            <div class="mensagens">
+                <figure class="mensagem revelar" style="--i:0">
+                    <blockquote><p>Ivone, eu tô impressionada! Eu não tinha noção do quanto eu tava travada e tensa sabe? O pescoço tá levinhooooo</p></blockquote>
+                    <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
+                </figure>
+                <figure class="mensagem revelar" style="--i:1">
+                    <blockquote><p>Bom dia! Ótima! Maravilhosa! Muito obrigada!</p></blockquote>
+                    <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
+                </figure>
+            </div>
+            <p class="relatos-nota">Relatos individuais, publicados com autorização. Cada pessoa responde de um jeito: o que faz sentido para você é definido na avaliação.</p>
         </div>
     </section>
 
@@ -484,9 +571,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261208-03" defer></script>
-<script src="consent.js?v=20261208-03" defer></script>
-<script src="script.js?v=20261208-03" defer></script>
-<script src="lead-form.js?v=20261208-03" defer></script>
+<script src="eventos.js?v=20261209-01" defer></script>
+<script src="consent.js?v=20261209-01" defer></script>
+<script src="script.js?v=20261209-01" defer></script>
+<script src="lead-form.js?v=20261209-01" defer></script>
 </body>
 </html>

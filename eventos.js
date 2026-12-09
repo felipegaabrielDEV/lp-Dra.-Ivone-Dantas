@@ -6,7 +6,7 @@
 
    Cada evento leva um event_id único, para as plataformas não contarem a mesma
    ação duas vezes. Eventos do formulário (lead-form.js): form_open, form_start,
-   form_error, generate_lead e click_whatsapp. Aqui: section_view.
+   form_error, generate_lead e click_whatsapp. Aqui: section_view. Em script.js: video_start (só o número do vídeo).
    Nunca entra no dataLayer: nome nem telefone em texto aberto. Em segmentos de saúde, também nada que revele
    condição, queixa ou tratamento de interesse (dado sensível não vai para plataformas de anúncio).
    ========================================================================== */
@@ -32,6 +32,7 @@
         { seletor: "#situacoes", nome: "situacoes" },
         { seletor: "#abordagem", nome: "abordagem" },
         { seletor: "#como-funciona", nome: "como_funciona" },
+        { seletor: "#relatos", nome: "relatos" },
         { seletor: "#sobre", nome: "sobre" },
         { seletor: "#locais", nome: "locais" },
         { seletor: "#duvidas", nome: "duvidas" }

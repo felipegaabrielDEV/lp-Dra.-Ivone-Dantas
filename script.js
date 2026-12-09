@@ -117,6 +117,64 @@
         botoesDestaque.forEach(b => obsBotoes.observe(b));
     }
 
+
+    /* ---------- Relatos em vídeo ----------
+       A capa é só uma imagem leve; o vídeo só é baixado quando a pessoa toca em "assistir" (nada carrega no início
+       e nada toca sozinho com som). Um vídeo por vez: ao iniciar outro, o anterior pausa; ao sair da tela, pausa.
+       No dataLayer vai só o número do vídeo (video_start), nunca o tema do relato. */
+    const trilho = document.querySelector(".relatos-trilho");
+    if (trilho) {
+        const videos = new Set();
+        const pausarOutros = atual => videos.forEach(v => { if (v !== atual && !v.paused) v.pause(); });
+        const obsVideo = "IntersectionObserver" in window
+            ? new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting && !en.target.paused) en.target.pause(); }), { threshold: .25 })
+            : null;
+
+        trilho.querySelectorAll(".relato-play").forEach(botao => {
+            botao.addEventListener("click", () => {
+                const video = document.createElement("video");
+                video.src = botao.dataset.video;
+                video.poster = botao.querySelector("img").currentSrc || botao.querySelector("img").src;
+                video.controls = true;
+                video.playsInline = true;
+                video.setAttribute("playsinline", "");
+                video.preload = "auto";
+                video.setAttribute("aria-label", botao.getAttribute("aria-label").replace(/^Assistir ao /, ""));
+                video.addEventListener("play", () => pausarOutros(video));
+                videos.add(video);
+                if (obsVideo) obsVideo.observe(video);
+                botao.replaceWith(video);
+                video.closest(".relato").classList.add("tocando");
+                const tentativa = video.play();
+                if (tentativa && tentativa.catch) tentativa.catch(() => {});
+                video.focus({ preventScroll: true });
+                if (window.ivoneTrack) window.ivoneTrack("video_start", { video_id: "relato_" + botao.dataset.relato });
+            });
+        });
+
+        /* Celular e tablet: o trilho rola na horizontal; setas e contador acompanham */
+        const nav = document.querySelector(".relatos-nav");
+        const contador = nav && nav.querySelector("b");
+        const itens = [...trilho.children];
+        const atualIndice = () => {
+            const centro = trilho.scrollLeft + trilho.clientWidth / 2;
+            let melhor = 0, dist = Infinity;
+            itens.forEach((it, i) => { const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - centro); if (d < dist) { dist = d; melhor = i; } });
+            return melhor;
+        };
+        if (nav) {
+            let quadro = 0;
+            trilho.addEventListener("scroll", () => {
+                cancelAnimationFrame(quadro);
+                quadro = requestAnimationFrame(() => { contador.textContent = atualIndice() + 1; });
+            }, { passive: true });
+            nav.querySelectorAll(".relatos-seta").forEach(seta => seta.addEventListener("click", () => {
+                const alvo = itens[Math.max(0, Math.min(itens.length - 1, atualIndice() + Number(seta.dataset.dir)))];
+                trilho.scrollTo({ left: alvo.offsetLeft - (trilho.clientWidth - alvo.offsetWidth) / 2, behavior: reduzMovimento ? "auto" : "smooth" });
+            }));
+        }
+    }
+
     /* ---------- Prévia: mostrar/ocultar marcadores de rascunho e pendência ---------- */
     const alternar = document.querySelector(".previa-alternar");
     if (alternar) {

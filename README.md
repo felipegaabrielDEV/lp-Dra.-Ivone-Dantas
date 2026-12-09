@@ -15,9 +15,14 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
 10. Revisão da lista de sinais de alerta pela Dra. e data da revisão do conteúdo (linha "Conteúdo revisado pela Dra. Ivone…" sob as dúvidas).
     Também validar: o bloco "O que levar na avaliação", as respostas de "Dói? Vai estalar o pescoço?" e "A enxaqueca tem cura?" (padrões vindos da pesquisa de referências).
 11. Domínio, ID do GTM e licença web das fontes da marca.
+12. Relatos em vídeo (seção "Relatos"): arquivar, fora deste repositório, a autorização escrita de cada pessoa que aparece. Só o vídeo 01 traz na imagem a menção ao Termo de Consentimento (30/09/2025). Pontos a conferir com a Dra.:
+    - 02: mostra o perfil de Instagram da paciente e um pedido de encomenda de panetones (propaganda de terceiro dentro do relato). Manter assim ou pedir uma versão cortada?
+    - 03: a mãe diz o nome do filho (criança) e mostra o perfil dela. Confirmar que a autorização cobre o nome da criança.
+    - 04: mostra o perfil do paciente e cita um protocolo do consultório. Confirmar que o paciente autorizou o uso no site e em anúncios.
+    - Conferir a norma do COFFITO/CREFITO sobre depoimentos (o Felipe assumiu essa conferência em 09/12/2026).
 
 ## Seções
-Topo (retrato e identificação) · régua de credenciais · para quem é · como a fisioterapia entra (com o que ela não substitui) · como funciona · quem é a Dra. Ivone (formação, publicações, eventos) · onde atende · dúvidas · quando procurar um médico · chamada final · rodapé.
+Topo (retrato e identificação) · régua de credenciais · para quem é · como a fisioterapia entra (com o que ela não substitui) · como funciona · relatos (4 vídeos e 2 mensagens de pacientes) · quem é a Dra. Ivone (formação, publicações, eventos) · onde atende · dúvidas · quando procurar um médico · chamada final · rodapé.
 
 ## Identidade
 Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentado `#8798A9` (só ornamento), neve `#F2F0EA` (fundo). Marcellus + Figtree (equivalentes; fontes da marca aguardam licença web). Motivo: moldura em "folha" e o símbolo da marca em marca-d'água. Ver `docs/matriz-de-diferenciacao.md`.
@@ -25,6 +30,7 @@ Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentad
 ## Onde mexer
 - Número do WhatsApp: meta `whatsapp-number` no `<head>` do `index.html`.
 - Mensagens do WhatsApp por botão: `mensagens` em `script.js`.
+- Relatos: vídeos e capas em `assets/relatos/` (relato-NN.mp4 em 540×960, capas relato-NN-360/540.webp); textos dos cartões no `index.html`, seção `#relatos`. Para trocar um vídeo: mesmo nome, H.264 com `+faststart`.
 - Cores e fontes: `:root` no início de `styles.css`; seções do projeto no bloco "Seções do projeto".
 
 ## Para retomar o trabalho
@@ -34,3 +40,7 @@ Ler `CLAUDE.md` do manual, depois este README. Testes: `NODE_PATH=$(npm root -g)
 - WhatsApp do site: (79) 99684-7699.
 - Marca: só o símbolo + nome em texto até haver RQE ou logotipo revisado.
 - Registro: CREFITO-17 261713-F, com marcador de conferência.
+
+## Decisões do Felipe (09/12/2026)
+- Seção de relatos com os 4 vídeos da pasta PACIENTES/VÍDEOS do Drive da Dra. Ivone, na ordem 01 a 04, visível no site: o Felipe confirmou que há autorização escrita de todos que aparecem.
+- Das imagens da mesma pasta: entram as duas mensagens de WhatsApp (só o texto, sem nome). As duas selfies no espelho ficaram de fora desta versão (uma é usável, a outra não é adequada: roupa de praia e ambiente bagunçado).

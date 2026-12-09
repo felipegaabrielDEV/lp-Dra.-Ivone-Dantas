@@ -13,12 +13,12 @@ Neste repositório você é o **criador de sites** do projeto: desenvolvedor fro
 
 ## Regras inegociáveis
 1. **Repositório possivelmente público:** nada interno (preços, verba, metas, conversas, links do Drive).
-2. **Publicidade em saúde (COFFITO/CREFITO):** sem preço, promessa, superlativo, "especialista" sem RQE, depoimento, antes e depois ou imagem de paciente sem autorização escrita.
+2. **Publicidade em saúde (COFFITO/CREFITO):** sem preço, promessa, superlativo, "especialista" sem RQE, depoimento, antes e depois ou imagem de paciente sem autorização escrita. Exceção decidida pelo Felipe em 09/12/2026: a seção "Relatos" (vídeos e mensagens de pacientes, com autorização escrita confirmada por ele; ver README).
 3. **Nunca inventar:** o que falta vira `[PENDENTE: …]` e item no README.
 4. **LGPD:** consentimento negado por padrão; nenhum dado de saúde no formulário, na mensagem ou no `dataLayer`.
 
 ## Padrão técnico
 HTML, CSS e JS puros, GitHub Pages, prefixo `ivone`. Testes: `ferramentas/revisar.js` (11 larguras) e `ferramentas/testar-fluxos.js`.
 
-## Estado atual (07/12/2026)
-Prévia 1 completa e refinada (identidade, seções, microinterações, menu do celular corrigido). Próximo: dados da cliente (WhatsApp, registro, endereços, avaliação), autorizações de fotos, revisão independente e prévia.
+## Estado atual (09/12/2026)
+Prévia 1 completa e refinada bloco a bloco (régua, para quem é, abordagem) e seção de relatos em vídeo. Próximo: dados da cliente (WhatsApp, registro, endereços, avaliação), autorizações de fotos, revisão independente e prévia.
