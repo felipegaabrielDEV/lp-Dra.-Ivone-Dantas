@@ -1016,3 +1016,77 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     .pub-corpo { grid-column: 1; }
     .pub-seta { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* =========================================================
+   Em congressos e palestras (ref. ChatGPT, adaptada aos tokens):
+   cabeçalho centrado com rótulo em pílula, primeira foto em
+   destaque com moldura e leve giro, legendas em plaquinhas
+   numeradas e fecho com o símbolo.
+   ========================================================= */
+.galeria { position: relative; isolation: isolate; margin-top: clamp(56px, 8vw, 104px); }
+.galeria::before { content: ""; position: absolute; z-index: -1; left: -6%; top: -30px; width: clamp(140px, 18vw, 230px); aspect-ratio: 560 / 585; background: url("assets/marca/simbolo-salvia-suave-560.webp") center / contain no-repeat; opacity: .6; transform: rotate(-18deg); pointer-events: none; }
+.galeria-topo { max-width: 720px; margin: 0 auto clamp(30px, 4vw, 48px); text-align: center; }
+.galeria-rotulo { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 18px; }
+.galeria-rotulo::before, .galeria-rotulo::after { content: ""; flex: 0 1 120px; height: 1px; background: rgba(var(--acento-rgb), .45); }
+.galeria-rotulo span { padding: 7px 20px; border: 1px solid rgba(var(--acento-rgb), .45); border-radius: 999px; font-size: .7rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--marca); background: rgba(var(--superficie-rgb), .6); }
+.galeria-topo h3 { margin: 0 0 .3em; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.1; color: var(--marca); }
+.galeria-topo h3 em { font-style: normal; color: var(--acento); }
+.galeria-topo p { font-size: clamp(.98rem, 1.4vw, 1.12rem); }
+.galeria-topo .pendente { display: inline-block; margin-top: 12px; font-size: .78rem; }
+
+.galeria-lista > li { position: relative; }
+.galeria figure { border-radius: 22px; box-shadow: 0 24px 44px -26px rgba(var(--marca-escura-rgb), .55), 0 2px 6px rgba(var(--marca-escura-rgb), .08); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.galeria img { aspect-ratio: 4 / 5; }
+.galeria figcaption { inset: auto auto 12px 12px; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 8px 16px 8px 14px; border-radius: 999px; background: rgba(var(--superficie-rgb), .94); color: var(--marca); font: 400 .95rem/1.25 var(--fonte-titulo); box-shadow: 0 8px 18px -10px rgba(var(--marca-noite-rgb), .5); overflow: hidden; }
+.galeria figcaption b { padding-right: 10px; border-right: 1px solid rgba(var(--acento-rgb), .4); font: 400 1.05rem/1 var(--fonte-titulo); color: var(--acento); }
+.galeria figcaption::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+
+/* Primeira foto em destaque: moldura creme, forma sálvia e arco vinho atrás */
+.galeria-lista > li:first-child figure { box-shadow: 0 0 0 9px var(--superficie), 0 0 0 10px rgba(var(--marca-rgb), .08), 0 30px 50px -24px rgba(var(--marca-escura-rgb), .6); }
+.galeria-lista > li:first-child::before { content: ""; position: absolute; z-index: -1; left: -9%; top: 12%; width: 74%; height: 76%; border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%; background: rgba(var(--salvia-rgb), .32); }
+.galeria-lista > li:first-child::after { content: ""; position: absolute; z-index: -1; left: -7%; top: 34%; width: 92%; height: 72%; border: 1.5px solid rgba(var(--acento-rgb), .55); border-color: transparent transparent rgba(var(--acento-rgb), .55) rgba(var(--acento-rgb), .55); border-radius: 50%; transform: rotate(-8deg); pointer-events: none; }
+
+.galeria-fecho { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: clamp(30px, 4vw, 50px); }
+.galeria-fecho::before, .galeria-fecho::after { content: ""; flex: 0 1 220px; height: 1px; background: rgba(var(--marca-rgb), .22); }
+.galeria-fecho img { width: 40px; height: auto; opacity: .85; }
+
+@media (hover: hover) {
+    .galeria .galeria-lista > li:hover figure { transform: translateY(-8px) rotate(0deg); box-shadow: 0 34px 54px -26px rgba(var(--marca-escura-rgb), .6), 0 2px 6px rgba(var(--marca-escura-rgb), .08); }
+    .galeria .galeria-lista > li:first-child:hover figure { box-shadow: 0 0 0 9px var(--superficie), 0 0 0 10px rgba(var(--marca-rgb), .08), 0 40px 60px -26px rgba(var(--marca-escura-rgb), .62); }
+    .galeria-lista > li:hover figcaption::after { transform: scaleX(1); }
+}
+
+/* Celular: trilho horizontal, molduras sem giro */
+@media (max-width: 599px) {
+    .galeria::before { left: -18%; top: -10px; width: 130px; }
+    .galeria-rotulo::before, .galeria-rotulo::after { flex-basis: 44px; }
+    .galeria-lista { padding-top: 20px; padding-bottom: 30px; }
+    .galeria-lista > li:first-child { padding-left: 10px; }
+    .galeria-lista > li:first-child::before { left: -2%; }
+    .galeria figcaption { font-size: .88rem; }
+}
+
+/* Tablet: 2 x 2, com giros pequenos */
+@media (min-width: 600px) and (max-width: 1023px) {
+    .galeria-lista { gap: 26px 22px; padding: 12px; }
+    .galeria-lista > li:nth-child(1) figure { transform: rotate(-2deg); }
+    .galeria-lista > li:nth-child(2) figure { transform: rotate(1.2deg) translateY(10px); }
+    .galeria-lista > li:nth-child(3) figure { transform: rotate(-.8deg); }
+    .galeria-lista > li:nth-child(4) figure { transform: rotate(1.4deg) translateY(10px); }
+}
+
+/* Computador: destaque maior e fita levemente desalinhada */
+@media (min-width: 1024px) {
+    .galeria-lista { grid-template-columns: 1.32fr 1fr 1fr 1fr; align-items: center; gap: 0 14px; padding: 20px 0 10px; }
+    .galeria-lista > li:nth-child(1) { margin-right: 18px; }
+    .galeria-lista > li:nth-child(1) figure { transform: rotate(-3deg); }
+    .galeria-lista > li:nth-child(n+2) img { aspect-ratio: 5 / 6.2; }
+    .galeria-lista > li:nth-child(2) figure { transform: rotate(1.6deg) translateY(4px); }
+    .galeria-lista > li:nth-child(3) figure { transform: rotate(-1deg) translateY(10px); }
+    .galeria-lista > li:nth-child(4) figure { transform: rotate(1.8deg) translateY(16px); }
+    .galeria-lista > li:first-child figcaption { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galeria figure, .galeria figcaption::after { transition: none; }
+}
