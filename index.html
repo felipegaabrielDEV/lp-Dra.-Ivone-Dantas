@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261209-20">
+    <link rel="stylesheet" href="styles.css?v=20261209-21">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -194,6 +194,17 @@
                 <h2 id="abordagem-titulo">Ciência aplicada, <em>com escuta</em></h2>
                 <p>A fisioterapia investiga o que, no corpo e na rotina, pode estar contribuindo para a dor, e trabalha isso junto com você.</p>
             </header>
+            <div class="pilares-fio" aria-hidden="true">
+                <svg viewBox="0 0 1000 60" preserveAspectRatio="none" focusable="false">
+                    <defs>
+                        <linearGradient id="fio-energia" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6B242F" stop-opacity="0"/><stop offset=".55" stop-color="#8B9C8A"/><stop offset="1" stop-color="#6B242F"/></linearGradient>
+                        <linearGradient id="fio-progresso" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8B9C8A"/><stop offset=".35" stop-color="#6B242F"/><stop offset="1" stop-color="#6B242F"/></linearGradient>
+                    </defs>
+                    <path class="fio-base" d="M0 48 C60 48 80 42 125 42 S300 14 375 14 S560 42 625 42 S820 22 875 22 S960 30 1000 30" pathLength="1000"/>
+                    <path class="fio-progresso" d="M0 48 C60 48 80 42 125 42 S300 14 375 14 S560 42 625 42 S820 22 875 22 S960 30 1000 30" pathLength="1000"/>
+                    <path class="fio-energia" d="M0 48 C60 48 80 42 125 42 S300 14 375 14 S560 42 625 42 S820 22 875 22 S960 30 1000 30" pathLength="1000"/>
+                </svg>
+            </div>
             <ol class="pilares">
                 <li class="pilar revelar" style="--i:0"><span class="pilar-icone" aria-hidden="true"><svg><use href="#i-balao"/></svg></span><span class="pilar-num" aria-hidden="true">01</span><div><h3>Escuta clínica</h3><p>Sua história com a dor, o que já foi tentado e o que mais incomoda no dia a dia.</p></div></li>
                 <li class="pilar revelar" style="--i:1"><span class="pilar-icone" aria-hidden="true"><svg><use href="#i-perfil"/></svg></span><span class="pilar-num" aria-hidden="true">02</span><div><h3>Avaliação funcional</h3><p>Avaliação da região da cabeça e do pescoço, que pode participar da dor.</p></div></li>
@@ -604,9 +615,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261209-20" defer></script>
-<script src="consent.js?v=20261209-20" defer></script>
-<script src="script.js?v=20261209-20" defer></script>
-<script src="lead-form.js?v=20261209-20" defer></script>
+<script src="eventos.js?v=20261209-21" defer></script>
+<script src="consent.js?v=20261209-21" defer></script>
+<script src="script.js?v=20261209-21" defer></script>
+<script src="lead-form.js?v=20261209-21" defer></script>
 </body>
 </html>

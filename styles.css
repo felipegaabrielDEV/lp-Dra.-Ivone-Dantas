@@ -1261,3 +1261,36 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     .abordagem .pilar:hover .pilar-num { color: rgba(var(--acento-rgb), .12); transform: none; }
     .abordagem .pilar:hover h3::after { width: 96px; margin-left: -48px; }
 }
+
+/* Fio que liga as etapas: energia correndo e, no hover, o trecho
+   até o card acende em vinho com brilho. Só no computador. */
+.pilares-fio { display: none; }
+@media (min-width: 1024px) {
+    .abordagem .pilares { position: relative; z-index: 2; }
+    .abordagem .pilares::before { content: none; }
+    .pilares-fio { display: block; grid-area: pilares; align-self: start; position: relative; z-index: 1; height: 60px; pointer-events: none; }
+    .pilares-fio svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .pilares-fio path { fill: none; stroke-linecap: round; }
+    .fio-base { stroke: rgba(var(--salvia-rgb), .75); stroke-width: 1.6; }
+    .fio-energia { stroke: var(--acento); stroke-width: 2.6; stroke-dasharray: 70 1100; stroke-dashoffset: 70; opacity: .85; filter: drop-shadow(0 0 3px rgba(var(--acento-rgb), .7)) drop-shadow(0 0 8px rgba(var(--acento-rgb), .35)); animation: fioEnergia 6.5s linear infinite; }
+    .fio-progresso { stroke: url(#fio-progresso); stroke-width: 2.6; stroke-dasharray: 1000 1200; stroke-dashoffset: 1010; filter: drop-shadow(0 0 5px rgba(var(--acento-rgb), .5)); transition: stroke-dashoffset .9s var(--ease); }
+    .abordagem .pilar-num { font-size: 3.1rem; }
+}
+@keyframes fioEnergia { from { stroke-dashoffset: 70; } to { stroke-dashoffset: -1000; } }
+@keyframes marcadorPulso { 0% { box-shadow: 0 0 0 4px var(--fundo-2), 0 0 0 4px rgba(var(--acento-rgb), .35); } 100% { box-shadow: 0 0 0 4px var(--fundo-2), 0 0 0 20px rgba(var(--acento-rgb), 0); } }
+@media (min-width: 1024px) and (hover: hover) {
+    .abordagem-grade:has(.pilar:nth-child(1):hover) .fio-progresso { stroke-dashoffset: 875; }
+    .abordagem-grade:has(.pilar:nth-child(2):hover) .fio-progresso { stroke-dashoffset: 625; }
+    .abordagem-grade:has(.pilar:nth-child(3):hover) .fio-progresso { stroke-dashoffset: 375; }
+    .abordagem-grade:has(.pilar:nth-child(4):hover) .fio-progresso { stroke-dashoffset: 125; }
+    .abordagem-grade:has(.pilar:hover) .fio-energia { animation-duration: 2.6s; }
+    .abordagem .pilar:hover::before { background: var(--acento); transform: scale(1.4); animation: marcadorPulso 1.6s var(--ease) infinite; }
+    .abordagem .pilar:hover .pilar-icone { box-shadow: 0 0 0 6px var(--superficie), 0 0 0 7px rgba(var(--acento-rgb), .25); }
+    /* marcadores já percorridos ficam vinho */
+    .abordagem .pilar:has(~ .pilar:hover)::before { background: var(--acento); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fio-energia { animation: none; opacity: 0; }
+    .fio-progresso { transition: none; }
+    .abordagem .pilar:hover::before { animation: none; }
+}
