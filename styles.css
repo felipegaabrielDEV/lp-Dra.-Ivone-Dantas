@@ -950,7 +950,7 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 .titulos li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); box-shadow: none; }
 @media (hover: hover) { .trajetoria-grupo:hover .trajetoria-icone { background: var(--marca); color: var(--fundo); } }
 .sobre-texto > .pendente { margin-top: 14px; }
-.sobre-texto .acoes { margin-top: 26px; }
+.sobre-texto .acoes { margin-top: 26px; justify-content: center; }
 
 /* Publicações */
 .publicacoes { grid-area: pub; margin: 0; padding: 24px 20px 12px; border: 1px solid rgba(var(--marca-rgb), .07); border-radius: 28px; background: var(--superficie); box-shadow: 0 1px 2px rgba(var(--marca-escura-rgb), .04), 0 26px 50px -34px rgba(var(--marca-escura-rgb), .4); }
