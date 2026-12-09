@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261209-08">
+    <link rel="stylesheet" href="styles.css?v=20261209-09">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -484,9 +484,9 @@
     <section class="secao alerta-secao" aria-labelledby="alerta-titulo">
         <div class="conteiner">
             <div class="alerta">
-                <div class="alerta-cabeca"><svg aria-hidden="true"><use href="#i-alerta"/></svg><h2 id="alerta-titulo">Quando procurar um médico</h2></div>
-                <p>Procure atendimento médico ou um serviço de urgência se a dor de cabeça vier com:</p>
-                <ul>
+                <div class="alerta-cabeca"><span class="alerta-icone" aria-hidden="true"><svg><use href="#i-alerta"/></svg></span><div><p class="alerta-rotulo">Sua segurança em primeiro lugar</p><h2 id="alerta-titulo">Sinais que pedem atenção imediata</h2></div></div>
+                <p class="alerta-intro">Alguns sinais não esperam. Se a dor de cabeça vier com qualquer um destes, vá a um pronto-atendimento ou ligue 192 (SAMU), antes de qualquer sessão:</p>
+                <ul class="alerta-lista">
                     <li>dor súbita e muito intensa, a pior já sentida;</li>
                     <li>febre e rigidez na nuca;</li>
                     <li>fraqueza, dormência, alteração da fala ou da visão, confusão ou desmaio;</li>
@@ -494,6 +494,10 @@
                     <li>dor nova depois dos 50 anos, na gestação, ou mudança clara do padrão habitual.</li>
                 </ul>
                 <p class="pendente">[PENDENTE: revisão da lista pela Dra. Ivone]</p>
+                <div class="alerta-convite">
+                    <div><h3>Já tentou vários caminhos e a dor continua?</h3><p>Conte o que você já fez. A avaliação é individual e parte da sua história, sem pressa.</p></div>
+                    <a class="botao botao-destaque" href="#" data-wa data-wa-origin="alerta"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp<span aria-hidden="true" class="botao-seta">→</span></a>
+                </div>
             </div>
         </div>
     </section>
@@ -600,9 +604,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261209-08" defer></script>
-<script src="consent.js?v=20261209-08" defer></script>
-<script src="script.js?v=20261209-08" defer></script>
-<script src="lead-form.js?v=20261209-08" defer></script>
+<script src="eventos.js?v=20261209-09" defer></script>
+<script src="consent.js?v=20261209-09" defer></script>
+<script src="script.js?v=20261209-09" defer></script>
+<script src="lead-form.js?v=20261209-09" defer></script>
 </body>
 </html>

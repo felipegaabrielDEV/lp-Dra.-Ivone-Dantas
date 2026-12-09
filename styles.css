@@ -1090,3 +1090,27 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
     .galeria figure, .galeria figcaption::after { transition: none; }
 }
+
+/* =========================================================
+   Sinais que pedem atenção imediata (antes "Quando procurar
+   um médico"): segurança em primeiro lugar + convite para
+   quem já tentou vários caminhos.
+   ========================================================= */
+.alerta { max-width: 980px; gap: 18px; padding: clamp(24px, 4vw, 38px); border-radius: 28px; box-shadow: 0 26px 46px -30px rgba(var(--marca-escura-rgb), .35); }
+.alerta-cabeca { align-items: center; gap: 16px; }
+.alerta-icone { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: rgba(var(--acento-rgb), .09); box-shadow: inset 0 0 0 1px rgba(var(--acento-rgb), .25); }
+.alerta-icone svg { width: 26px; height: 26px; color: var(--acento); }
+.alerta-rotulo { margin: 0 0 4px; font-size: .7rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--acento); }
+.alerta-intro { max-width: 62ch; font-size: 1rem !important; color: var(--texto) !important; }
+.alerta .alerta-lista { grid-template-columns: 1fr; gap: 0; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--linha); }
+.alerta-lista li { position: relative; padding: 13px 0 13px 24px; border-bottom: 1px solid var(--linha); font-size: .98rem; }
+.alerta-lista li::before { content: ""; position: absolute; left: 4px; top: calc(13px + .78em); width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
+@media (min-width: 760px) {
+    .alerta .alerta-lista { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .alerta-lista li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.alerta-convite { display: grid; gap: 18px; align-items: center; margin-top: 6px; padding: clamp(20px, 3vw, 28px); border-radius: 22px; background: linear-gradient(135deg, rgba(var(--salvia-rgb), .22), rgba(var(--salvia-rgb), .1)); box-shadow: inset 0 0 0 1px rgba(var(--salvia-rgb), .35); }
+.alerta-convite h3 { margin: 0 0 .25em; font-size: clamp(1.2rem, 2.6vw, 1.5rem); color: var(--marca); }
+.alerta-convite p { font-size: .96rem; }
+.alerta-convite .botao { justify-self: center; }
+@media (min-width: 760px) { .alerta-convite { grid-template-columns: 1fr auto; gap: 30px; } }
