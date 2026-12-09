@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261209-02">
+    <link rel="stylesheet" href="styles.css?v=20261209-04">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -322,32 +322,53 @@
     <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
         <div class="conteiner">
             <div class="sobre-grade">
-                <figure class="sobre-foto">
-                    <img src="assets/fotos/sobre-960.webp" srcset="assets/fotos/sobre-560.webp 560w, assets/fotos/sobre-960.webp 960w" sizes="(min-width: 1024px) 440px, min(86vw, 440px)" width="960" height="1200" alt="Dra. Ivone Dantas em evento científico" loading="lazy">
-                </figure>
+                <div class="sobre-visual">
+                    <figure class="sobre-foto">
+                        <img src="assets/fotos/sobre-960.webp" srcset="assets/fotos/sobre-560.webp 560w, assets/fotos/sobre-960.webp 960w" sizes="(min-width: 1024px) 440px, min(86vw, 440px)" width="960" height="1200" alt="Dra. Ivone Dantas em evento científico" loading="lazy">
+                    </figure>
+                    <!-- Selo: repete, em forma de emblema, o doutorado que já está na lista ao lado (não é título novo) -->
+                    <div class="sobre-selo" aria-hidden="true">
+                        <svg class="sobre-selo-texto" viewBox="0 0 120 120"><defs><path id="selo-circulo" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#selo-circulo" textLength="282">DOUTORADO · CIÊNCIAS FISIOLÓGICAS · UFS ·</textPath></text></svg>
+                        <img src="assets/marca/simbolo-marinho-128.webp" width="122" height="128" alt="" loading="lazy">
+                    </div>
+                </div>
                 <div class="sobre-texto">
                     <p class="sobretitulo">Quem é a Dra. Ivone</p>
                     <h2 id="sobre-titulo">Fisioterapeuta e <em>pesquisadora da dor</em></h2>
-                    <p class="sobre-registro">Maria Ivone Oliveira Dantas · Fisioterapeuta · CREFITO-17 261713-F <span class="pendente">[PENDENTE: conferir nº]</span></p>
-                    <p>Filha de agricultores do alto sertão sergipano, é a primeira doutora da família. Defende que a ciência só cumpre seu papel quando é compreendida por todos, e leva essa ideia para o consultório: explicar com clareza o que se sabe sobre a dor. <span class="pendente">[PENDENTE: autorização da Dra. para contar a história]</span></p>
-                    <ul class="titulos">
-                        <li>Graduação em Fisioterapia pela UFS</li>
-                        <li>Mestrado e doutorado em Ciências Fisiológicas (UFS), com estudos sobre migrânea crônica, educação em dor e TENS</li>
-                        <li>Pós-graduação em Dor para Fisioterapeutas</li>
-                        <li>Secretária do Comitê de Cefaleia da SBED, gestão 2026–2027</li>
-                        <li>Associada da Sociedade Brasileira de Cefaleia (SBCe) e colaboradora do Comitê de Estilo de Vida</li>
-                    </ul>
+                    <p class="sobre-registro"><span>Maria Ivone Oliveira Dantas</span><span>Fisioterapeuta</span><span>CREFITO-17 261713-F <span class="pendente">[PENDENTE: conferir nº]</span></span></p>
+                    <p class="sobre-bio">Filha de agricultores do alto sertão sergipano, é a primeira doutora da família. Defende que a ciência só cumpre seu papel quando é compreendida por todos, e leva essa ideia para o consultório: explicar com clareza o que se sabe sobre a dor. <span class="pendente">[PENDENTE: autorização da Dra. para contar a história]</span></p>
+                    <div class="trajetoria">
+                        <div class="trajetoria-grupo">
+                            <h3 class="trajetoria-rotulo">Formação</h3>
+                            <ul class="titulos">
+                                <li><svg aria-hidden="true"><use href="#i-capelo"/></svg><span>Graduação em Fisioterapia pela UFS</span></li>
+                                <li><svg aria-hidden="true"><use href="#i-capelo"/></svg><span>Mestrado e doutorado em Ciências Fisiológicas (UFS), com estudos sobre migrânea crônica, educação em dor e TENS</span></li>
+                                <li><svg aria-hidden="true"><use href="#i-documento"/></svg><span>Pós-graduação em Dor para Fisioterapeutas</span></li>
+                            </ul>
+                        </div>
+                        <div class="trajetoria-grupo">
+                            <h3 class="trajetoria-rotulo">Sociedades científicas</h3>
+                            <ul class="titulos">
+                                <li><svg aria-hidden="true"><use href="#i-grupo"/></svg><span>Secretária do Comitê de Cefaleia da SBED, gestão 2026–2027</span></li>
+                                <li><svg aria-hidden="true"><use href="#i-grupo"/></svg><span>Associada da Sociedade Brasileira de Cefaleia (SBCe) e colaboradora do Comitê de Estilo de Vida</span></li>
+                            </ul>
+                        </div>
+                    </div>
                     <p class="pendente">[PENDENTE: diplomas e certificados arquivados, anos exatos e tempo de atuação (“+8 anos” ou “quase 10”)]</p>
-                    <div class="publicacoes" id="publicacoes">
+                    <div class="acoes"><a class="botao botao-destaque" href="#" data-wa data-wa-origin="sobre"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a></div>
+                </div>
+
+                <!-- Publicações: faixa editorial de largura total, abaixo da foto e do texto -->
+                <div class="publicacoes" id="publicacoes">
+                    <div class="publicacoes-cabeca">
                         <h3>Publicações científicas</h3>
                         <p>Autora e coautora de trabalhos sobre dor de cabeça. Os links abrem em nova aba.</p>
-                        <ul>
-                            <li><a href="https://headachemedicine.com.br/hm/article/view/1047" target="_blank" rel="noopener"><span>Enxaqueca e pilares da Medicina do Estilo de Vida</span><small>Headache Medicine · 2024</small></a></li>
-                            <li><a href="https://www.scielo.br/j/brjp/a/pym7V3VrRfrrxggkbLGynkF/?lang=pt" target="_blank" rel="noopener"><span lang="en">Physiotherapy for headaches: current situation and challenges in Brazil</span><small>BrJP · 2022</small></a></li>
-                            <li><a href="https://www.scielo.br/j/brjp/a/9wNnkMVQMP8gp9bmgJ4F5gy/?format=pdf&amp;lang=pt" target="_blank" rel="noopener"><span>Estudo com pacientes com migrânea crônica</span><small>BrJP · 2021</small></a></li>
-                        </ul>
                     </div>
-                    <div class="acoes"><a class="botao botao-destaque" href="#" data-wa data-wa-origin="sobre"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a></div>
+                    <ol>
+                        <li><a href="https://headachemedicine.com.br/hm/article/view/1047" target="_blank" rel="noopener"><b class="pub-ano" aria-hidden="true">2024</b><span class="pub-titulo">Enxaqueca e pilares da Medicina do Estilo de Vida</span><small>Headache Medicine · 2024</small><i class="pub-seta" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.scielo.br/j/brjp/a/pym7V3VrRfrrxggkbLGynkF/?lang=pt" target="_blank" rel="noopener"><b class="pub-ano" aria-hidden="true">2022</b><span class="pub-titulo" lang="en">Physiotherapy for headaches: current situation and challenges in Brazil</span><small>BrJP · 2022</small><i class="pub-seta" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.scielo.br/j/brjp/a/9wNnkMVQMP8gp9bmgJ4F5gy/?format=pdf&amp;lang=pt" target="_blank" rel="noopener"><b class="pub-ano" aria-hidden="true">2021</b><span class="pub-titulo">Estudo com pacientes com migrânea crônica</span><small>BrJP · 2021</small><i class="pub-seta" aria-hidden="true"></i></a></li>
+                    </ol>
                 </div>
             </div>
 
@@ -573,9 +594,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261209-02" defer></script>
-<script src="consent.js?v=20261209-02" defer></script>
-<script src="script.js?v=20261209-02" defer></script>
-<script src="lead-form.js?v=20261209-02" defer></script>
+<script src="eventos.js?v=20261209-04" defer></script>
+<script src="consent.js?v=20261209-04" defer></script>
+<script src="script.js?v=20261209-04" defer></script>
+<script src="lead-form.js?v=20261209-04" defer></script>
 </body>
 </html>

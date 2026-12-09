@@ -896,3 +896,102 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     .relatos-seta:hover { background: var(--marca); color: var(--fundo); border-color: var(--marca); }
 }
 @media (prefers-reduced-motion: reduce) { .relato-play img, .relato-botao { transition: none; } .relato-play:hover img { transform: none; } }
+
+/* ==========================================================================
+   Quem é a Dra. Ivone: conceito "dossiê editorial"
+   Foto em camadas (bloco marinho com o símbolo, contorno de sálvia e selo circular do doutorado),
+   ficha de identificação entre filetes, apresentação em Marcellus, trajetória em dois grupos com ícones
+   e as publicações como um índice editorial de largura total, abaixo da foto e do texto.
+   ========================================================================== */
+.sobre-grade { grid-template-areas: "visual" "texto" "pub"; gap: 46px; }
+.sobre-visual { grid-area: visual; position: relative; isolation: isolate; width: min(100%, 440px); margin: 0 auto 0 0; padding: 0 0 26px 18px; }
+/* bloco marinho atrás da foto, com o símbolo em marca-d'água */
+.sobre-visual::before { content: ""; position: absolute; z-index: -2; left: 0; bottom: 0; width: 74%; height: 62%; border-radius: 26px 26px 26px clamp(70px, 20vw, 120px); background: url("assets/marca/simbolo-claro-suave-560.webp") right -40px bottom -46px / 64% no-repeat, linear-gradient(160deg, var(--marca-media), var(--marca-escura) 70%); box-shadow: 0 30px 60px -36px rgba(var(--marca-escura-rgb), .7); }
+.sobre-foto { max-width: none; }
+.sobre-foto img { box-shadow: 0 2px 4px rgba(var(--marca-escura-rgb), .06), 0 30px 60px -30px rgba(var(--marca-escura-rgb), .5); }
+/* contorno de sálvia, agora deslocado para cima e para a direita */
+.sobre-foto::before { inset: -14px -14px 14px 14px; border-color: rgba(var(--salvia-rgb), .85); }
+@media (hover: hover) { .sobre-foto:hover::before { transform: translate(5px, -5px); } }
+
+/* Selo circular */
+.sobre-selo { position: absolute; z-index: 2; right: -6px; bottom: 6px; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--superficie); box-shadow: 0 0 0 1px rgba(var(--marca-rgb), .1), 0 18px 34px -16px rgba(var(--marca-escura-rgb), .55); }
+.sobre-selo::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(var(--acento-rgb), .28); border-radius: 50%; }
+.sobre-selo-texto { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 1.6s var(--ease); }
+.sobre-selo-texto text { font: 500 8.6px var(--fonte-texto); letter-spacing: .12em; fill: var(--marca); }
+.sobre-selo img { width: 38px; height: auto; }
+@media (hover: hover) { .sobre-visual:hover .sobre-selo-texto { transform: rotate(40deg); } }
+
+/* Texto */
+.sobre-texto { grid-area: texto; }
+.sobre-texto h2 { margin-bottom: .45em; font-size: clamp(2.1rem, 3.9vw, 3.25rem); line-height: 1.06; letter-spacing: -.005em; }
+.sobre-registro { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; margin: 0 0 26px; padding: 12px 0; border-block: 1px solid var(--linha); font-size: .74rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-2); }
+.sobre-registro > span:first-child { flex-basis: 100%; margin-bottom: 2px; font-size: 1rem; letter-spacing: .01em; text-transform: none; color: var(--marca); }
+.sobre-registro > span + span + span::before { content: ""; display: inline-block; width: 1px; height: 13px; margin: 0 14px; vertical-align: -2px; background: rgba(var(--marca-rgb), .25); }
+.sobre-registro .pendente { letter-spacing: 0; text-transform: none; }
+.sobre-texto > .sobre-bio { position: relative; margin: 0 0 34px; padding-left: 22px; font: 400 1.16rem/1.62 var(--fonte-titulo); color: var(--marca); }
+.sobre-bio::before { content: ""; position: absolute; left: 0; top: .35em; bottom: .35em; width: 2px; border-radius: 2px; background: linear-gradient(var(--acento), rgba(var(--acento-rgb), .15)); }
+.sobre-bio .pendente { font-family: var(--fonte-texto); }
+
+/* Trajetória: dois grupos, com rótulo, ícone em selo e filetes */
+.trajetoria { display: grid; gap: 26px; }
+.trajetoria-rotulo { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font: 500 .72rem/1 var(--fonte-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--salvia-escura); }
+.trajetoria-rotulo::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(var(--salvia-rgb), .6), transparent); }
+.titulos { gap: 0; margin: 0; }
+.titulos li { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 14px; padding: 11px 0; padding-left: 0; border-bottom: 1px solid rgba(var(--marca-rgb), .09); font-size: .94rem; line-height: 1.45; }
+.titulos li:last-child { border-bottom: 0; }
+.titulos li::before { content: none; }
+.titulos li svg { box-sizing: border-box; width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: rgba(var(--salvia-rgb), .22); color: var(--salvia-escura); transition: background .3s var(--ease), color .3s var(--ease); }
+@media (hover: hover) { .titulos li:hover svg { background: var(--marca); color: var(--fundo); } }
+.sobre-texto > .pendente { margin-top: 16px; }
+.sobre-texto .acoes { margin-top: 30px; }
+
+/* Publicações: índice editorial */
+.publicacoes { grid-area: pub; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.publicacoes-cabeca { display: grid; gap: 4px; padding-bottom: 18px; border-bottom: 1px solid rgba(var(--marca-rgb), .22); }
+.publicacoes-cabeca h3 { margin: 0; font-size: clamp(1.45rem, 2.4vw, 1.8rem); }
+.publicacoes-cabeca p { margin: 0; font-size: .86rem; color: var(--texto-2); }
+.publicacoes ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.publicacoes li + li { border-top: 1px solid var(--linha); }
+.publicacoes a { position: relative; display: grid; grid-template-columns: 66px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 6px; align-items: start; padding: 20px 52px 20px 0; border-radius: 0; text-decoration: none; color: var(--texto); transition: background .35s var(--ease), padding .35s var(--ease); }
+.publicacoes a::after { content: none; }
+.pub-ano { grid-row: 1 / span 2; font: 400 1.7rem/1 var(--fonte-titulo); color: var(--acento); letter-spacing: .01em; }
+.pub-titulo { font: 400 1.08rem/1.35 var(--fonte-titulo); color: var(--marca); }
+.publicacoes a small { grid-column: 2; font-size: .7rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-2); }
+.pub-seta { position: absolute; right: 0; top: 50%; display: grid; place-items: center; width: 38px; height: 38px; margin-top: -19px; border: 1px solid rgba(var(--acento-rgb), .35); border-radius: 50%; color: var(--acento); font-style: normal; transition: background .3s, color .3s, border-color .3s, transform .35s var(--ease); }
+.pub-seta::before { content: "↗"; font-size: .95rem; }
+.publicacoes a:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: 2px; border-radius: 8px; }
+
+@media (min-width: 600px) {
+    .trajetoria { grid-template-columns: 1.15fr 1fr; gap: 34px; }
+    .sobre-visual { padding: 0 0 30px 26px; }
+    .sobre-selo { width: 126px; height: 126px; right: -18px; bottom: 34px; }
+    .sobre-selo img { width: 42px; }
+}
+@media (min-width: 1024px) {
+    .sobre-grade { grid-template-columns: 460px minmax(0, 1fr); grid-template-areas: "visual texto" "pub pub"; column-gap: 88px; row-gap: 84px; align-items: start; }
+    .sobre-visual { align-self: center; width: 100%; padding: 0 0 34px 30px; }
+    .sobre-selo { width: 136px; height: 136px; right: -38px; bottom: 60px; }
+    .sobre-texto { padding-top: 8px; }
+    .publicacoes-cabeca { grid-template-columns: auto 1fr; align-items: end; column-gap: 32px; }
+    .publicacoes-cabeca p { justify-self: end; text-align: right; }
+    .publicacoes ol { grid-template-columns: repeat(3, 1fr); }
+    .publicacoes li + li { border-top: 0; border-left: 1px solid var(--linha); }
+    .publicacoes a { height: 100%; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; row-gap: 14px; padding: 30px 30px 34px; }
+    .publicacoes li:first-child a { padding-left: 0; }
+    .pub-ano { grid-row: auto; font-size: 2.6rem; }
+    .publicacoes a small { grid-column: 1; }
+    .pub-seta { top: 30px; right: 26px; margin-top: 0; }
+}
+@media (hover: hover) {
+    .publicacoes a:hover { background: linear-gradient(180deg, rgba(var(--salvia-rgb), .16), transparent); }
+    .publicacoes a:hover .pub-seta { background: var(--acento); border-color: var(--acento); color: var(--fundo); transform: translate(3px, -3px); }
+    .publicacoes a:hover .pub-titulo { color: var(--acento-escuro); }
+}
+@media (min-width: 1024px) and (hover: hover) { .publicacoes li:first-child a:hover { padding-left: 18px; } }
+@media (prefers-reduced-motion: reduce) { .sobre-selo-texto, .publicacoes a, .pub-seta { transition: none; } }
+@media (max-width: 599px) {
+    .sobre-registro > span + span + span::before { display: none; }
+    .sobre-registro > span { flex-basis: 100%; }
+    .sobre-selo { right: 8px; width: 104px; height: 104px; }
+    .sobre-selo img { width: 34px; }
+}
