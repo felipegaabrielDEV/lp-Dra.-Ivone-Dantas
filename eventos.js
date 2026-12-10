@@ -33,6 +33,7 @@
         { seletor: "#como-funciona", nome: "como_funciona" },
         { seletor: "#relatos", nome: "relatos" },
         { seletor: "#sobre", nome: "sobre" },
+        { seletor: "#avaliacoes", nome: "avaliacoes" },
         { seletor: "#locais", nome: "locais" },
         { seletor: "#duvidas", nome: "duvidas" }
     ];

@@ -20,9 +20,10 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
     - 03: a mãe diz o nome do filho (criança) e mostra o perfil dela. Confirmar que a autorização cobre o nome da criança.
     - 04: mostra o perfil do paciente e cita um protocolo do consultório. Confirmar que o paciente autorizou o uso no site e em anúncios.
     - Conferir a norma do COFFITO/CREFITO sobre depoimentos (o Felipe assumiu essa conferência em 09/12/2026).
+13. Avaliações do Google (Elfsight): o Felipe confirmar a norma do COFFITO/CREFITO sobre exibir avaliações de pacientes (a exceção de 09/12 vale só para "Relatos") e a nota/"excelente" do widget; conferir o limite de visualizações do plano do Elfsight (o gratuito é baixo e mantém o selo) antes de rodar anúncios.
 
 ## Seções
-Topo (retrato e identificação) · régua de credenciais · para quem é · como funciona (a seção "como a fisioterapia entra" foi unificada a ela, por redundância, e o quadro "o que não substitui" foi removido, a pedido do Felipe) · relatos (4 vídeos e 2 mensagens de pacientes) · quem é a Dra. Ivone (formação, publicações, eventos) · onde atende · dúvidas · quando procurar um médico · chamada final · rodapé.
+Topo (retrato e identificação) · régua de credenciais · para quem é · como funciona (a seção "como a fisioterapia entra" foi unificada a ela, por redundância, e o quadro "o que não substitui" foi removido, a pedido do Felipe) · relatos (4 vídeos e 2 mensagens de pacientes) · quem é a Dra. Ivone (formação, publicações, eventos) · avaliações do Google (widget Elfsight, carregado só quando a pessoa clica em "Ver avaliações aqui" ou já aceitou cookies de marketing) · onde atende · dúvidas · quando procurar um médico · chamada final · rodapé.
 
 ## Identidade
 Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentado `#8798A9` (só ornamento), neve `#F2F0EA` (fundo). Marcellus + Figtree (equivalentes; fontes da marca aguardam licença web). Motivo: moldura em "folha" e o símbolo da marca em marca-d'água. Ver `docs/matriz-de-diferenciacao.md`.
@@ -30,6 +31,7 @@ Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentad
 ## Onde mexer
 - Número do WhatsApp: meta `whatsapp-number` no `<head>` do `index.html`.
 - Mensagens do WhatsApp por botão: `mensagens` em `script.js`.
+- Avaliações do Google: widget Elfsight, ID em `script.js` (`ID_WIDGET`); estilo do cartão feito no painel do Elfsight.
 - Relatos: vídeos e capas em `assets/relatos/` (relato-NN.mp4 em 540×960, capas relato-NN-360/540.webp); textos dos cartões no `index.html`, seção `#relatos`. Para trocar um vídeo: mesmo nome, H.264 com `+faststart`.
 - Cores e fontes: `:root` no início de `styles.css`; seções do projeto no bloco "Seções do projeto".
 
