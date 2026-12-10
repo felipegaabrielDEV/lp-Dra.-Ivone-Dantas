@@ -876,7 +876,6 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 .mensagem p { margin: 0; padding-right: 30px; font: 400 1.16rem/1.45 var(--fonte-titulo); color: var(--marca); }
 .mensagem figcaption { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .82rem; color: var(--texto-2); }
 .mensagem figcaption svg { width: 16px; height: 16px; color: var(--salvia-escura); }
-.relatos-nota { max-width: 60ch; margin: 26px auto 0; text-align: center; font-size: .86rem; color: var(--texto-2); }
 
 @media (min-width: 600px) {
     .relato { flex-basis: 300px; }
