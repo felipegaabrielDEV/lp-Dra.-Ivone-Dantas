@@ -22,7 +22,8 @@
         como_funciona: "Olá! Vim pelo site e quero saber como funciona a avaliação.",
         rodape: "Olá! Vim pelo site e gostaria de conversar.",
         local_aracaju: "Olá! Vim pelo site e quero agendar uma avaliação em Aracaju.",
-        local_itabaiana: "Olá! Vim pelo site e quero agendar uma avaliação em Itabaiana."
+        local_itabaiana: "Olá! Vim pelo site e quero agendar uma avaliação em Itabaiana.",
+        local_online: "Olá! Vim pelo site e quero agendar uma avaliação online."
     };
     const linkWhats = origem => {
         const texto = encodeURIComponent(mensagens[origem] || base);

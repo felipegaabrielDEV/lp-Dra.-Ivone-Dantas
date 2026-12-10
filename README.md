@@ -9,7 +9,7 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
 4. Condições e recursos realmente atendidos (DTM, zumbido, TENS, terapia manual etc.).
 5. Descrição real da avaliação: duração, o que examina, reavaliação e alta.
 6. Endereços completos, salas, dias e horários (Aracaju e Itabaiana); e-mail.
-7. On-line, convênio/recibo, crianças, encaminhamento médico.
+7. Atendimento online (plataforma, dias e horários), convênio/recibo, crianças, encaminhamento médico.
 8. Anos e diplomas; tempo de atuação ("+8 anos" ou "quase 10").
 9. Autorização para contar a história de origem e para as fotos de congresso (fotógrafos, eventos e pessoas da plateia que aparecem).
 10. Data da revisão do conteúdo (linha "Conteúdo revisado pela Dra. Ivone…" sob as dúvidas).
