@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261210-07">
+    <link rel="stylesheet" href="styles.css?v=20261210-08">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -283,15 +283,38 @@
                 <span class="relatos-contador"><b>1</b> de 4</span>
                 <button type="button" class="relatos-seta" data-dir="1" tabindex="-1"><svg><use href="#i-seta"/></svg></button>
             </div>
-            <div class="mensagens">
-                <figure class="mensagem revelar" style="--i:0">
-                    <blockquote><p>Ivone, eu tô impressionada! Eu não tinha noção do quanto eu tava travada e tensa sabe? O pescoço tá levinhooooo</p></blockquote>
-                    <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
-                </figure>
-                <figure class="mensagem revelar" style="--i:1">
-                    <blockquote><p>Bom dia! Ótima! Maravilhosa! Muito obrigada!</p></blockquote>
-                    <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
-                </figure>
+            <div class="mensagens-bloco revelar" data-mensagens>
+                <ul class="mensagens-trilho" aria-label="Mensagens de pacientes">
+                    <li class="mensagem-item">
+                        <figure class="mensagem">
+                            <blockquote><p>Ivone, eu tô impressionada! <mark class="realce">Eu não tinha noção do quanto eu tava travada e tensa</mark> sabe? O pescoço tá levinhooooo</p></blockquote>
+                            <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
+                        </figure>
+                    </li>
+                    <li class="mensagem-item">
+                        <figure class="mensagem">
+                            <blockquote><p>Sou paciente com enxaqueca crônica de difícil trato e estamos nessa jornada há quase 2 anos. […] <mark class="realce">Não largou minha mão, quando as opção já não existiam ou não eram eficazes.</mark></p></blockquote>
+                            <figcaption><svg aria-hidden="true"><use href="#i-instagram"/></svg>Publicação de uma paciente, no Instagram</figcaption>
+                        </figure>
+                    </li>
+                    <li class="mensagem-item">
+                        <figure class="mensagem">
+                            <blockquote><p>Você vê a dor do outro além do lado científico, traz alento ao coração de quem convive com enxaqueca crônica. […] Ouvir coisas do tipo: <mark class="realce">de novo com dor de cabeça, toma um remedinho que passa</mark>. […] Mas com pessoas como você conseguimos <mark class="realce">enxergar luz no fim do túnel</mark>.</p></blockquote>
+                            <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
+                        </figure>
+                    </li>
+                    <li class="mensagem-item">
+                        <figure class="mensagem">
+                            <blockquote><p>Bom dia! Ótima! Maravilhosa! Muito obrigada!</p></blockquote>
+                            <figcaption><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Mensagem de uma paciente, pelo WhatsApp</figcaption>
+                        </figure>
+                    </li>
+                </ul>
+                <div class="mensagens-nav">
+                    <button type="button" class="relatos-seta" data-msg-dir="-1" aria-label="Mensagem anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+                    <div class="mensagens-pontos" data-msg-pontos aria-hidden="true"></div>
+                    <button type="button" class="relatos-seta" data-msg-dir="1" aria-label="Próxima mensagem"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+                </div>
             </div>
         </div>
     </section>
@@ -607,9 +630,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261210-07" defer></script>
-<script src="consent.js?v=20261210-07" defer></script>
-<script src="script.js?v=20261210-07" defer></script>
-<script src="lead-form.js?v=20261210-07" defer></script>
+<script src="eventos.js?v=20261210-08" defer></script>
+<script src="consent.js?v=20261210-08" defer></script>
+<script src="script.js?v=20261210-08" defer></script>
+<script src="lead-form.js?v=20261210-08" defer></script>
 </body>
 </html>

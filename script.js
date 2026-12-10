@@ -130,20 +130,76 @@
             ? new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting && !en.target.paused) en.target.pause(); }), { threshold: .25 })
             : null;
 
+        /* Prévia muda: o cartão visível toca os primeiros segundos em loop, sem som e sem controles.
+           Só um por vez, só se o aparelho não estiver em economia de dados e sem "reduzir movimento".
+           O mesmo elemento vira o vídeo com som quando a pessoa toca em assistir, sem baixar duas vezes. */
+        const PREVIA_SEG = 6;
+        const economia = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
+        const podePrevia = !reduzMovimento && !economia && "IntersectionObserver" in window;
+        let previaAtual = null;
+
+        const criarVideo = botao => {
+            const video = document.createElement("video");
+            video.className = "relato-previa";
+            video.src = botao.dataset.video;
+            video.poster = botao.querySelector("img").currentSrc || botao.querySelector("img").src;
+            video.playsInline = true;
+            video.setAttribute("playsinline", "");
+            video.muted = true;
+            video.loop = true;
+            video.preload = "metadata";
+            video.tabIndex = -1;
+            video.setAttribute("aria-hidden", "true");
+            video.addEventListener("timeupdate", () => {
+                if (!video.dataset.completo && video.currentTime > PREVIA_SEG) video.currentTime = 0;
+            });
+            botao.closest(".relato-midia").insertBefore(video, botao);
+            return video;
+        };
+
+        const pararPrevia = () => {
+            if (previaAtual && !previaAtual.dataset.completo) { previaAtual.pause(); previaAtual.classList.remove("visivel"); }
+            previaAtual = null;
+        };
+
+        const tocarPrevia = botao => {
+            if (botao.dataset.semPrevia) return;
+            const video = botao._previa || (botao._previa = criarVideo(botao));
+            if (video.dataset.completo) return;
+            pararPrevia();
+            previaAtual = video;
+            const t = video.play();
+            if (t && t.catch) t.catch(() => { botao.dataset.semPrevia = "1"; video.remove(); botao._previa = null; });
+            video.classList.add("visivel");
+        };
+
+        if (podePrevia) {
+            const obsPrevia = new IntersectionObserver(entradas => {
+                const visivel = entradas.filter(e => e.isIntersecting).sort((x, y) => y.intersectionRatio - x.intersectionRatio)[0];
+                if (visivel) tocarPrevia(visivel.target.querySelector(".relato-play"));
+                else if (entradas.some(e => e.target.contains(previaAtual))) pararPrevia();
+            }, { threshold: .72 });
+            trilho.querySelectorAll(".relato").forEach(item => obsPrevia.observe(item));
+        }
+
         trilho.querySelectorAll(".relato-play").forEach(botao => {
             botao.addEventListener("click", () => {
-                const video = document.createElement("video");
-                video.src = botao.dataset.video;
-                video.poster = botao.querySelector("img").currentSrc || botao.querySelector("img").src;
+                const video = botao._previa || criarVideo(botao);
+                video.dataset.completo = "1";
+                video.loop = false;
+                video.muted = false;
                 video.controls = true;
-                video.playsInline = true;
-                video.setAttribute("playsinline", "");
                 video.preload = "auto";
+                video.tabIndex = 0;
+                video.removeAttribute("aria-hidden");
+                video.classList.add("visivel");
                 video.setAttribute("aria-label", botao.getAttribute("aria-label").replace(/^Assistir ao /, ""));
                 video.addEventListener("play", () => pausarOutros(video));
                 videos.add(video);
                 if (obsVideo) obsVideo.observe(video);
-                botao.replaceWith(video);
+                if (previaAtual === video) previaAtual = null;
+                video.currentTime = 0;
+                botao.remove();
                 video.closest(".relato").classList.add("tocando");
                 const tentativa = video.play();
                 if (tentativa && tentativa.catch) tentativa.catch(() => {});
@@ -173,6 +229,76 @@
                 trilho.scrollTo({ left: alvo.offsetLeft - (trilho.clientWidth - alvo.offsetWidth) / 2, behavior: reduzMovimento ? "auto" : "smooth" });
             }));
         }
+    }
+
+    /* ---------- Mensagens de pacientes: carrossel com avanço automático ----------
+       Avança sozinho a cada 8 s, tempo de ler. Pausa no mouse, no foco do teclado, ao tocar/arrastar
+       e quando a seção sai da tela. Nada anima para quem pede "reduzir movimento". A estrutura é só
+       uma lista: para acrescentar um relato, basta mais um <li class="mensagem-item"> no index.html. */
+    const blocoMsg = document.querySelector("[data-mensagens]");
+    if (blocoMsg) {
+        const trilhoMsg = blocoMsg.querySelector(".mensagens-trilho");
+        const itensMsg = [...trilhoMsg.children];
+        const pontos = blocoMsg.querySelector("[data-msg-pontos]");
+        const INTERVALO = 8000;
+        let relogio = null, pausado = false, naTela = true;
+
+        const indiceMsg = () => {
+            const centro = trilhoMsg.scrollLeft + trilhoMsg.clientWidth / 2;
+            let melhor = 0, dist = Infinity;
+            itensMsg.forEach((it, i) => { const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - centro); if (d < dist) { dist = d; melhor = i; } });
+            return melhor;
+        };
+        const irPara = (i, suave) => {
+            const alvo = itensMsg[(i + itensMsg.length) % itensMsg.length];
+            trilhoMsg.scrollTo({ left: alvo.offsetLeft - trilhoMsg.offsetLeft, behavior: suave && !reduzMovimento ? "smooth" : "auto" });
+        };
+
+        itensMsg.forEach((item, i) => {
+            const ponto = document.createElement("button");
+            ponto.type = "button";
+            ponto.className = "mensagens-ponto";
+            ponto.tabIndex = -1;
+            ponto.addEventListener("click", () => { irPara(i, true); reiniciar(); });
+            pontos.appendChild(ponto);
+        });
+        const marcar = () => {
+            const i = indiceMsg();
+            [...pontos.children].forEach((p, n) => p.classList.toggle("ativo", n === i));
+        };
+
+        const parar = () => { clearInterval(relogio); relogio = null; };
+        const rodar = () => {
+            if (relogio || reduzMovimento || pausado || !naTela || itensMsg.length < 2) return;
+            relogio = setInterval(() => irPara(indiceMsg() + 1, true), INTERVALO);
+        };
+        const reiniciar = () => { parar(); rodar(); };
+
+        let quadroMsg = 0;
+        trilhoMsg.addEventListener("scroll", () => {
+            cancelAnimationFrame(quadroMsg);
+            quadroMsg = requestAnimationFrame(marcar);
+        }, { passive: true });
+
+        blocoMsg.addEventListener("pointerenter", () => { pausado = true; parar(); });
+        blocoMsg.addEventListener("pointerleave", () => { pausado = false; rodar(); });
+        blocoMsg.addEventListener("focusin", () => { pausado = true; parar(); });
+        blocoMsg.addEventListener("focusout", () => { if (!blocoMsg.contains(document.activeElement)) { pausado = false; rodar(); } });
+        trilhoMsg.addEventListener("touchstart", () => { pausado = true; parar(); }, { passive: true });
+        trilhoMsg.addEventListener("touchend", () => { setTimeout(() => { pausado = false; rodar(); }, 6000); }, { passive: true });
+
+        blocoMsg.querySelectorAll("[data-msg-dir]").forEach(seta => seta.addEventListener("click", () => {
+            irPara(indiceMsg() + Number(seta.dataset.msgDir), true);
+            reiniciar();
+        }));
+
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(es => { naTela = es[0].isIntersecting; naTela ? rodar() : parar(); }, { threshold: .3 }).observe(blocoMsg);
+        }
+        document.addEventListener("visibilitychange", () => { document.hidden ? parar() : rodar(); });
+
+        marcar();
+        rodar();
     }
 
     /* ---------- Prévia: mostrar/ocultar marcadores de rascunho e pendência ---------- */
