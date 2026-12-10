@@ -1467,7 +1467,7 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     #como-funciona .passos-wrap .passo-icone { width: 76px; height: 76px; margin-bottom: 22px; background: rgba(var(--salvia-rgb), .2); box-shadow: 0 0 0 7px rgba(var(--salvia-rgb), .07); color: var(--marca); transition: background .45s var(--ease), color .45s var(--ease), transform .55s var(--ease), box-shadow .45s var(--ease); }
     #como-funciona .passos-wrap .passo-icone svg { width: 32px; height: 32px; }
     #como-funciona .passos-wrap .passo-num { right: 24px; top: 20px; font-size: 3.3rem; color: rgba(var(--marca-rgb), .12); }
-    #como-funciona .passos-wrap .passo h3 { margin: 0 0 28px; font-size: 1.5rem; line-height: 1.22; color: var(--marca); text-wrap: balance; }
+    #como-funciona .passos-wrap .passo h3 { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.44em; margin: 0 0 30px; padding: 0 6px; font-size: 1.5rem; line-height: 1.22; color: var(--marca); text-wrap: balance; }
     #como-funciona .passos-wrap .passo h3::after { left: 50%; width: 48px; margin-left: -24px; height: 1.5px; bottom: -14px; background: var(--acento); }
     #como-funciona .passos-wrap .passo p { color: var(--texto-2); font-size: .99rem; line-height: 1.62; }
 
