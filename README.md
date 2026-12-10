@@ -46,3 +46,11 @@ Ler `CLAUDE.md` do manual, depois este README. Testes: `NODE_PATH=$(npm root -g)
 ## Decisões do Felipe (09/12/2026)
 - Seção de relatos com os 4 vídeos da pasta PACIENTES/VÍDEOS do Drive da Dra. Ivone, na ordem 01 a 04, visível no site: o Felipe confirmou que há autorização escrita de todos que aparecem.
 - Das imagens da mesma pasta: entram as duas mensagens de WhatsApp (só o texto, sem nome). As duas selfies no espelho ficaram de fora desta versão (uma é usável, a outra não é adequada: roupa de praia e ambiente bagunçado).
+
+## Duas versões do site (privada completa e pública provisória)
+
+- **Versão completa (esta pasta):** é a fonte da verdade. Mantém tudo, inclusive os `[PENDENTE]`. Nada é removido aqui.
+- **Versão pública provisória:** gerada por `python3 ferramentas/gerar-publico.py` em `saida-publica/` (ignorada pelo git). O script **remove** do HTML, dos scripts e dos arquivos copiados tudo o que depende de confirmação (não esconde com CSS ou JavaScript) e roda uma verificação que falha se sobrar marcador, texto retirado ou arquivo proibido. A lista do que saiu fica em `interno/relacao-itens-retirados.md`.
+- **Quando a Dra. Ivone responder:** preencha a versão completa, tire o `[PENDENTE]` correspondente e rode o script de novo. O item passa a existir na versão pública sozinho.
+- **Versão privada em arquivo único:** `python3 ferramentas/gerar-previa-privada.py` gera `interno/previa-privada-felipe.html` (nunca publicada).
+- **Lançamento:** `python3 ferramentas/gerar-publico.py --indexar` tira o `noindex` e libera o `robots.txt`.
