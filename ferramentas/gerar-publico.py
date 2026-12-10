@@ -7,10 +7,16 @@ tudo o que ainda depende de confirmação da Dra. Ivone é REMOVIDO do HTML, dos
 scripts e dos arquivos que vão para a saída. Não fica no código-fonte da página
 pública, nem em arquivo copiado, nem em requisição de rede.
 
+Onde fica cada versão (mesmo repositório, mesmo endereço):
+    _completo/   VERSÃO COMPLETA, a de trabalho, com os [PENDENTE]. É aqui que se edita.
+                 O GitHub Pages não publica pastas que começam com "_" (Jekyll), então
+                 nada daqui vai para o site.
+    raiz         VERSÃO PÚBLICA, gerada por este script. Não edite à mão: é sobrescrita.
+
 Uso (na raiz do repositório):
-    python3 ferramentas/gerar-publico.py                 # gera em saida-publica/
-    python3 ferramentas/gerar-publico.py --saida /outro  # outra pasta
-    python3 ferramentas/gerar-publico.py --indexar       # SÓ no lançamento: tira o noindex
+    python3 ferramentas/gerar-publico.py             # gera, verifica e atualiza a raiz
+    python3 ferramentas/gerar-publico.py --so-gerar  # só gera em saida-publica/, sem tocar na raiz
+    python3 ferramentas/gerar-publico.py --indexar   # SÓ no lançamento: tira o noindex
 
 O que sai também vai para interno/ (que o .gitignore nunca publica):
     interno/relacao-itens-retirados.md   lista do que foi retirado e por quê
@@ -32,6 +38,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Comment
 
 RAIZ = Path(__file__).resolve().parent.parent
+FONTE = RAIZ / "_completo"
 ARQUIVOS_JS = ["script.js", "consent.js", "eventos.js", "lead-form.js"]
 PAGINAS = ["index.html", "politica-de-privacidade.html", "404.html"]
 
@@ -325,26 +332,24 @@ def verificar(saida):
 # ---------------------------------------------------------------- principal
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--saida", default=str(RAIZ / "saida-publica"))
+    ap.add_argument("--so-gerar", action="store_true", help="gera em saida-publica/ e não atualiza a raiz")
     ap.add_argument("--indexar", action="store_true", help="remove o noindex (só no lançamento)")
     args = ap.parse_args()
-    saida = Path(args.saida).resolve()
-
-    if saida == RAIZ or RAIZ in saida.parents and saida.name in ("assets", ".git"):
-        sys.exit("saída inválida")
+    saida = RAIZ / "saida-publica"
     if saida.exists():
         shutil.rmtree(saida)
     saida.mkdir(parents=True)
 
-    (saida / "index.html").write_text(montar_index((RAIZ / "index.html").read_text(encoding="utf-8"), args.indexar), encoding="utf-8")
-    (saida / "politica-de-privacidade.html").write_text(
-        montar_politica((RAIZ / "politica-de-privacidade.html").read_text(encoding="utf-8"), args.indexar), encoding="utf-8")
-    (saida / "404.html").write_text(montar_404((RAIZ / "404.html").read_text(encoding="utf-8"), args.indexar), encoding="utf-8")
-    (saida / "styles.css").write_text(montar_css((RAIZ / "styles.css").read_text(encoding="utf-8")), encoding="utf-8")
+    def ler(nome):
+        return (FONTE / nome).read_text(encoding="utf-8")
+
+    (saida / "index.html").write_text(montar_index(ler("index.html"), args.indexar), encoding="utf-8")
+    (saida / "politica-de-privacidade.html").write_text(montar_politica(ler("politica-de-privacidade.html"), args.indexar), encoding="utf-8")
+    (saida / "404.html").write_text(montar_404(ler("404.html"), args.indexar), encoding="utf-8")
+    (saida / "styles.css").write_text(montar_css(ler("styles.css")), encoding="utf-8")
     for nome in ARQUIVOS_JS:
-        (saida / nome).write_text(montar_js(nome, (RAIZ / nome).read_text(encoding="utf-8")), encoding="utf-8")
+        (saida / nome).write_text(montar_js(nome, ler(nome)), encoding="utf-8")
     (saida / "robots.txt").write_text("User-agent: *\nAllow: /\n" if args.indexar else "User-agent: *\nDisallow: /\n", encoding="utf-8")
-    (saida / ".nojekyll").write_text("", encoding="utf-8")
 
     # só os arquivos de mídia que a versão pública realmente usa
     usados = set()
@@ -352,7 +357,7 @@ def main():
         if p.is_file() and p.suffix in (".html", ".js", ".css"):
             usados |= referencias_assets(p.read_text(encoding="utf-8"))
     for ref in sorted(usados):
-        origem = RAIZ / ref
+        origem = FONTE / ref
         if not origem.exists():
             sys.exit(f"referência sem arquivo na fonte: {ref}")
         destino = saida / ref
@@ -361,7 +366,7 @@ def main():
 
     erros = verificar(saida)
 
-    todas = {p.relative_to(RAIZ / "assets").as_posix() for p in (RAIZ / "assets").rglob("*") if p.is_file()}
+    todas = {p.relative_to(FONTE / "assets").as_posix() for p in (FONTE / "assets").rglob("*") if p.is_file()}
     copiadas = {r[len("assets/"):] for r in usados}
     deixadas = sorted(todas - copiadas)
 
@@ -390,6 +395,17 @@ def main():
             print("  ✗", e)
         sys.exit(1)
     print("Verificação: nenhum marcador, texto retirado ou arquivo proibido na saída. ✓")
+
+    if args.so_gerar:
+        return
+    # Atualiza a raiz (o que o GitHub Pages publica) só depois da verificação passar
+    for nome in PAGINAS + ["styles.css", "robots.txt"] + ARQUIVOS_JS:
+        shutil.copy2(saida / nome, RAIZ / nome)
+    if (RAIZ / "assets").exists():
+        shutil.rmtree(RAIZ / "assets")
+    shutil.copytree(saida / "assets", RAIZ / "assets")
+    shutil.rmtree(saida)
+    print("Raiz atualizada com a versão pública. Confira, faça o commit e o push.")
 
 
 if __name__ == "__main__":

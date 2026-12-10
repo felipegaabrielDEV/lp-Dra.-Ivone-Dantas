@@ -47,10 +47,13 @@ Ler `CLAUDE.md` do manual, depois este README. Testes: `NODE_PATH=$(npm root -g)
 - Seção de relatos com os 4 vídeos da pasta PACIENTES/VÍDEOS do Drive da Dra. Ivone, na ordem 01 a 04, visível no site: o Felipe confirmou que há autorização escrita de todos que aparecem.
 - Das imagens da mesma pasta: entram as duas mensagens de WhatsApp (só o texto, sem nome). As duas selfies no espelho ficaram de fora desta versão (uma é usável, a outra não é adequada: roupa de praia e ambiente bagunçado).
 
-## Duas versões do site (privada completa e pública provisória)
+## Duas versões do site (mesmo repositório, mesmo endereço)
 
-- **Versão completa (esta pasta):** é a fonte da verdade. Mantém tudo, inclusive os `[PENDENTE]`. Nada é removido aqui.
-- **Versão pública provisória:** gerada por `python3 ferramentas/gerar-publico.py` em `saida-publica/` (ignorada pelo git). O script **remove** do HTML, dos scripts e dos arquivos copiados tudo o que depende de confirmação (não esconde com CSS ou JavaScript) e roda uma verificação que falha se sobrar marcador, texto retirado ou arquivo proibido. A lista do que saiu fica em `interno/relacao-itens-retirados.md`.
-- **Quando a Dra. Ivone responder:** preencha a versão completa, tire o `[PENDENTE]` correspondente e rode o script de novo. O item passa a existir na versão pública sozinho.
-- **Versão privada em arquivo único:** `python3 ferramentas/gerar-previa-privada.py` gera `interno/previa-privada-felipe.html` (nunca publicada).
+- **`_completo/` = versão completa, a de trabalho.** Tem tudo, inclusive os `[PENDENTE]`. **É aqui que se edita.** O GitHub Pages (Jekyll) não publica pastas que começam com `_`, nem os arquivos listados em `_config.yml` (README, CLAUDE.md, docs, ferramentas, modulos).
+- **Raiz = versão pública.** É gerada por `python3 ferramentas/gerar-publico.py`, que **remove** (não esconde) tudo o que depende de confirmação, verifica a saída e só então atualiza a raiz. Não edite os arquivos da raiz à mão: eles são sobrescritos.
+- **Quando a Dra. Ivone responder:** edite `_completo/`, tire o `[PENDENTE]` correspondente, rode o script, confira e publique. O item entra sozinho na versão pública.
+- **O que saiu da pública:** lista em `interno/relacao-itens-retirados.md` (gerada pelo script, nunca publicada).
+- **Prévia privada em arquivo único:** `python3 ferramentas/gerar-previa-privada.py` → `interno/previa-privada-felipe.html`.
+- **Testes:** `ferramentas/revisar.js index.html …` e `ferramentas/testar-fluxos.js index.html` na pública; troque por `_completo/index.html` para a completa.
 - **Lançamento:** `python3 ferramentas/gerar-publico.py --indexar` tira o `noindex` e libera o `robots.txt`.
+- **Atenção:** o código do repositório continua visível para quem abrir o GitHub. Quem acessa o site não vê as pendências.

@@ -18,7 +18,7 @@ Neste repositório você é o **criador de sites** do projeto: desenvolvedor fro
 4. **LGPD:** consentimento negado por padrão; nenhum dado de saúde no formulário, na mensagem ou no `dataLayer`.
 
 ## Padrão técnico
-HTML, CSS e JS puros, GitHub Pages, prefixo `ivone`. Testes: `ferramentas/revisar.js` (11 larguras) e `ferramentas/testar-fluxos.js`.
+HTML, CSS e JS puros, GitHub Pages, prefixo `ivone`. **Duas versões:** edite sempre em `_completo/` (versão completa, com `[PENDENTE]`, nunca publicada); a raiz é a versão pública gerada por `python3 ferramentas/gerar-publico.py` (não editar à mão). Ver README. Testes: `ferramentas/revisar.js` (11 larguras) e `ferramentas/testar-fluxos.js`.
 
 ## Estado atual (09/12/2026)
 Prévia 1 completa e refinada bloco a bloco (régua, para quem é, como funciona, sinais de atenção, sobre, congressos) e seção de relatos em vídeo. Próximo: dados da cliente (WhatsApp, registro, endereços, avaliação), autorizações de fotos, revisão independente e prévia.

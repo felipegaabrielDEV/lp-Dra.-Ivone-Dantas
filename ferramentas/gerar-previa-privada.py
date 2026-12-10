@@ -9,8 +9,9 @@ Saída: interno/previa-privada-felipe.html e interno/politica-de-privacidade.htm
 """
 import base64, mimetypes, os, re, sys
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAIDA = os.path.join(RAIZ, "interno", "previa-privada-felipe.html")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.join(BASE, "_completo")  # a versão completa (com os [PENDENTE])
+SAIDA = os.path.join(BASE, "interno", "previa-privada-felipe.html")
 cache = {}
 
 def ler(caminho):

@@ -1,4 +1,2 @@
 User-agent: *
 Disallow: /
-# PRÉVIA: bloqueado. No lançamento, trocar por "Allow: /" e a linha Sitemap abaixo, com o endereço final.
-# Sitemap: https://[DOMINIO-FINAL]/sitemap.xml

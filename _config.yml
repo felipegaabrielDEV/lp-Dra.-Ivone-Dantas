@@ -1,0 +1,13 @@
+# GitHub Pages (Jekyll): o site publicado é só a VERSÃO PÚBLICA, na raiz.
+# Pastas que começam com "_" (como _completo/, a versão de trabalho) nunca são publicadas.
+# Também ficam fora os arquivos de trabalho abaixo.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - docs
+  - ferramentas
+  - modulos
+  - interno
+  - saida-publica
+  - capturas
+  - originais

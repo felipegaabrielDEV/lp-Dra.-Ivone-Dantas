@@ -1,18 +1,3 @@
-/* ==========================================================================
-   Aviso de cookies (LGPD) e Modo de Consentimento do Google
-   Tudo começa NEGADO (script no <head> do index.html, antes do GTM).
-   A escolha fica salva só no navegador da pessoa (localStorage "ivone_consent"):
-     a = estatística (Google Analytics e Microsoft Clarity)
-     m = marketing (Google Ads e Meta)
-   Ao escolher, o script atualiza o Modo de Consentimento, avisa o GTM com o
-   evento consent_update e avisa o resto da página com o evento "ivone:consent".
-   Pelo rodapé ("Preferências de cookies") a pessoa revê a escolha. Ao retirar uma
-   permissão que tinha dado, os cookies daquela categoria são apagados e a página
-   recarrega, para as ferramentas pararem de vez.
-   Prefixo deste projeto: "ivone" (ivone_consent, ivoneConsent, ivone:consent).
-   Os sites no GitHub Pages dividem a mesma origem (usuario.github.io), então o prefixo próprio evita que a escolha de
-   cookies de um site valha para outro.
-   ========================================================================== */
 (function () {
     "use strict";
     const CHAVE = "ivone_consent";
@@ -74,7 +59,6 @@
         document.dispatchEvent(new CustomEvent("ivone:consent", { detail: { a: !!a, m: !!m } }));
         esconder();
 
-        // Retirou uma permissão que tinha dado: apaga os cookies daquela categoria e recarrega
         const tirouEstatistica = antes && antes.a && !a;
         const tirouMarketing = antes && antes.m && !m;
         if (tirouEstatistica) {
@@ -96,7 +80,6 @@
         }
     });
 
-    // "Preferências de cookies" (rodapé e política de privacidade) reabre o aviso com a escolha atual marcada.
     document.addEventListener("click", evento => {
         if (!evento.target.closest("[data-consent-open]")) return;
         evento.preventDefault();

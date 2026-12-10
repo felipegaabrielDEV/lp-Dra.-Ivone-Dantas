@@ -1,23 +1,3 @@
-/* ==========================================================================
-   Formulário antes do WhatsApp
-   Todo botão com data-wa abre esta janela. Depois de validar, a pessoa segue
-   para o WhatsApp do cliente com a mensagem do botão + as respostas, e
-   confirma o envio por lá. Sem JavaScript, os botões continuam indo direto ao
-   WhatsApp (href montado em script.js).
-
-   Eventos (eventos.js → GTM), com os nomes do guia do gestor de tráfego:
-     form_open      abriu o formulário
-     form_start     mexeu no primeiro campo
-     form_error     tentou enviar com erro
-     generate_lead  envio válido            → Meta: Lead · GA4: evento principal
-     click_whatsapp seguiu para o WhatsApp  → Meta: Contact
-   O nome nunca vai para o dataLayer. O telefone só embaralhado (SHA-256), para
-   as conversões otimizadas do Google Ads, e é apagado logo depois do evento.
-
-   Origem da visita: na chegada, os parâmetros UTM são lidos e guardados na
-   sessão (sessionStorage "ivone_origin"). Se o gestor de tráfego passar links da
-   Tintim por origem, basta preencher LINKS_POR_ORIGEM abaixo.
-   ========================================================================== */
 (function () {
     "use strict";
     const modal = document.getElementById("lead-modal");
@@ -39,7 +19,6 @@
     /* ---------- Origem da visita (UTM) ----------
        Reconhece anúncio do Meta, Google Ads, bio do Instagram e perfil do Google. Guarda só na sessão do navegador. */
     const LINKS_POR_ORIGEM = {
-        // Links da Tintim por origem, quando o gestor de tráfego enviar. Ex.: meta_ads: "https://tintim.link/whatsapp/…"
     };
     function resolverOrigem(fonte, meio) {
         const f = (fonte || "").toLowerCase();
@@ -108,7 +87,6 @@
         const campo = campos[nome];
         const erro = erroDe(nome);
         campo.classList.toggle("invalido", mostrar);
-        // A mensagem só fica ligada ao campo enquanto há erro (senão o leitor de tela a anunciaria sempre)
         if (mostrar) campo.setAttribute("aria-describedby", erro.id);
         else campo.removeAttribute("aria-describedby");
         if (campo.tagName === "INPUT") campo.setAttribute("aria-invalid", String(mostrar));
@@ -123,7 +101,6 @@
         if (alvo.tagName === "INPUT") alvo.addEventListener("blur", () => { if (alvo.value) marcarErro(nome, !regras[nome]()); });
     });
 
-    // Início do formulário: primeira alteração em qualquer campo, uma vez por abertura
     let origemBotao = "sem_posicao";
     let comecou = false;
     form.addEventListener("input", () => { if (!comecou) { comecou = true; track("form_start", { form_id: "whatsapp_lead", cta_position: posicaoRastreio(origemBotao) }); } });
@@ -150,7 +127,6 @@
         document.body.classList.add("lead-aberto");
         requestAnimationFrame(() => modal.classList.add("aberto"));
         track("form_open", { form_id: "whatsapp_lead", cta_position: posicaoRastreio(origemBotao) });
-        // Botão de uma unidade (data-unidade): a resposta já vem marcada e o foco vai para o nome.
         const unidade = botao.dataset.unidade && form.querySelector(`input[name="perfil"][value="${botao.dataset.unidade}"]`);
         if (unidade) unidade.checked = true;
         setTimeout(() => (unidade ? campos.nome : form.querySelector('input[name="perfil"]')).focus({ preventScroll: true }), 60);
@@ -213,8 +189,6 @@
         const base = LINKS_POR_ORIGEM[origem] || (numero.length >= 12 ? `https://wa.me/${numero}` : "https://wa.me/");
         const url = `${base}${base.includes("?") ? "&" : "?"}text=${encodeURIComponent(mensagem)}`;
 
-        // Rastreamento: só as respostas de múltipla escolha (a unidade preferida não é dado de saúde).
-        // O nome nunca vai; o telefone só embaralhado, e é apagado do dataLayer logo depois.
         const lead = {
             form_id: "whatsapp_lead",
             cta_position: posicaoRastreio(origemBotao),
@@ -233,7 +207,6 @@
         hashTelefone = telefoneDoHash = "";
         Object.keys(campos).forEach(nome => marcarErro(nome, false));
 
-        // Confirmação no lugar do formulário, com o link caso o WhatsApp não tenha aberto
         document.getElementById("lead-sucesso-nome").textContent = `, ${respostas.nome.split(" ")[0]}`;
         document.getElementById("lead-sucesso-link").href = url;
         mostrarPasso(true);
