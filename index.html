@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261210-09">
+    <link rel="stylesheet" href="styles.css?v=20261210-10">
 </head>
 <body>
 <noscript><!-- GTM (noscript): quando houver o ID, trocar por:
@@ -507,26 +507,12 @@
         </div>
     </section>
 
-    <!-- ============ SINAIS DE ALERTA ============ -->
-    <section class="secao alerta-secao" aria-labelledby="alerta-titulo">
+    <!-- ============ CONVITE (já tentou vários caminhos?) ============ -->
+    <section class="secao alerta-secao" aria-labelledby="convite-titulo">
         <div class="conteiner">
-            <div class="alerta">
-                <span class="alerta-icone" aria-hidden="true"><svg><use href="#i-alerta"/></svg></span>
-                <p class="alerta-rotulo">Sua segurança em primeiro lugar</p>
-                <h2 id="alerta-titulo">Sinais que pedem <em>atenção imediata</em></h2>
-                <p class="alerta-intro">Alguns sinais não esperam. Se a dor de cabeça vier com qualquer um destes, vá a um pronto-atendimento ou ligue 192 (SAMU), antes de qualquer sessão:</p>
-                <ul class="alerta-lista">
-                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-pulso"/></svg></span><b class="alerta-num" aria-hidden="true">01</b><span class="alerta-item-texto">dor súbita e muito intensa, a pior já sentida;</span></li>
-                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-termometro"/></svg></span><b class="alerta-num" aria-hidden="true">02</b><span class="alerta-item-texto">febre e rigidez na nuca;</span></li>
-                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-cabeca-sinal"/></svg></span><b class="alerta-num" aria-hidden="true">03</b><span class="alerta-item-texto">fraqueza, dormência, alteração da fala ou da visão, confusão ou desmaio;</span></li>
-                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-cabeca-impacto"/></svg></span><b class="alerta-num" aria-hidden="true">04</b><span class="alerta-item-texto">dor após uma batida na cabeça;</span></li>
-                    <li><span class="alerta-item-icone" aria-hidden="true"><svg><use href="#i-calendario"/></svg></span><b class="alerta-num" aria-hidden="true">05</b><span class="alerta-item-texto">dor nova depois dos 50 anos, na gestação, ou mudança clara do padrão habitual.</span></li>
-                </ul>
-                <p class="pendente">[PENDENTE: revisão da lista pela Dra. Ivone]</p>
-            </div>
             <div class="alerta-convite">
                 <span class="alerta-convite-simbolo" aria-hidden="true"><img src="assets/marca/simbolo-claro-560.webp" width="560" height="585" alt="" loading="lazy"></span>
-                <div class="alerta-convite-texto"><h3>Já tentou vários caminhos <em>e a dor continua?</em></h3><p>Conte o que você já fez. A avaliação é individual e parte da sua história, sem pressa.</p></div>
+                <div class="alerta-convite-texto"><h3 id="convite-titulo">Já tentou vários caminhos <em>e a dor continua?</em></h3><p>Conte o que você já fez. A avaliação é individual e parte da sua história, sem pressa.</p></div>
                 <a class="botao botao-destaque" href="#" data-wa data-wa-origin="alerta"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Falar pelo WhatsApp<span aria-hidden="true" class="botao-seta">→</span></a>
             </div>
         </div>
@@ -634,9 +620,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261210-09" defer></script>
-<script src="consent.js?v=20261210-09" defer></script>
-<script src="script.js?v=20261210-09" defer></script>
-<script src="lead-form.js?v=20261210-09" defer></script>
+<script src="eventos.js?v=20261210-10" defer></script>
+<script src="consent.js?v=20261210-10" defer></script>
+<script src="script.js?v=20261210-10" defer></script>
+<script src="lead-form.js?v=20261210-10" defer></script>
 </body>
 </html>
