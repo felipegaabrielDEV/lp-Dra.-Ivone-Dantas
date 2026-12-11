@@ -56,14 +56,14 @@
             ad_personalization: m ? "granted" : "denied"
         });
         window.dataLayer.push({ event: "consent_update", consent_analytics: !!a, consent_marketing: !!m });
+        window.dataLayer.push({ event: "consent_ready" }); // o GTM inicia GA4, Pixel e Ads neste evento
         document.dispatchEvent(new CustomEvent("ivone:consent", { detail: { a: !!a, m: !!m } }));
         esconder();
 
         const tirouEstatistica = antes && antes.a && !a;
         const tirouMarketing = antes && antes.m && !m;
         if (tirouEstatistica) {
-            apagarCookies(["_ga", "_clck", "_clsk"]);
-            if (typeof window.clarity === "function") window.clarity("consent", false);
+            apagarCookies(["_ga"]);
         }
         if (tirouMarketing) apagarCookies(["_gcl", "_fbp", "_fbc"]);
         if (tirouEstatistica || tirouMarketing) location.reload();

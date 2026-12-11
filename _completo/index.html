@@ -25,18 +25,19 @@
                         ad_personalization: c.m ? "granted" : "denied"
                     });
                     dataLayer.push({ event: "consent_update", consent_analytics: !!c.a, consent_marketing: !!c.m });
+                    dataLayer.push({ event: "consent_ready" }); // escolha já feita em visita anterior: libera as tags do GTM
                 }
             } catch (e) { }
         })();
     </script>
-    <!-- 2) GOOGLE TAG MANAGER: o ID vem do gestor de tráfego. GA4, Meta, Clarity e Tintim são configurados no painel do GTM,
-         nunca direto no código. Enquanto o ID estiver vazio, nada é carregado. PENDENTE: preencher aqui e no <noscript> do <body>. -->
+    <!-- 2) GOOGLE TAG MANAGER: o ID vem do gestor de tráfego. GA4, Meta Pixel, Google Ads e Tintim são configurados no painel do GTM,
+         nunca direto no código. Clarity, Hotjar e gravação de tela não são usados (os termos do Clarity proíbem conteúdo de saúde). -->
     <script>(function (w, d, s, l, i) {
             if (!i) return;
             w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0],
                 j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src =
                     "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, "script", "dataLayer", "" /* GTM-XXXXXXX */);</script>
+        })(window, document, "script", "dataLayer", "GTM-PX4PSSZN");</script>
 
     <!-- 3) PRÉVIA: enquanto não houver aprovação final, a página fica fora dos buscadores. REMOVER NO LANÇAMENTO. -->
     <meta name="robots" content="noindex, nofollow">
@@ -57,11 +58,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
     <link rel="preload" as="image" href="assets/fotos/topo-833.webp" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)">
-    <link rel="stylesheet" href="styles.css?v=20261210-11">
+    <link rel="stylesheet" href="styles.css?v=20261211-01">
 </head>
 <body>
-<noscript><!-- GTM (noscript): quando houver o ID, trocar por:
-     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe> --></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PX4PSSZN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Ícones: um único sprite, sem bibliotecas externas. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -569,8 +569,8 @@
 <a class="whats-flutuante" href="#" data-wa data-wa-origin="botao_flutuante" aria-label="Conversar pelo WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
 <!-- FORMULÁRIO ANTES DO WHATSAPP (lead-form.js): todo botão com data-wa abre esta janela. No máximo quatro campos; nenhum
-     pede dado sensível. data-clarity-mask: o Microsoft Clarity não grava o que é digitado. Sem JavaScript, os botões vão direto ao WhatsApp. -->
-<div class="lead-modal" id="lead-modal" data-clarity-mask="true" hidden>
+     pede dado sensível. Sem JavaScript, os botões vão direto ao WhatsApp. -->
+<div class="lead-modal" id="lead-modal" hidden>
     <div class="lead-fundo" data-lead-fechar></div>
     <div class="lead-janela" role="dialog" aria-modal="true" aria-labelledby="lead-titulo" aria-describedby="lead-intro">
         <button class="lead-fechar" type="button" data-lead-fechar aria-label="Fechar formulário"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -618,7 +618,7 @@
     <p class="cookie-titulo" id="cookie-titulo">Sua privacidade</p>
     <p class="cookie-texto" id="cookie-texto">Usamos cookies para entender como o site é usado e, se houver anúncios, medir os resultados. Você escolhe o que aceita. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
     <div class="cookie-opcoes" hidden>
-        <label class="cookie-opcao"><input type="checkbox" id="cookie-estatistica"><span><strong>Estatística</strong>Google Analytics e Microsoft Clarity, para entender como o site é usado.</span></label>
+        <label class="cookie-opcao"><input type="checkbox" id="cookie-estatistica"><span><strong>Estatística</strong>Google Analytics, para entender como o site é usado.</span></label>
         <label class="cookie-opcao"><input type="checkbox" id="cookie-marketing"><span><strong>Marketing</strong>Google e Meta, para medir os anúncios.</span></label>
     </div>
     <div class="cookie-acoes">
@@ -631,9 +631,9 @@
 
 <!-- Ordem importa: eventos.js cria window.ivoneTrack; consent.js cria window.ivoneConsent; script.js monta os links do WhatsApp
      e window.ivoneWhats; lead-form.js abre o formulário nos botões do WhatsApp. Incremente ?v= a cada publicação. -->
-<script src="eventos.js?v=20261210-11" defer></script>
-<script src="consent.js?v=20261210-11" defer></script>
-<script src="script.js?v=20261210-11" defer></script>
-<script src="lead-form.js?v=20261210-11" defer></script>
+<script src="eventos.js?v=20261211-01" defer></script>
+<script src="consent.js?v=20261211-01" defer></script>
+<script src="script.js?v=20261211-01" defer></script>
+<script src="lead-form.js?v=20261211-01" defer></script>
 </body>
 </html>

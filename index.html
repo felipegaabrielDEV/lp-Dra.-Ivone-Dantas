@@ -24,6 +24,7 @@
                         ad_personalization: c.m ? "granted" : "denied"
                     });
                     dataLayer.push({ event: "consent_update", consent_analytics: !!c.a, consent_marketing: !!c.m });
+                    dataLayer.push({ event: "consent_ready" }); // escolha já feita em visita anterior: libera as tags do GTM
                 }
             } catch (e) { }
         })();
@@ -34,7 +35,7 @@
             w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0],
                 j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src =
                     "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, "script", "dataLayer", "" /* GTM-XXXXXXX */);</script>
+        })(window, document, "script", "dataLayer", "GTM-PX4PSSZN");</script>
 
 <meta content="noindex, nofollow" name="robots"/>
 <title>Fisioterapia para dor de cabeça e enxaqueca em Aracaju | Dra. Ivone Dantas</title>
@@ -50,10 +51,10 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Marcellus&amp;display=swap" rel="stylesheet"/>
 <link as="image" href="assets/fotos/topo-833.webp" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" rel="preload"/>
-<link href="styles.css?v=20261210-11" rel="stylesheet"/>
+<link href="styles.css?v=20261211-01" rel="stylesheet"/>
 </head>
 <body>
-
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-PX4PSSZN" style="display:none;visibility:hidden" width="0"></iframe></noscript>
 
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
 <symbol id="i-x" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path></symbol>
@@ -430,7 +431,7 @@
 </footer>
 <a aria-label="Conversar pelo WhatsApp" class="whats-flutuante" data-wa="" data-wa-origin="botao_flutuante" href="#"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
 
-<div class="lead-modal" data-clarity-mask="true" hidden="" id="lead-modal">
+<div class="lead-modal" hidden="" id="lead-modal">
 <div class="lead-fundo" data-lead-fechar=""></div>
 <div aria-describedby="lead-intro" aria-labelledby="lead-titulo" aria-modal="true" class="lead-janela" role="dialog">
 <button aria-label="Fechar formulário" class="lead-fechar" data-lead-fechar="" type="button"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
@@ -470,7 +471,7 @@
 <p class="cookie-titulo" id="cookie-titulo">Sua privacidade</p>
 <p class="cookie-texto" id="cookie-texto">Usamos cookies para entender como o site é usado e, se houver anúncios, medir os resultados. Você escolhe o que aceita. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
 <div class="cookie-opcoes" hidden="">
-<label class="cookie-opcao"><input id="cookie-estatistica" type="checkbox"/><span><strong>Estatística</strong>Google Analytics e Microsoft Clarity, para entender como o site é usado.</span></label>
+<label class="cookie-opcao"><input id="cookie-estatistica" type="checkbox"/><span><strong>Estatística</strong>Google Analytics, para entender como o site é usado.</span></label>
 <label class="cookie-opcao"><input id="cookie-marketing" type="checkbox"/><span><strong>Marketing</strong>Google e Meta, para medir os anúncios.</span></label></div>
 <div class="cookie-acoes">
 <button class="cookie-botao" data-consent="recusar" type="button">Recusar</button>
@@ -478,9 +479,9 @@
 <button class="cookie-botao cookie-botao-link" data-consent="salvar" hidden="" type="button">Salvar escolha</button>
 <button class="cookie-botao cookie-botao-principal" data-consent="aceitar" type="button">Aceitar</button></div></div>
 
-<script defer="" src="eventos.js?v=20261210-11"></script>
-<script defer="" src="consent.js?v=20261210-11"></script>
-<script defer="" src="script.js?v=20261210-11"></script>
-<script defer="" src="lead-form.js?v=20261210-11"></script>
+<script defer="" src="eventos.js?v=20261211-01"></script>
+<script defer="" src="consent.js?v=20261211-01"></script>
+<script defer="" src="script.js?v=20261211-01"></script>
+<script defer="" src="lead-form.js?v=20261211-01"></script>
 </body>
 </html>

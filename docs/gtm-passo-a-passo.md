@@ -1,3 +1,5 @@
+> **SUBSTITUÍDO em 11/12/2026** pelo documento "Infraestrutura de Inteligência e Tracking" (Felipe, agência Método EP). Valem o GTM-PX4PSSZN, os eventos `consent_ready` e `whatsapp_click` e a regra de **não usar Clarity** (os termos proíbem saúde). Este guia fica só como histórico.
+
 # Passo a passo do Google Tag Manager — site de Dra. Ivone Dantas
 
 > **MODELO do método.** Copie este arquivo para o projeto, troque `Dra. Ivone Dantas` e os nomes dos eventos que o site realmente envia, e entregue ao gestor de tráfego. Se mudar um evento ou parâmetro no código (eventos.js, lead-form.js), mude aqui junto.

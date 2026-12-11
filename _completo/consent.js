@@ -2,7 +2,7 @@
    Aviso de cookies (LGPD) e Modo de Consentimento do Google
    Tudo começa NEGADO (script no <head> do index.html, antes do GTM).
    A escolha fica salva só no navegador da pessoa (localStorage "ivone_consent"):
-     a = estatística (Google Analytics e Microsoft Clarity)
+     a = estatística (Google Analytics)
      m = marketing (Google Ads e Meta)
    Ao escolher, o script atualiza o Modo de Consentimento, avisa o GTM com o
    evento consent_update e avisa o resto da página com o evento "ivone:consent".
@@ -71,6 +71,7 @@
             ad_personalization: m ? "granted" : "denied"
         });
         window.dataLayer.push({ event: "consent_update", consent_analytics: !!a, consent_marketing: !!m });
+        window.dataLayer.push({ event: "consent_ready" }); // o GTM inicia GA4, Pixel e Ads neste evento
         document.dispatchEvent(new CustomEvent("ivone:consent", { detail: { a: !!a, m: !!m } }));
         esconder();
 
@@ -78,8 +79,7 @@
         const tirouEstatistica = antes && antes.a && !a;
         const tirouMarketing = antes && antes.m && !m;
         if (tirouEstatistica) {
-            apagarCookies(["_ga", "_clck", "_clsk"]);
-            if (typeof window.clarity === "function") window.clarity("consent", false);
+            apagarCookies(["_ga"]);
         }
         if (tirouMarketing) apagarCookies(["_gcl", "_fbp", "_fbc"]);
         if (tirouEstatistica || tirouMarketing) location.reload();
