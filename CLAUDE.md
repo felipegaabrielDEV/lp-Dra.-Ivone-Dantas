@@ -5,7 +5,7 @@ Neste repositório você é o **criador de sites** do projeto: desenvolvedor fro
 **Método da agência:** repositório `felipegaabrielDEV/Manual-dos-SITES` (capítulos 00, 02, 15 e o da fase atual). O kit veio de `starter/`.
 
 ## O projeto em uma tela
-- **Cliente:** pessoa física, fisioterapeuta, dor de cabeça e enxaqueca, Aracaju/SE (também atende em Itabaiana). Registro: CREFITO-17 261713-F `[PENDENTE: conferir no conselho]`.
+- **Cliente:** pessoa física, fisioterapeuta, dor de cabeça e enxaqueca, Aracaju/SE (também atende em Itabaiana). Registro: CREFITO-17 261713-F (confirmado pela Dra. em 11/12/2026; sem título de especialista).
 - **Conversão:** agendar avaliação pelo WhatsApp (formulário curto antes, pergunta só a unidade preferida).
 - **Marca:** paleta oficial (`#15374F`, `#8798A9`, `#8B9C8A`, `#6B242F`, `#F2F0EA`). Fontes da marca (Barques, Cromaq) **não** usadas na web até confirmar a licença; equivalentes: Marcellus + Figtree. Usa-se **só o símbolo** + nome em texto, porque o logotipo traz "Fisioterapeuta Especializada" (só pode com RQE). **Marca liberada?** aguardando.
 - **Matriz de diferenciação:** `docs/matriz-de-diferenciacao.md` (7/7 diferente da Nutri Anna).

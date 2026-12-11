@@ -550,6 +550,7 @@ body.lead-aberto { overflow: hidden; }
 .local { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 26px 24px; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); border: 1px solid rgba(var(--acento-rgb), .28); border-radius: var(--raio); background: var(--superficie); box-shadow: 0 1px 2px rgba(var(--marca-escura-rgb), .05), 0 18px 34px -24px rgba(var(--marca-escura-rgb), .38); }
 .local-cidade { margin: 0; font-size: .74rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--acento-escuro); }
 .local h3 { margin: 0 0 4px; font-size: 1.4rem; }
+.local-dias { margin: 4px 0 6px; font-size: .95rem; font-weight: 500; color: var(--acento); }
 .local address { font-style: normal; font-size: .98rem; line-height: 1.55; color: var(--texto-2); }
 .local .pendente { margin: 4px 0 6px; }
 .local-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; width: 100%; margin-top: auto; padding-top: 16px; }
@@ -980,6 +981,7 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 .sobre-registro > span:nth-child(2), .sobre-registro > span:nth-child(3) { font-size: .9rem; color: var(--texto); }
 .sobre-registro .pendente { margin-left: 10px; }
 .sobre-texto > .sobre-bio { margin: 0 0 30px; font-size: 1.04rem; line-height: 1.7; color: var(--texto); max-width: 60ch; }
+.sobre-texto > .sobre-resumo { margin-bottom: 14px; }
 
 /* Trajetória */
 .trajetoria { display: grid; gap: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--linha); }

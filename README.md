@@ -4,14 +4,14 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
 
 ## Pendências de conteúdo (aparecem como `[PENDENTE]` no site)
 1. ~~Número do WhatsApp~~: (79) 99684-7699, confirmado pelo Felipe em 07/12/2026. Falta só saber se o número de Itabaiana, (79) 99990-6290, deve aparecer.
-2. Registro: CREFITO-17 261713-F mantido por decisão do Felipe (07/12/2026); falta a carteira ou certidão para conferir (há 261313-F em uma publicação) e se existe RQE. Sem RQE, não usar "especialista" (a marca tem "Especializada": rever com a designer).
-3. Razão social, CNPJ e responsável técnico, se houver empresa.
-4. Condições e recursos realmente atendidos (DTM, zumbido, TENS, terapia manual etc.).
-5. Descrição real da avaliação: duração, o que examina, reavaliação e alta.
-6. Endereços completos, salas, dias e horários (Aracaju e Itabaiana); e-mail.
-7. Atendimento online (plataforma, dias e horários), convênio/recibo, crianças, encaminhamento médico.
-8. Anos e diplomas; tempo de atuação ("+8 anos" ou "quase 10").
-9. Autorização para contar a história de origem e para as fotos de congresso (fotógrafos, eventos e pessoas da plateia que aparecem).
+2. ~~Registro~~: CREFITO-17 261713-F confirmado pela Dra. (respostas da Dra. Ivone, 11/12/2026). Não tem título de especialista: o site não usa "especialista".
+3. ~~Razão social e CNPJ~~: atende como pessoa física, sem CNPJ (respostas da Dra. Ivone, 11/12/2026).
+4. ~~DTM~~: atende (respostas da Dra. Ivone, 11/12/2026). Falta confirmar outros recursos (zumbido, TENS, terapia manual).
+5. ~~Avaliação~~: cerca de 60 minutos; evolução com questionários validados e diário de cefaleia (respostas da Dra. Ivone, 11/12/2026).
+6. Aracaju: Neo Office Jardins, 8º andar, sala 803 (confirmado). **Falta:** endereço da Clínica Vallenci (segundo local em Aracaju) e em qual local é cada dia (terça 13h–20h; quarta 9h–13h e 14h–18h; quinta 13h–19h). Itabaiana e e-mail confirmados (respostas da Dra. Ivone, 11/12/2026).
+7. Online (Google Meet), convênio (particular, com recibo e reembolso pelo plano) e crianças (a partir de 7 anos) confirmados (respostas da Dra. Ivone, 11/12/2026). **Falta:** encaminhamento médico e validar os textos "A fisioterapia ajuda em enxaqueca?" e "A enxaqueca tem cura?".
+8. ~~Anos e tempo de atuação~~: graduação 2018, mestrado 2021, pós em Dor 2024, doutorado 2025; atua desde 2018 (respostas da Dra. Ivone, 11/12/2026).
+9. História de origem autorizada (respostas da Dra. Ivone, 11/12/2026). **Falta:** autorização das fotos de congresso (fotógrafos, eventos e pessoas da plateia), nomes e datas dos eventos, e a data da revisão do conteúdo pela Dra.
 10. Data da revisão do conteúdo (linha "Conteúdo revisado pela Dra. Ivone…" sob as dúvidas).
     Também validar: as respostas de "Dói? Vai estalar o pescoço?" e "A enxaqueca tem cura?" (padrões vindos da pesquisa de referências).
 11. Domínio, ID do GTM e licença web das fontes da marca.

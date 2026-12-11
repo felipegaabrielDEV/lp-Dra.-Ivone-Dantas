@@ -49,6 +49,14 @@ def anotar(onde, o_que, por_que):
     relatorio.append((onde, o_que, por_que))
 
 
+CARDS_RETIRADOS = 0
+
+
+def motivo(el):
+    m = el.select_one(".pendente")
+    return texto(m).strip("[]").replace("PENDENTE: ", "") if m else "Pendente"
+
+
 def texto(el):
     return " ".join(el.get_text(" ", strip=True).split())
 
@@ -105,25 +113,27 @@ def montar_index(html, indexar):
     anotar("Topo", "Faixa “Prévia 1 · itens marcados como [PENDENTE]”", "É da versão de trabalho")
 
     # Cards de "Para quem é" que dependem de informação pendente
+    global CARDS_RETIRADOS
     for c in soup.select("#situacoes .cartao"):
         if c.select(".pendente"):
             titulo = texto(c.find("h3")) if c.find("h3") else "card"
-            anotar("Para quem é", f"Card “{titulo}” (com a foto)", "Depende de confirmar se a Dra. atende DTM")
+            anotar("Para quem é", f"Card “{titulo}” (com a foto)", motivo(c))
             c.decompose()
+            CARDS_RETIRADOS += 1
 
     # Perguntas frequentes com resposta pendente ou texto a validar
     for it in soup.select(".faq-item"):
         if it.select(".pendente"):
-            anotar("Dúvidas", f"Pergunta “{texto(it.find('h3'))}”", "Resposta ainda pendente ou a validar pela Dra.")
+            anotar("Dúvidas", f"Pergunta “{texto(it.find('h3'))}”", motivo(it))
             it.decompose()
 
-    # Galeria de congressos: fotos sem autorização confirmada
+    # Galeria de congressos: sai enquanto houver pendência (autorização das fotos)
     for el in soup.select(".galeria"):
-        el.decompose()
-    anotar("Sobre", "Galeria “Em congressos e palestras” (4 fotos)",
-           "Autorização dos fotógrafos, dos eventos e das pessoas na plateia ainda não confirmada")
+        if el.select(".pendente"):
+            anotar("Sobre", "Galeria “Em congressos e palestras” (4 fotos)", motivo(el))
+            el.decompose()
 
-    # Avaliações do Google (widget de terceiros): aguardam a conferência da norma
+    # Avaliações do Google (widget de terceiros): decisão do Felipe, não da Dra.
     for el in soup.select("#avaliacoes"):
         el.decompose()
     for a in soup.select('a[href="#avaliacoes"]'):
@@ -131,49 +141,15 @@ def montar_index(html, indexar):
     anotar("Avaliações", "Seção “O que dizem no Google” e o link no menu",
            "Aguarda o Felipe confirmar a norma do COFFITO/CREFITO e o plano do serviço")
 
-    # Linha “conteúdo revisado em [data]”
-    for el in soup.select(".revisao"):
-        el.decompose()
-    anotar("Dúvidas", "Linha “Conteúdo revisado pela Dra. Ivone… em [data]”", "A data da revisão ainda não existe")
-
-    # História pessoal: precisa da autorização da Dra.
-    for el in soup.select(".sobre-bio"):
+    # Linha “conteúdo revisado em [data]” e parágrafos que dependem de autorização
+    for el in soup.select(".revisao, .sobre-bio"):
         if el.select(".pendente"):
+            anotar("Sobre/Dúvidas", f"“{texto(el)[:70]}…”", motivo(el))
             el.decompose()
-            anotar("Sobre", "Parágrafo da história pessoal (família e trajetória)", "Autorização da Dra. para contar a história")
 
-    # Registro profissional não conferido
-    for el in soup.select(".sobre-registro span"):
-        if "CREFITO" in el.get_text() and not el.select(".pendente") and "pendente" not in (el.get("class") or []):
-            el.decompose()
-    for el in soup.select(".identificacao > span"):
-        el.clear()
-        el.append("Fisioterapeuta")
-    for el in soup.select("p.rodape-dados"):
-        el.clear()
-        el.append("Maria Ivone Oliveira Dantas · Fisioterapeuta")
-    anotar("Topo, Sobre, rodapé e política", "Número do CREFITO", "Número ainda não conferido no conselho. Volta assim que confirmado")
-    anotar("Rodapé", "Razão social e CNPJ; e-mail de contato", "Ainda não informados")
-
-    # Itabaiana: nome do local e endereço ainda não confirmados
-    for loc in soup.select(".local"):
-        cidade = loc.select_one(".local-cidade")
-        if cidade and texto(cidade).startswith("Itabaiana"):
-            loc.find("h3").string = "Atendimento presencial"
-            for el in loc.select("address, a.link-seta"):
-                el.decompose()
-    for h in soup.select("h2.rodape-titulo"):
-        if texto(h) == "Itabaiana":
-            ender = h.find_next_sibling("address")
-            if ender:
-                ender.clear()
-                ender.append("Itabaiana · SE")
-    anotar("Onde atende e rodapé", "Nome do local e endereço de Itabaiana; link “Ver no mapa” de Itabaiana",
-           "Local e endereço ainda não confirmados. O atendimento em Itabaiana continua informado, sem endereço")
-    anotar("Onde atende", "Sala/andar, dias e horários de Aracaju; plataforma, dias e horários do online; convênio, recibo e crianças",
-           "Ainda não informados")
-    anotar("Como funciona", "Marcações sobre duração da avaliação, o que é examinado e como a evolução é medida", "Ainda não informados")
-    anotar("Sobre", "Observação sobre diplomas, certificados, anos exatos e tempo de atuação", "Ainda não informados")
+    # Demais marcadores: o elemento sai sozinho; registra o que era
+    for el in soup.select(".pendente"):
+        anotar("Outros", "Marcador removido", texto(el).strip("[]"))
 
     # Tudo o que restar marcado como pendente
     tirar_pendentes(soup)
@@ -199,13 +175,6 @@ def montar_politica(html, indexar):
         data.clear()
         data.append(f"Atualizada em {date.today().strftime('%d/%m/%Y')} · versão provisória, em revisão")
 
-    # Seção 1: sem o número do CREFITO nem razão social/e-mail
-    for p in soup.select("main p"):
-        if p.find("strong") and "controladora" in p.get_text():
-            for nó in list(p.contents)[1:]:
-                nó.extract()
-            p.append(" (Dra. Ivone Dantas), fisioterapeuta, é a controladora dos dados.")
-
     # Seção 4: a tabela de ferramentas depende do que for ativado no GTM
     for el in soup.select(".legal-tabela"):
         el.decompose()
@@ -219,7 +188,7 @@ def montar_politica(html, indexar):
 
     # Rodapé: só o nome
     for p in soup.select(".rodape-base p"):
-        if p.get_text(strip=True).startswith("Dra. Ivone Dantas"):
+        if p.get_text(strip=True).startswith("Dra. Ivone Dantas") and p.select(".pendente"):
             p.string = "Dra. Ivone Dantas"
 
     if indexar:
@@ -249,7 +218,8 @@ AJUSTES_CSS = """
 def montar_css(css):
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\n{3,}", "\n\n", css).strip() + "\n"
-    return css + AJUSTES_CSS
+    # com 6 cards a grade fecha sozinha; com 5, o convite ocupa o espaço que sobra
+    return css + AJUSTES_CSS if CARDS_RETIRADOS % 2 == 1 else css
 
 
 def montar_js(nome, js):
@@ -276,10 +246,10 @@ def referencias_assets(texto_):
 # ---------------------------------------------------------------- verificação
 PROIBIDOS = [
     r"\[PENDENTE", r"\bpendente\b", r"RASCUNHO", r"Prévia 1", r"Felipe", r"drive\.google",
-    r"Chiara", r"261713", r"[Ee]lfsight", r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
-    r"DTM", r"mand[ií]bula", r"congressos?\b", r"palestras\b", r"CNPJ", r"previa-",
+    r"Vallenci", r"[Ee]lfsight", r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
+    r"congressos?\b", r"palestras\b", r"previa-", r"Conteúdo revisado",
 ]
-PROIBIDOS_ARQUIVOS = ["congresso-cefaleia", "palestra-cranium", "mesa-debate", "plateia-congresso", "situacao-04"]
+PROIBIDOS_ARQUIVOS = ["congresso-cefaleia", "palestra-cranium", "mesa-debate", "plateia-congresso"]
 
 
 def verificar(saida):
@@ -297,7 +267,7 @@ def verificar(saida):
             continue
         conteudo = p.read_text(encoding="utf-8")
         for padrao in PROIBIDOS:
-            if p.suffix == ".css" and padrao in (r"\bpendente\b", r"previa-", r"congressos?\b", r"palestras\b", r"DTM", r"mand[ií]bula"):
+            if p.suffix == ".css" and padrao in (r"\bpendente\b", r"previa-", r"congressos?\b", r"palestras\b"):
                 continue  # seletores de CSS não carregam informação
             if p.suffix == ".js" and padrao in (r"congressos?\b", r"palestras\b", r"previa-"):
                 continue
