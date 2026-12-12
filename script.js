@@ -294,3 +294,38 @@
         const ano = document.querySelector("[data-ano]");
     if (ano) ano.textContent = new Date().getFullYear();
 })();
+/* Avaliações do Google (Elfsight): o serviço externo só carrega quando a pessoa
+   clica em "Ver avaliações aqui" ou já aceitou cookies de marketing. Sem isso,
+   nada de terceiros é baixado e a página mostra só o botão e o link do Google. */
+(function () {
+    "use strict";
+    const painel = document.querySelector("[data-avaliacoes]");
+    if (!painel) return;
+    const alvo = painel.querySelector("[data-avaliacoes-alvo]");
+    const aviso = painel.querySelector("[data-avaliacoes-aviso]");
+    const botao = painel.querySelector("[data-avaliacoes-ver]");
+    const ID_WIDGET = "981624e4-56cd-483f-ab3b-7f18d979d6aa";
+    let carregado = false;
+
+    function carregar() {
+        if (carregado) return;
+        carregado = true;
+        const app = document.createElement("div");
+        app.className = `elfsight-app-${ID_WIDGET}`;
+        app.setAttribute("data-elfsight-app-lazy", "");
+        alvo.appendChild(app);
+        alvo.hidden = false;
+        aviso.hidden = true;
+        painel.classList.add("avaliacoes-ativo");
+        const script = document.createElement("script");
+        script.src = "https://elfsightcdn.com/platform.js";
+        script.async = true;
+        document.head.appendChild(script);
+        if (window.dataLayer) window.dataLayer.push({ event: "avaliacoes_google_carregadas" });
+    }
+
+    botao.addEventListener("click", carregar);
+    const escolha = window.ivoneConsent && window.ivoneConsent.ler();
+    if (escolha && escolha.m) carregar();
+    document.addEventListener("ivone:consent", evento => { if (evento.detail && evento.detail.m) carregar(); });
+})();

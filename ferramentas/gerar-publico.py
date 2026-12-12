@@ -133,13 +133,7 @@ def montar_index(html, indexar):
             anotar("Sobre", "Galeria “Em congressos e palestras” (4 fotos)", motivo(el))
             el.decompose()
 
-    # Avaliações do Google (widget de terceiros): decisão do Felipe, não da Dra.
-    for el in soup.select("#avaliacoes"):
-        el.decompose()
-    for a in soup.select('a[href="#avaliacoes"]'):
-        a.decompose()
-    anotar("Avaliações", "Seção “O que dizem no Google” e o link no menu",
-           "Aguarda o Felipe confirmar a norma do COFFITO/CREFITO e o plano do serviço")
+    # Avaliações do Google: liberadas para a versão pública em 12/12/2026 (decisão do Felipe/agência); ficam no site.
 
     # Linha “conteúdo revisado em [data]” e parágrafos que dependem de autorização
     for el in soup.select(".revisao, .sobre-bio"):
@@ -178,11 +172,6 @@ def montar_politica(html, indexar):
     # Seção 4: a tabela de ferramentas depende do que for ativado no GTM
     for el in soup.select(".legal-tabela"):
         el.decompose()
-
-    # Seção 5: o serviço de avaliações do Google não está nesta versão do site
-    for li in soup.select("li"):
-        if "Elfsight" in li.get_text():
-            li.decompose()
 
     tirar_pendentes(soup)
 
@@ -224,11 +213,6 @@ def montar_css(css):
 
 def montar_js(nome, js):
     if nome == "script.js":
-        # bloco do widget de avaliações (vai até o fim do arquivo)
-        i = js.index("/* Avaliações do Google (Elfsight)")
-        resto = js[i:]
-        assert resto.rstrip().endswith("})();"), "script.js: o bloco de avaliações não é o último"
-        js = js[:i].rstrip() + "\n"
         # alternador de marcadores da prévia
         a = js.index("/* ---------- Prévia: mostrar/ocultar marcadores")
         b = js.index('    const ano = document.querySelector("[data-ano]");')
@@ -246,7 +230,7 @@ def referencias_assets(texto_):
 # ---------------------------------------------------------------- verificação
 PROIBIDOS = [
     r"\[PENDENTE", r"\bpendente\b", r"RASCUNHO", r"Prévia 1", r"Felipe", r"drive\.google",
-    r"[Ee]lfsight", r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
+    r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
     r"congressos?\b", r"palestras\b", r"previa-", r"Conteúdo revisado",
 ]
 PROIBIDOS_ARQUIVOS = ["congresso-cefaleia", "palestra-cranium", "mesa-debate", "plateia-congresso"]
