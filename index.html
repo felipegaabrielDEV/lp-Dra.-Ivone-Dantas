@@ -63,7 +63,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Marcellus&amp;display=swap" rel="stylesheet"/>
 <link as="image" href="assets/fotos/topo-833.webp" imagesizes="(min-width: 1024px) 440px, min(86vw, 440px)" imagesrcset="assets/fotos/topo-560.webp 560w, assets/fotos/topo-833.webp 833w" rel="preload"/>
-<link href="styles.css?v=20261212-04" rel="stylesheet"/>
+<link href="styles.css?v=20261212-05" rel="stylesheet"/>
 </head>
 <body>
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-PX4PSSZN" style="display:none;visibility:hidden" width="0"></iframe></noscript>
@@ -91,6 +91,10 @@
 
 
 <symbol id="i-pino" viewbox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path><circle cx="12" cy="10" fill="none" r="2.3" stroke="currentColor" stroke-width="1.7"></circle></symbol>
+<symbol id="i-tv" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect height="12" rx="2" width="18" x="3" y="7"></rect><path d="m8.5 3 3.5 4 3.5-4M8 21h8"></path></g></symbol>
+<symbol id="i-microfone" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></g></symbol>
+<symbol id="i-jornal" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 5h12v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"></path><path d="M16 9h3.5v9a2 2 0 0 1-2 2M7.5 9h5M7.5 12.5h5M7.5 16h3"></path></g></symbol>
+<symbol id="i-medalha" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="15" r="5"></circle><path d="M9 10.6 6.5 3h4l1.5 4 1.5-4h4L15 10.6M12 13v4"></path></g></symbol>
 <symbol id="i-capelo" viewbox="0 0 24 24"><path d="m12 4.5 9 4.2-9 4.2-9-4.2 9-4.2ZM6.5 11v4.2c0 1.2 2.5 2.6 5.5 2.6s5.5-1.4 5.5-2.6V11M21 8.7v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></symbol>
 <symbol id="i-grupo" viewbox="0 0 24 24"><circle cx="12" cy="8" fill="none" r="2.8" stroke="currentColor" stroke-width="1.6"></circle><circle cx="5.5" cy="10" fill="none" r="2.1" stroke="currentColor" stroke-width="1.6"></circle><circle cx="18.5" cy="10" fill="none" r="2.1" stroke="currentColor" stroke-width="1.6"></circle><path d="M7.2 19c.2-2.6 2.3-4.4 4.8-4.4s4.6 1.8 4.8 4.4M2.5 17.5c.2-1.7 1.4-2.9 3-3.2M21.5 17.5c-.2-1.7-1.4-2.9-3-3.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></symbol>
 <symbol id="i-documento" viewbox="0 0 24 24"><path d="M13.5 3.5H6.5a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h7M13.5 3.5 18 8v3M13.5 3.5V8H18M9 12h5M9 15.5h3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path><circle cx="17.2" cy="17.2" fill="currentColor" r="4.2"></circle><path d="m15.2 17.3 1.4 1.4 2.5-2.7" fill="none" stroke="#FAF9F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></symbol>
@@ -379,6 +383,7 @@
 <div class="galeria-nav">
 <button aria-label="Foto anterior" class="relatos-seta" data-gal-dir="-1" type="button"><svg aria-hidden="true"><use href="#i-seta"></use></svg></button>
 <span aria-live="polite" class="relatos-contador galeria-contador"><b>1</b> de 9</span>
+<span aria-hidden="true" class="galeria-progresso"><i></i></span>
 <button aria-label="Próxima foto" class="relatos-seta" data-gal-dir="1" type="button"><svg aria-hidden="true"><use href="#i-seta"></use></svg></button></div>
 <div class="atuacao">
 <div class="atuacao-bloco atuacao-palestras">
@@ -406,13 +411,13 @@
 <div class="atuacao-bloco">
 <h4 class="atuacao-titulo"><span aria-hidden="true" class="trajetoria-icone"><svg><use href="#i-play"></use></svg></span>Na mídia</h4>
 <ul class="atuacao-midia">
-<li><strong>Televisão</strong><span>Entrevistas para a TV Sergipe e a TV Canção Nova (2023)</span></li>
-<li><strong>Rádio e podcast</strong><span>Entrevista no Jornal da Manhã (Rádio Itabaiana FM) e participação no podcast Rafa Macedo Pode | Oncolegal (2024)</span></li>
-<li><strong>Portal UFS (2026)</strong><span>“Egressa da UFS, Ivone Dantas toma posse no Comitê de Cefaleias da Sociedade Brasileira para o Estudo da Dor”</span></li>
-<li><strong>Portal UFS (2023)</strong><span>“Evento promovido pela UFS conscientiza sobre dores de cabeça”</span></li>
+<li><span aria-hidden="true" class="midia-icone"><svg><use href="#i-tv"></use></svg></span><div><strong>Televisão</strong><span>Entrevistas para a TV Sergipe e a TV Canção Nova (2023)</span></div></li>
+<li><span aria-hidden="true" class="midia-icone"><svg><use href="#i-microfone"></use></svg></span><div><strong>Rádio e podcast</strong><span>Entrevista no Jornal da Manhã (Rádio Itabaiana FM) e participação no podcast Rafa Macedo Pode | Oncolegal (2024)</span></div></li>
+<li><span aria-hidden="true" class="midia-icone"><svg><use href="#i-jornal"></use></svg></span><div><strong>Portal UFS (2026)</strong><span>“Egressa da UFS, Ivone Dantas toma posse no Comitê de Cefaleias da Sociedade Brasileira para o Estudo da Dor”</span></div></li>
+<li><span aria-hidden="true" class="midia-icone"><svg><use href="#i-jornal"></use></svg></span><div><strong>Portal UFS (2023)</strong><span>“Evento promovido pela UFS conscientiza sobre dores de cabeça”</span></div></li>
 </ul></div>
 <div class="atuacao-bloco atuacao-premio">
-<h4 class="atuacao-titulo"><span aria-hidden="true" class="trajetoria-icone"><svg><use href="#i-capelo"></use></svg></span>Reconhecimento</h4>
+<h4 class="atuacao-titulo"><span aria-hidden="true" class="trajetoria-icone"><svg><use href="#i-medalha"></use></svg></span>Reconhecimento</h4>
 <p><strong>Menção honrosa</strong> pelo trabalho científico apresentado no V Encontro de Pós-Graduação em Ciências Fisiológicas.</p></div></div></div>
 <div aria-hidden="true" class="galeria-fecho"><img alt="" height="585" loading="lazy" src="assets/marca/simbolo-salvia-560.webp" width="560"/></div></div></div>
 </section>
@@ -591,9 +596,9 @@
 <button class="cookie-botao cookie-botao-link" data-consent="salvar" hidden="" type="button">Salvar escolha</button>
 <button class="cookie-botao cookie-botao-principal" data-consent="aceitar" type="button">Aceitar</button></div></div>
 
-<script defer="" src="eventos.js?v=20261212-04"></script>
-<script defer="" src="consent.js?v=20261212-04"></script>
-<script defer="" src="script.js?v=20261212-04"></script>
-<script defer="" src="lead-form.js?v=20261212-04"></script>
+<script defer="" src="eventos.js?v=20261212-05"></script>
+<script defer="" src="consent.js?v=20261212-05"></script>
+<script defer="" src="script.js?v=20261212-05"></script>
+<script defer="" src="lead-form.js?v=20261212-05"></script>
 </body>
 </html>

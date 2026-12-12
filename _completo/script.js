@@ -315,6 +315,94 @@
     const ano = document.querySelector("[data-ano]");
     if (ano) ano.textContent = new Date().getFullYear();
 })();
+
+/* Galeria de congressos em faixa contínua: as fotos passam sozinhas, devagar e
+   sem parar. Com o mouse em cima, a faixa desacelera (a foto não foge do cursor)
+   e a foto sob o mouse se destaca. No toque dá para arrastar; as setas empurram
+   uma foto. Pausa fora da tela e com a aba oculta. Para quem pede "reduzir
+   movimento", nada disso roda e fica o carrossel com setas logo abaixo. */
+(function () {
+    "use strict";
+    const lista = document.querySelector("[data-galeria-trilho]");
+    if (!lista || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const originais = [...lista.children];
+    if (originais.length < 3) return;
+    const galeria = lista.closest(".galeria");
+    const janela = document.createElement("div");
+    janela.className = "galeria-janela";
+    lista.parentNode.insertBefore(janela, lista);
+    janela.appendChild(lista);
+    for (let k = 0; k < 2; k++) {
+        originais.forEach(li => {
+            const c = li.cloneNode(true);
+            c.setAttribute("aria-hidden", "true");
+            c.querySelectorAll("img").forEach(img => { img.alt = ""; img.loading = "lazy"; });
+            lista.appendChild(c);
+        });
+    }
+    galeria.classList.add("em-faixa");
+
+    const barra = galeria.querySelector(".galeria-progresso i");
+    const NORMAL = 58, DEVAGAR = 14;
+    let larg = 1, x = 0, vel = NORMAL, alvo = NORMAL, ultimo = 0, raf = 0, naTela = false;
+    let arrasto = null, empurrao = null;
+
+    const medir = () => { larg = Math.max(1, lista.children[originais.length].offsetLeft - lista.children[0].offsetLeft); };
+    const aplicar = () => {
+        x = ((x % larg) + larg) % larg;
+        lista.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)";
+        if (barra) barra.style.transform = "scaleX(" + (x / larg).toFixed(4) + ")";
+    };
+    const quadro = t => {
+        const dt = Math.min(0.05, (t - ultimo) / 1000 || 0);
+        ultimo = t;
+        if (empurrao) {
+            const p = Math.min(1, (t - empurrao.t0) / 700);
+            x = empurrao.de + empurrao.dist * (1 - Math.pow(1 - p, 3));
+            if (p >= 1) empurrao = null;
+        } else if (!arrasto) {
+            vel += (alvo - vel) * Math.min(1, dt * 3.5);
+            x += vel * dt;
+        }
+        aplicar();
+        raf = requestAnimationFrame(quadro);
+    };
+    const ligar = () => { if (raf || !naTela || document.hidden) return; ultimo = performance.now(); raf = requestAnimationFrame(quadro); };
+    const desligar = () => { cancelAnimationFrame(raf); raf = 0; };
+
+    janela.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") alvo = DEVAGAR; });
+    janela.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") alvo = NORMAL; });
+    janela.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse") return;
+        arrasto = { id: e.pointerId, x0: e.clientX, de: x, movido: false };
+        empurrao = null;
+    });
+    janela.addEventListener("pointermove", e => {
+        if (!arrasto || e.pointerId !== arrasto.id) return;
+        const dx = e.clientX - arrasto.x0;
+        if (!arrasto.movido && Math.abs(dx) > 6) { arrasto.movido = true; try { janela.setPointerCapture(e.pointerId); } catch (_) {} }
+        if (arrasto.movido) { x = arrasto.de - dx; aplicar(); }
+    });
+    const soltar = e => { if (arrasto && e.pointerId === arrasto.id) { arrasto = null; vel = 0; } };
+    janela.addEventListener("pointerup", soltar);
+    janela.addEventListener("pointercancel", soltar);
+
+    galeria.querySelectorAll("[data-gal-dir]").forEach(seta => seta.addEventListener("click", () => {
+        empurrao = { de: x, dist: Number(seta.dataset.galDir) * (larg / originais.length), t0: performance.now() };
+        vel = 0;
+        ligar();
+    }));
+
+    window.addEventListener("resize", () => { const f = x / larg; medir(); x = f * larg; aplicar(); });
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(es => { naTela = es[0].isIntersecting; naTela ? ligar() : desligar(); }, { threshold: 0.1 }).observe(janela);
+    } else { naTela = true; }
+    document.addEventListener("visibilitychange", () => { document.hidden ? desligar() : ligar(); });
+    medir();
+    aplicar();
+    ligar();
+})();
+
 /* Em congressos e palestras: carrossel de fotos.
    Setas e contador; avança sozinho a cada 4,5 s quando a seção está na tela e volta ao início no fim.
    Pausa no mouse, no foco do teclado e ao tocar. Nada anima para quem pede "reduzir movimento".
@@ -324,6 +412,7 @@
     const trilho = document.querySelector("[data-galeria-trilho]");
     if (!trilho) return;
     const galeria = trilho.closest(".galeria");
+    if (galeria.classList.contains("em-faixa")) return;
     const itens = [...trilho.children];
     const contador = galeria.querySelector(".galeria-contador");
     const setas = [...galeria.querySelectorAll("[data-gal-dir]")];
