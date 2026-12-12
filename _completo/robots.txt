@@ -1,4 +1,25 @@
+# PRÉVIA: só os robôs que montam a prévia do link (WhatsApp, Facebook, Instagram etc.) podem ler. Os buscadores seguem bloqueados.
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Disallow: /
-# PRÉVIA: bloqueado. No lançamento, trocar por "Allow: /" e a linha Sitemap abaixo, com o endereço final.
-# Sitemap: https://[DOMINIO-FINAL]/sitemap.xml
+# No lançamento, trocar por "Allow: /" e a linha Sitemap, com o endereço final.

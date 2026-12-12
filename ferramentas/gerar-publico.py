@@ -319,7 +319,8 @@ def main():
     (saida / "styles.css").write_text(montar_css(ler("styles.css")), encoding="utf-8")
     for nome in ARQUIVOS_JS:
         (saida / nome).write_text(montar_js(nome, ler(nome)), encoding="utf-8")
-    (saida / "robots.txt").write_text("User-agent: *\nAllow: /\n" if args.indexar else "User-agent: *\nDisallow: /\n", encoding="utf-8")
+    PREVIA_LINKS = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("facebookexternalhit", "meta-externalagent", "WhatsApp", "Twitterbot", "LinkedInBot", "Slackbot", "TelegramBot"))
+    (saida / "robots.txt").write_text("User-agent: *\nAllow: /\n" if args.indexar else PREVIA_LINKS + "User-agent: *\nDisallow: /\n", encoding="utf-8")
 
     # só os arquivos de mídia que a versão pública realmente usa
     usados = set()
