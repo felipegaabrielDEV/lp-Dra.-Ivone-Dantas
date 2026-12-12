@@ -11,7 +11,7 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
 6. Aracaju: Neo Office Jardins, 8º andar, sala 803 (confirmado). A Clínica Vallenci funciona nesse mesmo endereço (confirmado pelo Felipe em 12/12/2026). Horários: terça 13h–20h; quarta 9h–13h e 14h–18h; quinta 13h–19h, com agendamento (publicados).
 7. Online (Google Meet), convênio (particular, com recibo e reembolso pelo plano) e crianças (a partir de 7 anos) confirmados (respostas da Dra. Ivone, 11/12/2026). **Falta:** encaminhamento médico e validar os textos "A fisioterapia ajuda em enxaqueca?" e "A enxaqueca tem cura?".
 8. ~~Anos e tempo de atuação~~: graduação 2018, mestrado 2021, pós em Dor 2024, doutorado 2025; atua desde 2018 (respostas da Dra. Ivone, 11/12/2026).
-9. História de origem autorizada (respostas da Dra. Ivone, 11/12/2026). **Falta:** autorização das fotos de congresso (fotógrafos, eventos e pessoas da plateia), nomes e datas dos eventos, e a data da revisão do conteúdo pela Dra.
+9. História de origem autorizada (respostas da Dra. Ivone, 11/12/2026). Galeria de congressos publicada em 12/12/2026 (9 fotos em carrossel; eventos e anos informados pela Dra.), com palestras, mídia, reconhecimento e todas as publicações. **Falta:** nome e ano dos eventos das fotos "Mesa de debate" e "Congresso", a 2ª foto do CBDor 2025 (não chegou) e a data da revisão do conteúdo pela Dra.
 10. Data da revisão do conteúdo (linha "Conteúdo revisado pela Dra. Ivone…" sob as dúvidas).
     Também validar: as respostas de "Dói? Vai estalar o pescoço?" e "A enxaqueca tem cura?" (padrões vindos da pesquisa de referências).
 11. Domínio, ID do GTM e licença web das fontes da marca.

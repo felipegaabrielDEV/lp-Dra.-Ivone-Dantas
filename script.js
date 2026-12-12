@@ -294,6 +294,71 @@
         const ano = document.querySelector("[data-ano]");
     if (ano) ano.textContent = new Date().getFullYear();
 })();
+/* Em congressos e palestras: carrossel de fotos.
+   Setas e contador; avança sozinho a cada 4,5 s quando a seção está na tela e volta ao início no fim.
+   Pausa no mouse, no foco do teclado e ao tocar. Nada anima para quem pede "reduzir movimento".
+   Para acrescentar uma foto, basta mais um <li> na lista (o contador se ajusta). */
+(function () {
+    "use strict";
+    const trilho = document.querySelector("[data-galeria-trilho]");
+    if (!trilho) return;
+    const galeria = trilho.closest(".galeria");
+    const itens = [...trilho.children];
+    const contador = galeria.querySelector(".galeria-contador");
+    const setas = [...galeria.querySelectorAll("[data-gal-dir]")];
+    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const INTERVALO = 4500;
+    let relogio = null, pausado = false, naTela = false;
+
+    if (contador) contador.innerHTML = "<b>1</b> de " + itens.length;
+    const inicio = () => trilho.getBoundingClientRect().left + parseFloat(getComputedStyle(trilho).paddingLeft);
+    const noFim = () => trilho.scrollLeft >= trilho.scrollWidth - trilho.clientWidth - 4;
+    const indice = () => {
+        if (noFim()) return itens.length - 1;
+        const x = inicio();
+        let melhor = 0, dist = Infinity;
+        itens.forEach((it, i) => { const d = Math.abs(it.getBoundingClientRect().left - x); if (d < dist) { dist = d; melhor = i; } });
+        return melhor;
+    };
+    const irPara = i => {
+        const alvo = itens[Math.max(0, Math.min(itens.length - 1, i))];
+        trilho.scrollTo({ left: trilho.scrollLeft + alvo.getBoundingClientRect().left - inicio(), behavior: reduz ? "auto" : "smooth" });
+    };
+    const avancar = dir => {
+        if (dir > 0 && noFim()) return irPara(0);
+        irPara(indice() + dir);
+    };
+    const marcar = () => {
+        const i = indice();
+        if (contador) contador.firstChild.textContent = i + 1;
+        const cabe = trilho.scrollWidth <= trilho.clientWidth + 4;
+        galeria.querySelector(".galeria-nav").hidden = cabe;
+    };
+
+    const parar = () => { clearInterval(relogio); relogio = null; };
+    const rodar = () => {
+        if (relogio || reduz || pausado || !naTela) return;
+        relogio = setInterval(() => avancar(1), INTERVALO);
+    };
+    const reiniciar = () => { parar(); rodar(); };
+
+    let quadro = 0;
+    trilho.addEventListener("scroll", () => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(marcar); }, { passive: true });
+    window.addEventListener("resize", marcar);
+    setas.forEach(seta => seta.addEventListener("click", () => { avancar(Number(seta.dataset.galDir)); reiniciar(); }));
+    trilho.addEventListener("pointerenter", () => { pausado = true; parar(); });
+    trilho.addEventListener("pointerleave", () => { pausado = false; rodar(); });
+    trilho.addEventListener("focusin", () => { pausado = true; parar(); });
+    trilho.addEventListener("focusout", () => { pausado = false; rodar(); });
+    trilho.addEventListener("touchstart", () => { pausado = true; parar(); }, { passive: true });
+    trilho.addEventListener("touchend", () => { setTimeout(() => { pausado = false; rodar(); }, 6000); }, { passive: true });
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(es => { naTela = es[0].isIntersecting; naTela ? rodar() : parar(); }, { threshold: .35 }).observe(trilho);
+    }
+    document.addEventListener("visibilitychange", () => { document.hidden ? parar() : rodar(); });
+    marcar();
+})();
+
 /* Avaliações do Google (Elfsight): o serviço externo só carrega quando a pessoa
    clica em "Ver avaliações aqui" ou já aceitou cookies de marketing. Sem isso,
    nada de terceiros é baixado e a página mostra só o botão e o link do Google. */

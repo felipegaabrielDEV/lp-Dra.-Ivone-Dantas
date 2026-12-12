@@ -1560,3 +1560,99 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
 .avaliacoes-acoes { display: grid; justify-items: center; gap: 18px; }
 .avaliacoes-nota { max-width: 60ch; margin: 22px auto 0; text-align: center; font-size: .86rem; color: var(--texto-2); }
 @media (max-width: 599px) { .avaliacoes-acoes .botao { width: 100%; justify-content: center; } }
+
+/* =========================================================
+   Em congressos e palestras: carrossel (9 fotos) + palestras, mídia e reconhecimento
+   ========================================================= */
+.galeria .galeria-lista { display: flex; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 26px var(--gutter) 44px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.galeria .galeria-lista::-webkit-scrollbar { display: none; }
+.galeria .galeria-lista > li { flex: 0 0 72%; margin: 0; scroll-snap-align: start; }
+.galeria .galeria-lista > li:first-child { padding-left: 10px; }
+.galeria-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: -10px; }
+.galeria-nav .relatos-seta { flex: 0 0 44px; }
+.relatos-seta[data-gal-dir="-1"] svg { transform: scaleX(-1); }
+.relatos-seta:disabled { opacity: .35; cursor: default; }
+@media (min-width: 600px) { .galeria .galeria-lista > li { flex-basis: 44%; } }
+@media (min-width: 768px) {
+    .galeria .galeria-lista { gap: 22px; }
+    .galeria .galeria-lista > li { flex-basis: 36%; }
+    .galeria .galeria-lista > li:nth-child(4n+1) figure { transform: rotate(-2deg); }
+    .galeria .galeria-lista > li:nth-child(4n+2) figure { transform: rotate(1.2deg) translateY(10px); }
+    .galeria .galeria-lista > li:nth-child(4n+3) figure { transform: rotate(-.8deg); }
+    .galeria .galeria-lista > li:nth-child(4n) figure { transform: rotate(1.4deg) translateY(10px); }
+}
+@media (min-width: 1024px) {
+    .galeria .galeria-lista { align-items: center; gap: 0 18px; padding: 30px var(--gutter) 48px; }
+    .galeria .galeria-lista > li { flex-basis: calc((100% - 31% - 3 * 18px - 18px) / 3); }
+    .galeria .galeria-lista > li:first-child { flex-basis: 31%; margin-right: 18px; }
+    .galeria .galeria-lista > li:nth-child(n+2) img { aspect-ratio: 5 / 6.2; }
+    .galeria .galeria-lista > li:first-child figure { transform: rotate(-3deg); }
+    .galeria .galeria-lista > li:nth-child(4n+2) figure { transform: rotate(1.6deg) translateY(4px); }
+    .galeria .galeria-lista > li:nth-child(4n+3) figure { transform: rotate(-1deg) translateY(10px); }
+    .galeria .galeria-lista > li:nth-child(4n) figure { transform: rotate(1.8deg) translateY(16px); }
+    .galeria .galeria-lista > li:nth-child(4n+5) figure { transform: rotate(-1.4deg) translateY(6px); }
+    .galeria-nav { margin-top: -4px; }
+}
+
+/* Palestras e atividades, Na mídia, Reconhecimento */
+.atuacao { display: grid; gap: 18px; margin-top: clamp(30px, 4vw, 46px); }
+.atuacao-bloco { padding: 24px 20px; border: 1px solid rgba(var(--marca-rgb), .07); border-radius: 28px; background: var(--superficie); box-shadow: 0 24px 48px -36px rgba(var(--marca-escura-rgb), .45); }
+.atuacao-lado { display: grid; gap: 18px; align-content: start; }
+.atuacao-titulo { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; font: 500 .78rem/1.2 var(--fonte-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--marca); }
+.atuacao-titulo .trajetoria-icone svg { width: 20px; height: 20px; }
+.atuacao-lista { display: grid; margin: 0; padding: 0; list-style: none; }
+.atuacao-lista li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linha); }
+.atuacao-lista li:first-child { border-top: 0; padding-top: 4px; }
+.ver-mais .atuacao-lista li:first-child { border-top: 1px solid var(--linha); padding-top: 14px; }
+.atuacao-ano { font: 400 1.35rem/1.2 var(--fonte-titulo); color: var(--acento); }
+.atuacao-lista li > span { display: grid; gap: 3px; }
+.atuacao-lista strong { font-size: .95rem; font-weight: 600; line-height: 1.35; color: var(--marca); }
+.atuacao-lista li > span > span { font-size: .92rem; line-height: 1.45; color: var(--texto); }
+.atuacao-lista small, .atuacao-midia strong { font-size: .76rem; font-weight: 500; letter-spacing: .04em; color: var(--acento-escuro); }
+.atuacao-midia { display: grid; margin: 0; padding: 0; list-style: none; }
+.atuacao-midia li { display: grid; gap: 3px; padding: 12px 0; border-top: 1px solid var(--linha); }
+.atuacao-midia li:first-child { border-top: 0; padding-top: 0; }
+.atuacao-midia strong { text-transform: uppercase; letter-spacing: .12em; }
+.atuacao-midia span { font-size: .92rem; line-height: 1.45; color: var(--texto); }
+.atuacao-premio { background: linear-gradient(140deg, rgba(var(--salvia-rgb), .22), var(--superficie) 70%); }
+.atuacao-premio p { margin: 0; font-size: .95rem; line-height: 1.5; }
+.atuacao-premio strong { color: var(--marca); }
+@media (min-width: 1024px) {
+    .atuacao { grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: start; }
+    .atuacao-bloco { padding: 30px 32px; }
+}
+
+/* "Ver mais": abre a lista no próprio lugar */
+.ver-mais summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; padding: 0 4px; font-size: .9rem; font-weight: 600; color: var(--acento-escuro); cursor: pointer; list-style: none; border-radius: 8px; }
+.ver-mais summary::-webkit-details-marker { display: none; }
+.ver-mais summary::after { content: ""; width: 8px; height: 8px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+.ver-mais[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.ver-mais summary:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: 2px; }
+.ver-mais .ver-mais-fechar, .ver-mais[open] .ver-mais-abrir { display: none; }
+.ver-mais[open] .ver-mais-fechar { display: inline; }
+.ver-mais[open] > summary { order: 2; }
+.ver-mais[open] { display: flex; flex-direction: column; }
+@media (hover: hover) { .ver-mais summary:hover { color: var(--marca); } }
+
+/* Todas as publicações (dentro do painel de publicações) */
+.pub-todas { margin-top: 6px; border-top: 1px solid var(--linha); padding-top: 4px; }
+.pub-grupos { display: grid; gap: 8px 40px; padding: 8px 0 4px; }
+.pub-grupo h4 { margin: 18px 0 6px; font: 500 .74rem/1.2 var(--fonte-texto); letter-spacing: .18em; text-transform: uppercase; color: var(--marca); }
+.pub-grupo ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.pub-grupo li { border-top: 1px solid var(--linha); }
+.pub-grupo li:first-child { border-top: 0; }
+.pub-grupo li > span { display: block; padding: 10px 0; font-size: .9rem; line-height: 1.45; color: var(--texto); }
+.publicacoes .pub-grupo a { display: grid; grid-template-columns: 1fr; gap: 3px; padding: 10px 4px; border-radius: 10px; color: var(--texto); text-decoration: none; }
+.publicacoes .pub-grupo a span { font-size: .9rem; line-height: 1.45; transition: color .25s; }
+.publicacoes .pub-grupo a small { font-size: .74rem; color: var(--acento); word-break: break-all; }
+@media (hover: hover) { .publicacoes .pub-grupo a:hover { background: rgba(var(--salvia-rgb), .18); } .publicacoes .pub-grupo a:hover span { color: var(--marca); } }
+@media (min-width: 1024px) { .pub-grupos { grid-template-columns: 1.3fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ver-mais summary::after { transition: none; } .galeria .galeria-lista { scroll-behavior: auto; } }
+@media (hover: hover) and (min-width: 768px) {
+    .galeria .galeria-lista > li:hover figure { transform: translateY(-8px) rotate(0deg); }
+}
+/* a lista completa não herda o desenho de 3 colunas dos destaques */
+.publicacoes .pub-grupo li { padding: 0; border-top: 1px solid var(--linha); }
+.publicacoes .pub-grupo li:first-child { border-top: 0; }
+.publicacoes .pub-grupo li::before { content: none; }
+@media (min-width: 1024px) { .galeria .galeria-lista > li:nth-child(n+2) figcaption { font-size: .8rem; } }
