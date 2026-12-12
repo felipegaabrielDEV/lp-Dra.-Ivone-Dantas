@@ -231,9 +231,9 @@ def referencias_assets(texto_):
 PROIBIDOS = [
     r"\[PENDENTE", r"\bpendente\b", r"RASCUNHO", r"Prévia 1", r"Felipe", r"drive\.google",
     r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
-    r"congressos?\b", r"palestras\b", r"previa-", r"Conteúdo revisado",
+    r"previa-", r"Conteúdo revisado",
 ]
-PROIBIDOS_ARQUIVOS = ["congresso-cefaleia", "palestra-cranium", "mesa-debate", "plateia-congresso"]
+PROIBIDOS_ARQUIVOS = []  # galeria de congressos liberada em 12/12/2026
 
 
 def verificar(saida):
@@ -251,9 +251,9 @@ def verificar(saida):
             continue
         conteudo = p.read_text(encoding="utf-8")
         for padrao in PROIBIDOS:
-            if p.suffix == ".css" and padrao in (r"\bpendente\b", r"previa-", r"congressos?\b", r"palestras\b"):
+            if p.suffix == ".css" and padrao in (r"\bpendente\b", r"previa-"):
                 continue  # seletores de CSS não carregam informação
-            if p.suffix == ".js" and padrao in (r"congressos?\b", r"palestras\b", r"previa-"):
+            if p.suffix == ".js" and padrao in (r"previa-",):
                 continue
             if re.search(padrao, conteudo):
                 erros.append(f"{p.relative_to(saida)}: contém /{padrao}/")
