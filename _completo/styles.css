@@ -91,7 +91,6 @@ html { accent-color: var(--marca); }
 .progresso { position: fixed; z-index: 1100; inset: 0 0 auto 0; height: 3px; pointer-events: none; }
 .progresso span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--marca), var(--acento)); }
 
-
 /* ---------- Faixa da prévia ---------- */
 .previa-faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px var(--gutter); background: #FFF4D6; color: #5B4300; font-size: .78rem; line-height: 1.45; text-align: center; }
 .previa-alternar { border: 1px solid #C9A84A; background: transparent; color: inherit; font: 600 .75rem var(--fonte-texto); padding: 6px 12px; border-radius: 99px; cursor: pointer; min-height: 32px; }
@@ -101,7 +100,6 @@ html { accent-color: var(--marca); }
 p.pendente { display: block; width: fit-content; max-width: 100%; }
 .pendente-escuro { background: rgba(255, 244, 214, .14); color: #F3E3B0; }
 body.sem-marcadores .pendente { display: none; }
-
 
 /* ---------- Botões ---------- */
 .botao { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 28px; border-radius: 99px; background: var(--cta); color: var(--fundo); text-decoration: none; font: 500 1rem/1.2 var(--fonte-texto); letter-spacing: .01em; text-align: center; box-shadow: 0 12px 26px rgba(var(--cta-rgb), .26); transition: transform .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease); }
@@ -171,7 +169,6 @@ body.menu-aberto .topo { -webkit-backdrop-filter: none; backdrop-filter: none; b
 @keyframes menuEntra { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-movel { animation: none; } }
 
-
 /* ---------- Seções ---------- */
 .secao { position: relative; overflow-x: clip; padding: clamp(68px, 9vw, 116px) 0; }
 .secao-escura { background: var(--marca-escura); color: var(--fundo); overflow: hidden; }
@@ -188,7 +185,6 @@ body.menu-aberto .topo { -webkit-backdrop-filter: none; backdrop-filter: none; b
 h2 { font-size: clamp(2.05rem, 4.4vw, 3.3rem); }
 h3 { font-size: 1.4rem; }
 
-
 /* ---------- Perguntas frequentes ---------- */
 .faq { display: grid; gap: 12px; max-width: 780px; margin: 0 auto; }
 .faq-item { background: var(--superficie); border-radius: 16px; border: 1px solid var(--linha); transition: border-color .3s, box-shadow .3s; }
@@ -202,7 +198,6 @@ h3 { font-size: 1.4rem; }
 .faq-resposta > div { overflow: hidden; }
 .faq-resposta p { margin: 0; padding: 0 20px 20px; color: var(--texto-2); font-size: .95rem; }
 .faq-resposta a { color: var(--acento-escuro); }
-
 
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--marca-noite); color: rgba(var(--fundo-rgb), .86); padding-top: 60px; font-size: .9rem; }
@@ -228,72 +223,15 @@ a.rodape-link:hover { color: var(--fundo); text-decoration: underline; }
 .js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .js .revelar.visivel { opacity: 1; transform: none; }
 .js .revelar.visivel { transition-delay: 0s, 0s, 0s; }
-/* ---------- Formulário antes do WhatsApp e aviso de cookies ---------- */
+/* ---------- Aviso de cookies ---------- */
 /* ==========================================================================
-   Formulário antes do WhatsApp (lead-form.js) e aviso de cookies (consent.js)
+   Aviso de cookies (consent.js)
    Tokens da marca; para mudar cor ou raio, mexa no :root lá em cima.
    ========================================================================== */
 .link-cookies { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
 
-body.lead-aberto { overflow: hidden; }
-.lead-modal { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 16px; }
-.lead-modal[hidden] { display: none; }
-.lead-fundo { position: absolute; inset: 0; background: rgba(var(--marca-noite-rgb), .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; transition: opacity .3s var(--ease); }
-.lead-janela { position: relative; width: 100%; max-width: 500px; max-height: calc(100svh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 32px 26px 24px; border-radius: 24px; border-top: 4px solid var(--acento); background: var(--superficie); color: var(--texto); box-shadow: 0 40px 80px -30px rgba(var(--marca-noite-rgb), .6); opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .3s var(--ease), transform .35s var(--ease); }
-.lead-modal.aberto .lead-fundo, .lead-modal.aberto .lead-janela { opacity: 1; }
-.lead-modal.aberto .lead-janela { transform: none; }
+.cookie-botao:focus-visible, .link-cookies:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: 3px; }
 
-.lead-fechar { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--linha); border-radius: 50%; background: var(--superficie); color: var(--marca); cursor: pointer; transition: background .2s, color .2s; }
-.lead-fechar svg { width: 20px; height: 20px; }
-.lead-fechar:focus-visible, .lead-voltar:focus-visible, .cookie-botao:focus-visible, .link-cookies:focus-visible, .lead-campo input:focus-visible { outline: 3px solid var(--acento-escuro); outline-offset: 3px; }
-@media (hover: hover) { .lead-fechar:hover { background: var(--marca); color: var(--fundo); } }
-
-.lead-janela .sobretitulo { margin-bottom: 10px; padding-right: 48px; }
-.lead-janela h2 { margin: 0; padding-right: 40px; font: 500 clamp(1.7rem, 6vw, 2.1rem)/1.15 var(--fonte-titulo); color: var(--texto); }
-.lead-janela h2 em { font-style: normal; color: var(--acento); }
-.lead-intro { margin: 10px 0 0; font-size: .95rem; line-height: 1.55; color: var(--texto-2); }
-
-.lead-form { display: grid; gap: 18px; margin-top: 22px; }
-.lead-campo { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.lead-campo > label, .lead-campo legend { padding: 0; font-size: .92rem; font-weight: 500; color: var(--marca); }
-.lead-campo legend { margin-bottom: 8px; }
-/* 16 px (ou mais) nos campos: o iPhone não aproxima a tela ao tocar */
-.lead-campo input[type="text"], .lead-campo input[type="tel"] { width: 100%; min-height: 54px; padding: 12px 16px; border: 1px solid rgba(var(--marca-rgb), .35); border-radius: 14px; background: var(--branco); color: var(--texto); font: 400 17px/1.4 var(--fonte-texto); }
-.lead-campo input::placeholder { color: var(--placeholder); }
-.lead-campo input[type="text"]:focus, .lead-campo input[type="tel"]:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 4px rgba(var(--marca-rgb), .18); }
-
-.lead-escolhas { display: flex; flex-wrap: wrap; gap: 8px; }
-.lead-escolha { position: relative; display: inline-flex; cursor: pointer; }
-.lead-escolha input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.lead-escolha span { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 16px; border: 1px solid rgba(var(--marca-rgb), .35); border-radius: 999px; background: var(--branco); color: var(--texto); font-size: .94rem; line-height: 1.25; transition: background .2s, border-color .2s, color .2s; }
-.lead-escolha input:checked + span { border-color: var(--marca); background: var(--marca); color: var(--fundo); }
-.lead-escolha input:focus-visible + span { outline: 3px solid var(--acento-escuro); outline-offset: 3px; }
-@media (hover: hover) { .lead-escolha:hover span { border-color: var(--marca); } }
-
-.lead-campo.invalido .lead-escolha span, .lead-campo input.invalido { border-color: #B3261E; }
-.lead-campo input.invalido { box-shadow: 0 0 0 3px rgba(179, 38, 30, .12); }
-.lead-erro { margin: 0; font-size: .84rem; font-weight: 500; color: #B3261E; }
-.lead-erro[hidden] { display: none; }
-
-.lead-enviar { width: 100%; margin-top: 4px; white-space: normal; }
-.lead-nota { margin: 0; text-align: center; font-size: .8rem; line-height: 1.5; color: var(--texto-2); }
-.lead-nota a { color: var(--acento-escuro); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-
-.lead-sucesso { display: grid; justify-items: center; gap: 14px; padding: 8px 4px 2px; text-align: center; }
-.lead-sucesso[hidden] { display: none; }
-.lead-sucesso-icone { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--fundo-2); color: var(--marca); }
-.lead-sucesso-icone svg { width: 30px; height: 30px; }
-.lead-sucesso h2 { padding-right: 0; }
-.lead-sucesso h2:focus { outline: none; }
-.lead-sucesso .lead-intro { margin: 0; }
-.lead-sucesso .lead-intro strong { color: var(--marca); font-weight: 500; }
-.lead-voltar { min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--marca); font: 500 .92rem var(--fonte-texto); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-
-/* No celular a janela sobe de baixo, como uma gaveta */
-@media (max-width: 600px) {
-    .lead-modal { align-items: end; padding: 0; }
-    .lead-janela { max-width: none; max-height: 94svh; padding: 28px 20px calc(22px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; transform: translateY(40px); }
-}
 
 /* Aviso de cookies */
 .cookie-aviso { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 1000; max-width: 560px; padding: 22px 22px 20px; border-radius: 22px; border-top: 4px solid var(--acento); background: var(--superficie); color: var(--texto); box-shadow: 0 30px 70px -24px rgba(var(--marca-noite-rgb), .55), 0 0 0 1px var(--linha); opacity: 0; transform: translateY(20px); transition: opacity .35s var(--ease), transform .4s var(--ease); }
@@ -327,9 +265,8 @@ body.lead-aberto { overflow: hidden; }
     .cookie-acoes .cookie-botao-link { order: 3; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .lead-fundo, .lead-janela, .cookie-aviso { transition: none; transform: none; }
+    .cookie-aviso { transition: none; transform: none; }
 }
-
 
 /* ---------- Páginas internas (política de privacidade e 404) ---------- */
 .pagina-legal { background: var(--fundo); }
@@ -353,7 +290,6 @@ body.lead-aberto { overflow: hidden; }
 .pagina-404 h1 em { color: var(--acento); }
 .pagina-404 p { max-width: 460px; margin: 0 auto 24px; color: var(--texto-2); }
 
-
 /* ---------- Componentes genéricos do kit ---------- */
 
 /* Cartões: um passo mais claros que o fundo da seção, contorno fino e sombra curta */
@@ -369,7 +305,6 @@ body.lead-aberto { overflow: hidden; }
 /* Cartão claro dentro de seção escura: o texto do cartão volta à cor de texto normal (a seção escura clareia os títulos) */
 .secao-escura .cartao h3 { color: var(--texto); }
 .secao-escura .cartao p { color: var(--texto-2); }
-
 
 /* ==========================================================================
    Seções do projeto (Dra. Ivone Dantas)
@@ -605,7 +540,6 @@ body.lead-aberto { overflow: hidden; }
     .menu-botao, .menu-movel { display: none !important; }
     .so-desktop { display: inline-flex !important; }
 }
-
 
 /* Reduzir movimento: quem pediu menos animação no sistema não vê nenhuma (acessibilidade e bateria) */
 @media (prefers-reduced-motion: reduce) {
@@ -938,7 +872,6 @@ a.regua-item:focus-visible::before { opacity: 1; transform: none; }
     .relatos-seta:hover { background: var(--marca); color: var(--fundo); border-color: var(--marca); }
 }
 @media (prefers-reduced-motion: reduce) { .relato-play img, .relato-botao, .relato-previa, .realce, .mensagens-ponto::before, .relato-midia, .relato-cta { transition: none; } .relato-play:hover img { transform: none; } .relato:hover .relato-midia { transform: none; } .relato-botao::before { animation: none; opacity: 0; } .realce { background-size: 100% 100%; } }
-
 
 /* ==========================================================================
    Quem é a Dra. Ivone (ref. ChatGPT, adaptada aos tokens)

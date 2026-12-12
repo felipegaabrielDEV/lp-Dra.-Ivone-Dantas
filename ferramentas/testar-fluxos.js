@@ -34,32 +34,23 @@ const ok = (c, msg) => { console.log((c ? "✓ " : "✗ ") + msg); if (!c) ruins
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem("ivone_consent")).a === true), "Personalizar + Salvar grava só a estatística");
   await p.waitForTimeout(400); // a página recarrega quando se retira uma permissão; aqui só se concedeu
 
-  // 2) formulário antes do WhatsApp
-  await p.evaluate(() => document.querySelector("[data-wa]").click());
+  // 2) WhatsApp direto pelo link da Tintim, sem formulário antes
+  const links = await p.evaluate(() => [...document.querySelectorAll("[data-wa]")].map(a => ({ href: a.href, pos: a.dataset.waOrigin, alvo: a.target })));
+  ok(links.length > 0 && links.every(l => l.href.startsWith("https://tintim.link/whatsapp/")), "todos os botões de WhatsApp levam ao link da Tintim");
+  ok(links.every(l => l.alvo === "_blank"), "o WhatsApp abre em outra aba");
+  ok(!(await p.$("#lead-modal")), "não há formulário antes do WhatsApp");
+  await p.context().route("**/tintim.link/**", r => r.abort());
+  await p.evaluate(() => { window.dataLayer.length = 0; });
+  await Promise.all([p.waitForEvent("popup", { timeout: 3000 }).catch(() => null), p.evaluate(() => document.querySelector('[data-wa-origin="topo"]').click())]);
   await p.waitForTimeout(300);
-  ok(await p.isVisible("#lead-modal"), "clique em botão de WhatsApp abre o formulário (não vai direto)");
-  await p.click(".lead-enviar");
-  ok(await p.isVisible("#lead-perfil-erro") && await p.isVisible("#lead-nome-erro"), "enviar vazio mostra os erros ao lado dos campos");
-  await p.keyboard.press("Escape");
-  ok(!(await p.isVisible("#lead-modal")), "Esc fecha o formulário");
-  await p.evaluate(() => document.querySelector("[data-wa]").click());
-  await p.waitForTimeout(300);
-  await p.check('input[name="perfil"][value="aracaju"]', { force: true });
-  await p.fill("#lead-nome", "Maria Silva");
-  await p.fill("#lead-whatsapp", "79999998888");
-  ok(await p.inputValue("#lead-whatsapp") === "(79) 99999-8888", "telefone recebe a máscara (DDD + número)");
-  const aberturas = [];
-  await p.context().route("**/wa.me/**", r => { aberturas.push(r.request().url()); r.abort(); });
-  const [popup] = await Promise.all([p.waitForEvent("popup", { timeout: 3000 }).catch(() => null), p.click(".lead-enviar")]);
-  await p.waitForTimeout(500);
-  ok(await p.isVisible("#lead-sucesso"), "depois do envio aparece a confirmação");
-  const link = await p.getAttribute("#lead-sucesso-link", "href");
-  ok(/wa\.me\/.*text=/.test(link) && decodeURIComponent(link).includes("*Nome:* Maria Silva"), "mensagem do WhatsApp leva o nome e as respostas");
-  const vazou = await p.evaluate(() => JSON.stringify(window.dataLayer).includes("Maria") || JSON.stringify(window.dataLayer).includes("99999-8888"));
-  ok(!vazou, "nome e telefone em texto aberto NÃO vão ao dataLayer");
-  const eventos = await p.evaluate(() => window.dataLayer.map(x => x.event).filter(Boolean));
-  ok(["form_open", "generate_lead", "click_whatsapp"].every(e => eventos.includes(e)), "eventos do formulário no dataLayer: " + [...new Set(eventos)].join(", "));
-  await p.click("[data-lead-fechar].lead-voltar");
+  const cliques = await p.evaluate(() => window.dataLayer.filter(x => x.event === "click_whatsapp"));
+  ok(cliques.length === 1 && cliques[0].button_position === "topo" && cliques[0].event_id, "clique gera click_whatsapp com button_position e event_id");
+  ok(!(await p.evaluate(() => JSON.stringify(window.dataLayer).match(/sha256|phone|telefone/i))), "nada de telefone (nem embaralhado) no dataLayer");
+  const pg = await p.context().newPage();
+  await pg.goto(url + "?utm_source=facebook&utm_medium=paid_social&utm_campaign=teste&fbclid=abc&nome=Maria");
+  const comOrigem = await pg.evaluate(() => document.querySelector("[data-wa]").href);
+  ok(/utm_source=facebook/.test(comOrigem) && /fbclid=abc/.test(comOrigem) && !/nome=/.test(comOrigem), "parâmetros de origem permitidos seguem no link (e só eles)");
+  await pg.close();
 
   // 3) FAQ e menu
   await p.evaluate(() => document.querySelector("#duvidas").scrollIntoView());

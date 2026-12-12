@@ -6,7 +6,7 @@
 
 **Para:** o gestor de tráfego.
 **Versão:** [DATA] (prévia 1, ainda sem contêiner).
-**Base:** o que o site **realmente envia** hoje (`eventos.js`, `lead-form.js`, `consent.js`). Se um desses arquivos mudar, este guia muda junto.
+**Base (desatualizada desde 12/12/2026: o formulário e o `lead-form.js` saíram; vale o documento do Felipe):** o que o site enviava (`eventos.js`, `consent.js`). Se um desses arquivos mudar, este guia muda junto.
 **Regra geral:** nenhuma senha ou token no GTM nem no site. Onde aparece `[ENTRE_COLCHETES]`, é informação que ainda falta.
 
 > Os identificadores (GTM, GA4, Meta Pixel, Clarity, Google Ads) são **de Dra. Ivone Dantas**, em contas próprias. Não reaproveitar os de outro site ou outro cliente, nem os de projetos anteriores.

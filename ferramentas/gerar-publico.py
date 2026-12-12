@@ -39,7 +39,7 @@ from bs4 import BeautifulSoup, Comment
 
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "_completo"
-ARQUIVOS_JS = ["script.js", "consent.js", "eventos.js", "lead-form.js"]
+ARQUIVOS_JS = ["script.js", "consent.js", "eventos.js"]
 PAGINAS = ["index.html", "politica-de-privacidade.html", "404.html"]
 
 relatorio = []  # (onde, o que saiu, por quê)

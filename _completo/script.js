@@ -1,40 +1,36 @@
 /* ==========================================================================
    Interações da página (kit inicial do método)
    Menu, links do WhatsApp, perguntas frequentes, animações ao rolar, pausa dos botões fora da tela e o botão da
-   prévia que esconde os marcadores. O formulário antes do WhatsApp fica em lead-form.js, os eventos em eventos.js e
-   o aviso de cookies em consent.js.
+   prévia que esconde os marcadores. Os eventos ficam em eventos.js e o aviso de cookies em consent.js.
    ========================================================================== */
 (function () {
     "use strict";
     document.documentElement.classList.add("js");
     const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---------- WhatsApp ----------
-       O número vem da meta tag "whatsapp-number" no <head>.
-       Para mudar o texto de um botão, mexa em "mensagens" pela origem (data-wa-origin). */
-    // Só vale número completo (55 + DDD + número = 12 ou 13 dígitos); senão os botões abrem o WhatsApp sem destinatário.
-    const digitosMeta = (document.querySelector('meta[name="whatsapp-number"]')?.content || "").replace(/\D/g, "");
-    const numero = digitosMeta.length >= 12 ? digitosMeta : "";
-    const base = "Olá! Vim pelo site e quero saber sobre a avaliação.";
-    const mensagens = {
-        // uma por data-wa-origin; as que não existirem usam a mensagem base
-        situacoes: "Olá! Vim pelo site e quero conversar sobre o que sinto.",
-        como_funciona: "Olá! Vim pelo site e quero saber como funciona a avaliação.",
-        rodape: "Olá! Vim pelo site e gostaria de conversar.",
-        local_aracaju: "Olá! Vim pelo site e quero agendar uma avaliação em Aracaju.",
-        local_itabaiana: "Olá! Vim pelo site e quero agendar uma avaliação em Itabaiana.",
-        local_online: "Olá! Vim pelo site e quero agendar uma avaliação online."
-    };
-    const linkWhats = origem => {
-        const texto = encodeURIComponent(mensagens[origem] || base);
-        return numero ? `https://wa.me/${numero}?text=${texto}` : `https://wa.me/?text=${texto}`;
-    };
-    // O formulário (lead-form.js) usa o mesmo número e as mesmas mensagens por origem.
-    window.ivoneWhats = { numero, mensagem: origem => mensagens[origem] || base };
+    /* ---------- WhatsApp (link da Tintim) ----------
+       Todo botão com data-wa já tem no HTML o link da Tintim, que registra a origem e abre a conversa (funciona
+       mesmo sem JavaScript). Aqui só: 1) os parâmetros de origem permitidos (UTM e identificadores de clique dos
+       anúncios), lidos na chegada e guardados na sessão, seguem junto no link; 2) cada clique vira o evento
+       click_whatsapp com a posição do botão (data-wa-origin). Nada de nome, telefone ou assunto de saúde. */
+    const PARAMS_ORIGEM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"];
+    let origemVisita = {};
+    try {
+        origemVisita = JSON.parse(sessionStorage.getItem("ivone_origem") || "{}") || {};
+        const q = new URLSearchParams(location.search);
+        const nova = {};
+        PARAMS_ORIGEM.forEach(k => { const v = q.get(k); if (v) nova[k] = v.slice(0, 200); });
+        if (Object.keys(nova).length) { origemVisita = nova; sessionStorage.setItem("ivone_origem", JSON.stringify(nova)); }
+    } catch (erro) { origemVisita = {}; }
     document.querySelectorAll("[data-wa]").forEach(el => {
-        el.href = linkWhats(el.dataset.waOrigin);
-        el.target = "_blank";
-        el.rel = "noopener";
+        try {
+            const url = new URL(el.href);
+            PARAMS_ORIGEM.forEach(k => { if (origemVisita[k]) url.searchParams.set(k, origemVisita[k]); });
+            el.href = url.toString();
+        } catch (erro) { }
+        el.addEventListener("click", () => {
+            if (window.ivoneTrack) window.ivoneTrack("click_whatsapp", { button_position: el.dataset.waOrigin || "outro" });
+        });
     });
 
     /* ---------- Menu ---------- */

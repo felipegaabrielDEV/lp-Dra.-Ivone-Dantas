@@ -5,8 +5,8 @@
    Passo a passo para o gestor de tráfego: docs/gtm-passo-a-passo.md (mude o guia junto se mudar um evento).
 
    Cada evento leva um event_id único, para as plataformas não contarem a mesma
-   ação duas vezes. Eventos do formulário (lead-form.js): form_open, form_start,
-   form_error, generate_lead e click_whatsapp. Aqui: section_view. Em script.js: video_start (só o número do vídeo).
+   ação duas vezes. Aqui: section_view. Em script.js: click_whatsapp (com button_position: topo, fixo,
+   para_quem_e, sobre, locais, faq, final) e video_start (só o número do vídeo).
    Nunca entra no dataLayer: nome nem telefone em texto aberto. Em segmentos de saúde, também nada que revele
    condição, queixa ou tratamento de interesse (dado sensível não vai para plataformas de anúncio).
    ========================================================================== */

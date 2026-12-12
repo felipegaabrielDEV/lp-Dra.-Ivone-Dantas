@@ -29,8 +29,8 @@ Topo (retrato e identificação) · régua de credenciais · para quem é · com
 Marinho `#15374F`, vinho `#6B242F` (botões), sálvia `#8B9C8A`, azul acinzentado `#8798A9` (só ornamento), neve `#F2F0EA` (fundo). Marcellus + Figtree (equivalentes; fontes da marca aguardam licença web). Motivo: moldura em "folha" e o símbolo da marca em marca-d'água. Ver `docs/matriz-de-diferenciacao.md`.
 
 ## Onde mexer
-- Número do WhatsApp: meta `whatsapp-number` no `<head>` do `index.html`.
-- Mensagens do WhatsApp por botão: `mensagens` em `script.js`.
+- WhatsApp: todos os botões (`data-wa`) usam o link da Tintim direto no `href` do `index.html`, sem formulário antes (decisão do Felipe, 12/12/2026). A posição de cada botão vai em `data-wa-origin` (topo, fixo, para_quem_e, sobre, locais, faq, final) e vira o evento `click_whatsapp` com `button_position`. Parâmetros de origem (UTM, gclid, gbraid, wbraid, fbclid) seguem no link.
+- Rastreamento: só o GTM fica no código; GA4, Meta Pixel e Google Ads são configurados no contêiner.
 - Avaliações do Google: widget Elfsight, ID em `script.js` (`ID_WIDGET`); estilo do cartão feito no painel do Elfsight.
 - Relatos: vídeos e capas em `assets/relatos/` (relato-NN.mp4 em 540×960, capas relato-NN-360/540.webp); textos dos cartões no `index.html`, seção `#relatos`. Para trocar um vídeo: mesmo nome, H.264 com `+faststart`.
 - Cores e fontes: `:root` no início de `styles.css`; seções do projeto no bloco "Seções do projeto".
