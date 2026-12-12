@@ -8,7 +8,7 @@ Página estática (HTML, CSS e JS puro), prefixo `ivone`. **Prévia 1, não publ
 3. ~~Razão social e CNPJ~~: atende como pessoa física, sem CNPJ (respostas da Dra. Ivone, 11/12/2026).
 4. ~~DTM~~: atende (respostas da Dra. Ivone, 11/12/2026). Falta confirmar outros recursos (zumbido, TENS, terapia manual).
 5. ~~Avaliação~~: cerca de 60 minutos; evolução com questionários validados e diário de cefaleia (respostas da Dra. Ivone, 11/12/2026).
-6. Aracaju: Neo Office Jardins, 8º andar, sala 803 (confirmado). **Falta:** endereço da Clínica Vallenci (segundo local em Aracaju) e em qual local é cada dia (terça 13h–20h; quarta 9h–13h e 14h–18h; quinta 13h–19h). Itabaiana e e-mail confirmados (respostas da Dra. Ivone, 11/12/2026).
+6. Aracaju: Neo Office Jardins, 8º andar, sala 803 (confirmado). A Clínica Vallenci funciona nesse mesmo endereço (confirmado pelo Felipe em 12/12/2026). Horários: terça 13h–20h; quarta 9h–13h e 14h–18h; quinta 13h–19h, com agendamento (publicados).
 7. Online (Google Meet), convênio (particular, com recibo e reembolso pelo plano) e crianças (a partir de 7 anos) confirmados (respostas da Dra. Ivone, 11/12/2026). **Falta:** encaminhamento médico e validar os textos "A fisioterapia ajuda em enxaqueca?" e "A enxaqueca tem cura?".
 8. ~~Anos e tempo de atuação~~: graduação 2018, mestrado 2021, pós em Dor 2024, doutorado 2025; atua desde 2018 (respostas da Dra. Ivone, 11/12/2026).
 9. História de origem autorizada (respostas da Dra. Ivone, 11/12/2026). **Falta:** autorização das fotos de congresso (fotógrafos, eventos e pessoas da plateia), nomes e datas dos eventos, e a data da revisão do conteúdo pela Dra.

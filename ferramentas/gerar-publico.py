@@ -246,7 +246,7 @@ def referencias_assets(texto_):
 # ---------------------------------------------------------------- verificação
 PROIBIDOS = [
     r"\[PENDENTE", r"\bpendente\b", r"RASCUNHO", r"Prévia 1", r"Felipe", r"drive\.google",
-    r"Vallenci", r"[Ee]lfsight", r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
+    r"[Ee]lfsight", r"gestor de tr[aá]fego", r"docs/", r"DOMINIO-FINAL",
     r"congressos?\b", r"palestras\b", r"previa-", r"Conteúdo revisado",
 ]
 PROIBIDOS_ARQUIVOS = ["congresso-cefaleia", "palestra-cranium", "mesa-debate", "plateia-congresso"]
