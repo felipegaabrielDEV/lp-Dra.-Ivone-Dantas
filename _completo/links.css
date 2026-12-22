@@ -1,0 +1,105 @@
+/* Agrupador de links (links.html). Usa as cores, fontes e o aviso de cookies de styles.css. */
+.lk { min-height: 100svh; display: flex; flex-direction: column; background: radial-gradient(760px 520px at 104% 4%, rgba(var(--salvia-rgb), .3), transparent 70%), radial-gradient(680px 620px at -8% 58%, rgba(var(--suave-rgb), .24), transparent 70%), var(--fundo); }
+.lk-pagina { flex: 1; width: min(100% - 32px, 1000px); margin: 0 auto; padding: 20px 0 48px; }
+
+/* Capa: painel marinho em "folha", retrato recortado e selo com o símbolo */
+.lk-capa { position: relative; padding-top: 18px; }
+.lk-painel { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 300px; padding: 28px 24px 52px; border-radius: 84px 24px 84px 24px; background: radial-gradient(420px 320px at 84% 40%, rgba(var(--suave-rgb), .42), transparent 72%), linear-gradient(130deg, var(--marca-noite), var(--marca) 70%); box-shadow: var(--sombra); color: var(--fundo); }
+.lk-painel::before { content: ""; position: absolute; inset: 11px; border: 1px solid rgba(var(--fundo-rgb), .2); border-radius: 74px 15px 74px 15px; pointer-events: none; }
+.lk-painel::after { content: ""; position: absolute; right: -40px; top: -30px; width: 320px; height: 336px; background: url("assets/marca/simbolo-claro-560.webp") center / contain no-repeat; opacity: .1; pointer-events: none; }
+.lk-nome { position: relative; z-index: 2; max-width: 58%; padding-left: 8px; }
+.lk-nome p { margin: 0; }
+.lk-funcao { font-size: .68rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--acento-clara); }
+.lk-nome h1 { margin: 8px 0 10px; font-size: clamp(1.75rem, 8vw, 3.7rem); line-height: 1.06; color: var(--fundo); }
+.lk-tema { font-size: clamp(.98rem, 2.6vw, 1.25rem); line-height: 1.35; }
+.lk-registro { margin-top: 12px !important; font-size: .72rem; letter-spacing: .05em; color: rgba(var(--fundo-rgb), .78); }
+.lk-retrato { position: absolute; z-index: 1; right: 6px; bottom: 0; width: auto; height: 100%; max-width: 46%; object-fit: cover; object-position: 50% 0; border-bottom-right-radius: 84px; }
+.lk-selo { position: absolute; z-index: 3; left: 50%; bottom: -38px; display: grid; place-items: center; width: 82px; height: 82px; border-radius: 50%; background: var(--superficie); box-shadow: 0 0 0 6px var(--fundo), var(--sombra-leve); transform: translateX(-50%); }
+.lk-selo img { width: 48px; }
+
+.lk-pergunta { margin: 62px 0 22px; text-align: center; font: 400 1.5rem/1.25 var(--fonte-titulo); color: var(--marca); }
+.lk-pergunta em { font-style: normal; color: var(--acento); }
+
+/* Cartões: o cartão inteiro é clicável (o link se estende por cima) */
+.lk-grade { display: grid; gap: 16px; }
+.lk-card { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 224px; padding: 24px 22px; border: 1px solid rgba(var(--marca-rgb), .08); border-radius: 44px 18px 44px 18px; background: var(--superficie); box-shadow: 0 20px 40px -28px rgba(var(--marca-escura-rgb), .55); color: var(--texto-2); transition: transform .45s var(--ease), box-shadow .45s var(--ease); animation: lkEntra .7s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes lkEntra { from { opacity: 0; transform: translateY(18px); } }
+.lk-texto { position: relative; z-index: 1; width: 63%; }
+.lk-rotulo { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 10px; padding: 5px 12px 5px 9px; border-radius: 99px; background: rgba(var(--salvia-rgb), .22); font-size: .64rem; font-weight: 600; line-height: 1.4; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; color: var(--marca); }
+.lk-rotulo svg { width: 14px; height: 14px; }
+.lk-card h2 { margin: 0 0 8px; font-size: clamp(1.42rem, 6vw, 1.8rem); line-height: 1.12; color: var(--marca); }
+.lk-card .lk-texto > p:not(.lk-rotulo) { margin: 0 0 16px; font-size: .9rem; line-height: 1.45; }
+.lk-botao { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 9px 18px; border-radius: 99px; background: var(--marca); color: var(--fundo); text-decoration: none; font-size: .84rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease); }
+.lk-botao::after { content: ""; position: absolute; z-index: 2; inset: -40px -400px -400px -40px; }
+.lk-botao svg { width: 17px; height: 17px; }
+.lk-seta { transition: transform .35s var(--ease); }
+.lk-card:focus-within { outline: 3px solid var(--acento); outline-offset: 3px; }
+.lk-botao:focus-visible { outline: none; }
+
+.lk-foto { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 54%; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .12) 18%, rgba(0, 0, 0, .55) 40%, #000 66%); mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .12) 18%, rgba(0, 0, 0, .55) 40%, #000 66%); }
+.lk-foto img, .lk-simbolo { transition: transform .8s var(--ease); }
+.lk-foto img { width: 100%; height: 100%; object-fit: cover; }
+.lk-simbolo { position: absolute; z-index: -1; right: -34px; top: 50%; width: 190px; opacity: .34; transform: translateY(-50%); }
+
+.lk-marinho { background: linear-gradient(120deg, var(--marca-escura), var(--marca)); color: rgba(var(--fundo-rgb), .9); }
+.lk-vinho { background: linear-gradient(120deg, var(--cta-escuro), var(--cta)); color: rgba(var(--fundo-rgb), .92); }
+.lk-marinho h2, .lk-vinho h2 { color: var(--fundo); }
+.lk-marinho .lk-rotulo, .lk-vinho .lk-rotulo { background: rgba(var(--fundo-rgb), .16); color: var(--fundo); }
+.lk-marinho .lk-botao, .lk-vinho .lk-botao { background: var(--fundo); color: var(--marca-escura); }
+.lk-vinho .lk-botao { color: var(--cta-escuro); }
+.lk-salvia { background: linear-gradient(130deg, var(--fundo-2), #CBD4C8); }
+.lk-salvia .lk-simbolo { opacity: .6; }
+.lk-local .lk-simbolo { opacity: .2; }
+.lk-local .lk-botao { background: var(--cta); }
+.lk-marinho .lk-foto img { object-position: 50% 12%; }
+.lk-claro .lk-foto img { object-position: 52% 50%; }
+.lk-vinho .lk-foto img { object-position: 50% 30%; }
+/* o botão principal chama com um halo suave */
+.lk-botao-principal { animation: lkHalo 2.4s ease-out infinite; }
+@keyframes lkHalo { from { box-shadow: 0 0 0 0 rgba(var(--fundo-rgb), .5); } 70%, to { box-shadow: 0 0 0 13px rgba(var(--fundo-rgb), 0); } }
+
+@media (hover: hover) {
+    .lk-card:hover { transform: translateY(-6px); box-shadow: 0 34px 54px -28px rgba(var(--marca-escura-rgb), .62); }
+    .lk-card:hover .lk-foto img { transform: scale(1.06); }
+    .lk-card:hover .lk-simbolo { transform: translateY(-50%) rotate(12deg) scale(1.05); }
+    .lk-card:hover .lk-seta { transform: translateX(5px); }
+    .lk-claro:hover .lk-botao, .lk-salvia:hover .lk-botao { background: var(--cta); }
+    .lk-local:hover .lk-botao { background: var(--cta-escuro); }
+}
+
+.lk-dias { display: flex; align-items: flex-start; gap: 16px; max-width: 580px; margin: 28px auto 0; padding: 20px 22px; border: 1px solid rgba(var(--marca-rgb), .08); border-radius: 26px; background: var(--superficie); box-shadow: var(--sombra-leve); }
+.lk-dias-icone { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--marca); color: var(--fundo); }
+.lk-dias h2 { margin: 2px 0 6px; font: 600 .7rem/1.4 var(--fonte-texto); letter-spacing: .15em; text-transform: uppercase; color: var(--acento); }
+.lk-dias p { margin: 0; font-size: .9rem; line-height: 1.6; color: var(--texto-2); }
+.lk-dias strong { font-weight: 600; color: var(--marca); }
+
+.lk-rodape { padding: 26px 20px calc(34px + env(safe-area-inset-bottom)); border-radius: 44px 44px 0 0; background: var(--marca-escura); text-align: center; color: rgba(var(--fundo-rgb), .8); }
+.lk-rodape nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; max-width: 620px; margin: 0 auto 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(var(--fundo-rgb), .16); }
+.lk-rodape a, .lk-rodape button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .86rem; color: var(--fundo); }
+.lk-rodape a { text-decoration: none; }
+.lk-rodape svg { width: 18px; height: 18px; }
+.lk-rodape p { margin: 4px 0 0; font-size: .76rem; line-height: 1.5; }
+.lk-rodape strong { font-weight: 500; color: var(--fundo); }
+.lk-rodape :focus-visible { outline-color: var(--acento-clara); }
+@media (hover: hover) { .lk-rodape a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+@media (min-width: 768px) {
+    .lk-pagina { padding: 28px 0 64px; }
+    .lk-capa { padding-top: 34px; }
+    .lk-painel { min-height: 372px; padding: 40px 64px 60px; border-radius: 150px 34px 150px 34px; }
+    .lk-painel::before { inset: 14px; border-radius: 138px 22px 138px 22px; }
+    .lk-painel::after { right: 40px; top: 10px; width: 400px; height: 420px; }
+    .lk-funcao { font-size: .78rem; }
+    .lk-registro { font-size: .82rem; }
+    .lk-retrato { right: 96px; max-width: 330px; border-radius: 0; }
+    .lk-selo { width: 104px; height: 104px; bottom: -48px; }
+    .lk-selo img { width: 62px; }
+    .lk-pergunta { margin: 78px 0 28px; font-size: 1.9rem; }
+    .lk-grade { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .lk-card { min-height: 256px; padding: 28px 30px; border-radius: 60px 22px 60px 22px; }
+    .lk-simbolo { width: 226px; right: -30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lk-card, .lk-botao-principal { animation: none; }
+    .lk-card, .lk-foto img, .lk-simbolo, .lk-seta { transition: none; }
+}

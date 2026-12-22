@@ -39,8 +39,8 @@ from bs4 import BeautifulSoup, Comment
 
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "_completo"
-ARQUIVOS_JS = ["script.js", "consent.js", "eventos.js"]
-PAGINAS = ["index.html", "politica-de-privacidade.html", "404.html"]
+ARQUIVOS_JS = ["script.js", "whatsapp.js", "consent.js", "eventos.js"]
+PAGINAS = ["index.html", "links.html", "politica-de-privacidade.html", "404.html"]
 
 relatorio = []  # (onde, o que saiu, por quê)
 
@@ -186,7 +186,7 @@ def montar_politica(html, indexar):
     return html_final(soup)
 
 
-def montar_404(html, indexar):
+def montar_simples(html, indexar):  # 404 e links: não têm conteúdo pendente
     soup = BeautifulSoup(html, "html.parser")
     tirar_comentarios(soup)
     if indexar:
@@ -299,7 +299,9 @@ def main():
 
     (saida / "index.html").write_text(montar_index(ler("index.html"), args.indexar), encoding="utf-8")
     (saida / "politica-de-privacidade.html").write_text(montar_politica(ler("politica-de-privacidade.html"), args.indexar), encoding="utf-8")
-    (saida / "404.html").write_text(montar_404(ler("404.html"), args.indexar), encoding="utf-8")
+    (saida / "404.html").write_text(montar_simples(ler("404.html"), args.indexar), encoding="utf-8")
+    (saida / "links.html").write_text(montar_simples(ler("links.html"), args.indexar), encoding="utf-8")
+    (saida / "links.css").write_text(re.sub(r"/\*.*?\*/\s*", "", ler("links.css"), flags=re.S), encoding="utf-8")
     (saida / "styles.css").write_text(montar_css(ler("styles.css")), encoding="utf-8")
     for nome in ARQUIVOS_JS:
         (saida / nome).write_text(montar_js(nome, ler(nome)), encoding="utf-8")
@@ -354,7 +356,7 @@ def main():
     if args.so_gerar:
         return
     # Atualiza a raiz (o que o GitHub Pages publica) só depois da verificação passar
-    for nome in PAGINAS + ["styles.css", "robots.txt"] + ARQUIVOS_JS:
+    for nome in PAGINAS + ["styles.css", "links.css", "robots.txt"] + ARQUIVOS_JS:
         shutil.copy2(saida / nome, RAIZ / nome)
     if (RAIZ / "assets").exists():
         shutil.rmtree(RAIZ / "assets")

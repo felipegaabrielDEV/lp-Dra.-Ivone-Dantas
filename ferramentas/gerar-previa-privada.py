@@ -32,7 +32,7 @@ html = ler("index.html").decode("utf-8")
 # 1) Estilos e script embutidos
 html = re.sub(r'<link rel="stylesheet" href="styles\.css[^"]*">',
               lambda m: "<style>" + ler("styles.css").decode("utf-8") + "</style>", html)
-for arquivo in ("eventos.js", "consent.js", "script.js"):
+for arquivo in ("eventos.js", "consent.js", "whatsapp.js", "script.js"):
     html = re.sub(r'<script src="' + re.escape(arquivo) + r'[^"]*" defer></script>',
                   lambda m, a=arquivo: "<script>" + ler(a).decode("utf-8") + "</script>", html)
 
